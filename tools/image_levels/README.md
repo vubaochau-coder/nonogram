@@ -37,7 +37,8 @@ Kết quả ở `tools/image_levels/out/`:
 5. Chấm điểm các biến thể còn lại và chọn bản tốt nhất:
    - ưu tiên bản có chi tiết, cỡ 20;
    - trừ điểm mảng vụn và số ô phải lật.
-6. Xếp level theo độ khó.
+6. Tuyển chọn lại bộ màn và xếp thứ tự theo độ khó (răng cưa), xem
+   `docs/level_format.md` mục "Tuyển chọn và thứ tự màn".
 
 ## Chỉnh tay
 

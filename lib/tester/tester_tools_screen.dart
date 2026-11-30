@@ -14,6 +14,7 @@ import 'package:nonogram/rating/app_rating.dart';
 import 'package:provider/provider.dart';
 
 import 'sections/tester_consent_section.dart';
+import 'sections/tester_play_section.dart';
 import 'tester_purchase_gateway.dart';
 import 'tester_settings.dart';
 import 'widgets/tester_frame.dart';
@@ -51,7 +52,7 @@ class TesterToolsScreen extends StatelessWidget {
           if (clock != null && checkIn != null)
             _CheckInSection(clock: clock, checkIn: checkIn),
           if (premium != null) _PremiumSection(premium: premium),
-          const _PlaySection(),
+          TesterPlaySection(repository: repository),
           if (repository != null) _PowerUpSection(repository: repository),
           _AdsRatingSection(rating: rating),
           if (ads != null && ads.isEnabled) TesterConsentSection(ads: ads),
@@ -346,32 +347,6 @@ class _PremiumSection extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-}
-
-// --- Màn chơi ---
-
-class _PlaySection extends StatelessWidget {
-  const _PlaySection();
-
-  @override
-  Widget build(BuildContext context) {
-    final tester = context.watch<TesterSettings>();
-    return TesterSection(
-      title: 'Màn chơi',
-      children: [
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Nút ⚡ "Giải ngay" trong màn chơi'),
-          subtitle: const Text(
-            'Trên thanh tiêu đề (màn ngang: cột trái). Bấm là tô đúng đáp án '
-            'và hoàn thành màn như khi tự giải.',
-          ),
-          value: tester.showSolveButton,
-          onChanged: tester.setShowSolveButton,
-        ),
-      ],
     );
   }
 }

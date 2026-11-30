@@ -7,6 +7,7 @@
 // - độ sâu: số vòng quét cả lưới cần để suy ra hết. Nhiều vòng nghĩa là phải
 //   dùng kết quả hàng này để suy tiếp cột kia nhiều lần.
 
+import { titleStem } from './curation.mjs';
 import { deriveClues, solveLine } from './solver.mjs';
 
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
@@ -52,28 +53,66 @@ export function difficultyMetrics(solution, pins = []) {
 }
 
 /** Chủ đề của màn (để không xếp hai màn cùng chủ đề gần nhau). */
-const subjectOf = (title) => title.trim().toLowerCase();
+const subjectOf = titleStem;
 
 /**
- * Xếp màn từ dễ tới khó theo `score`, nhưng không để hai màn cùng chủ đề
- * (vd. "Skull" của hai bộ hình) cách nhau dưới [minGap] màn: tại mỗi vị trí
- * chọn màn dễ nhất trong [window] màn dễ nhất còn lại mà chưa trùng chủ đề.
+ * Thứ tự "lý tưởng" theo răng cưa: chia màn (đã sắp dễ trước) thành các
+ * chương [chapter] màn liên tiếp; trong mỗi chương chia ba dải diện tích bàn
+ * (nhỏ / vừa / lớn) rồi lấy xen kẽ theo vòng, mỗi vòng một màn của từng dải,
+ * bàn nhỏ trước. Độ khó tăng theo chương, còn trong chương thì cứ ba màn lại
+ * quay về một bàn nhỏ để nghỉ, và kích thước bàn luôn thay đổi.
+ */
+export function sawtoothOrder(items, { chapter = 50, bands = 3 } = {}) {
+  const sorted = [...items].sort((a, b) => a.score - b.score || a.cells - b.cells || a.id.localeCompare(b.id));
+  const result = [];
+  for (let start = 0; start < sorted.length; start += chapter) {
+    const part = sorted.slice(start, start + chapter);
+    const bySize = [...part].sort((a, b) => a.cells - b.cells || a.score - b.score);
+    const groups = Array.from({ length: bands }, (_, b) =>
+      bySize.slice(Math.round((b * part.length) / bands), Math.round(((b + 1) * part.length) / bands)).sort((x, y) => x.score - y.score),
+    );
+    const rounds = Math.max(...groups.map((g) => g.length));
+    for (let r = 0; r < rounds; r++) for (const g of groups) if (r < g.length) result.push(g[r]);
+  }
+  return result;
+}
+
+/**
+ * Xếp màn theo [sawtoothOrder], rồi giãn cách: tại mỗi vị trí chọn màn đầu
+ * tiên trong [window] màn kế tiếp (chưa có thì tìm xa tới 4 × [window]) thoả
+ * mọi điều kiện:
+ * - không trùng chủ đề (tên) với [minGap] màn trước;
+ * - không cùng nhóm (`group`) với [groupGap] màn trước;
+ * - màn đối xứng (`symmetric`) không nằm trong [symmetricFrom] màn đầu và cách
+ *   màn đối xứng trước ít nhất [symmetricGap] màn.
+ * Không màn nào thoả thì nới dần: bỏ điều kiện đối xứng, rồi nhóm, rồi chủ đề.
  * Các màn trong [pinnedFirst] (id) được đặt lên đầu, trước mọi màn khác.
  */
-export function orderLevels(items, { window = 4, minGap = 12, pinnedFirst = [] } = {}) {
-  const remaining = [...items].sort((a, b) => a.score - b.score || a.cells - b.cells);
-  // Màn chọn tay để mở đầu (theo id, đúng thứ tự trong danh sách).
+export function orderLevels(
+  items,
+  { window = 6, minGap = 12, groupGap = 5, symmetricGap = 3, symmetricFrom = 20, pinnedFirst = [], chapter = 50 } = {},
+) {
   const ordered = [];
+  const rest = [...items];
   for (const id of pinnedFirst) {
-    const index = remaining.findIndex((it) => it.id === id);
+    const index = rest.findIndex((it) => it.id === id);
     if (index === -1) throw new Error(`Màn mở đầu "${id}" không có trong danh sách`);
-    ordered.push(remaining.splice(index, 1)[0]);
+    ordered.push(rest.splice(index, 1)[0]);
   }
+  const remaining = sawtoothOrder(rest, { chapter });
+  const checks = [
+    (it) => !it.symmetric || (ordered.length >= symmetricFrom && !ordered.slice(-symmetricGap).some((o) => o.symmetric)),
+    (it) => !it.group || !ordered.slice(-groupGap).some((o) => o.group === it.group),
+    (it) => !ordered.slice(-minGap).some((o) => subjectOf(o.title) === subjectOf(it.title)),
+  ];
   while (remaining.length) {
-    const recent = new Set(ordered.slice(-minGap).map((it) => subjectOf(it.title)));
-    let index = remaining.slice(0, window).findIndex((it) => !recent.has(subjectOf(it.title)));
-    if (index === -1) index = 0;
-    ordered.push(remaining.splice(index, 1)[0]);
+    let index = -1;
+    for (let relax = 0; relax <= checks.length && index === -1; relax++) {
+      const fits = (it) => checks.slice(relax).every((check) => check(it));
+      index = remaining.slice(0, window).findIndex(fits);
+      if (index === -1) index = remaining.slice(0, 4 * window).findIndex(fits);
+    }
+    ordered.push(remaining.splice(Math.max(index, 0), 1)[0]);
   }
   return ordered;
 }

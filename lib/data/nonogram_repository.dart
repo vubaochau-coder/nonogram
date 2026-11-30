@@ -128,6 +128,38 @@ class NonogramRepository {
     );
   }
 
+  // --- Công cụ tester ---
+
+  final _progressChanges = StreamController<void>.broadcast(sync: true);
+
+  /// Tiến độ vừa bị đổi ngoài màn chơi (công cụ tester), để trang chính tải
+  /// lại.
+  Stream<void> get progressChanges => _progressChanges.stream;
+
+  /// Tester: coi như đã hoàn thành đúng các màn `1..count` (xoá tiến độ cũ, cả
+  /// ván dở). `0` là người chơi mới; bằng tổng số màn là đã chơi hết.
+  Future<void> debugCompleteUpTo(int count) async {
+    final last = count.clamp(0, await getTotalLevels());
+    await _localService.clearAll();
+    final now = DateTime.now();
+    for (var level = 1; level <= last; level++) {
+      final puzzle = await getPuzzleByLevel(level);
+      if (puzzle == null) continue;
+      // Màn sau giải sau, để "vừa giải xong" là màn cuối cùng.
+      final at = now.subtract(Duration(minutes: last - level));
+      await _localService.saveCompletedProgress(
+        NonogramCompletedProgress(
+          puzzleId: puzzle.id,
+          level: level,
+          bestCompletionMs: const Duration(minutes: 1).inMilliseconds,
+          completedAt: at,
+          lastPlayedAt: at,
+        ),
+      );
+    }
+    _progressChanges.add(null);
+  }
+
   // --- Campaign ---
 
   Future<int> getCurrentLevel() async {
