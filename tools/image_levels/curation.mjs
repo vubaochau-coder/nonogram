@@ -64,18 +64,6 @@ export function solutionDistance(a, b) {
   return best / (rows * cols);
 }
 
-/** Thứ tự lấy màn trong một nhóm: rải đều theo độ khó (0, 1/2, 1/4, 3/4…). */
-function spreadOrder(items) {
-  const sorted = [...items].sort((a, b) => a.score - b.score || a.id.localeCompare(b.id));
-  const key = (i) => {
-    // Đảo bit thứ hạng (van der Corput) để lấy xen dễ / khó.
-    let x = 0;
-    for (let bit = 0.5, n = i + 1; n > 0; bit /= 2, n >>= 1) if (n & 1) x += bit;
-    return x;
-  };
-  return sorted.map((it, i) => [key(i), it]).sort((a, b) => a[0] - b[0]).map(([, it]) => it);
-}
-
 /**
  * Gom màn thành cụm: màn trùng gốc tên hoặc gần trùng hình với màn đại diện
  * của một cụm thì vào cụm đó. Màn đại diện là màn đầu tiên theo thứ tự ưu
@@ -108,10 +96,12 @@ function clusterLevels(candidates, nearDuplicate) {
  *
  * Mỗi cụm màn trùng giữ đúng một màn: màn không đối xứng đầu tiên của cụm
  * nếu có. Cụm toàn màn đối xứng chỉ được giữ trong hạn mức
- * [symmetricShare] của cả bộ, rải đều độ khó.
+ * [symmetricShare] của cả bộ, cụm khó trước (giữ màn khó nhất của cụm).
  *
- * Trả về `{chosen, report}`: `report` ghi cho từng id lý do giữ / bỏ
- * (`kept`, `keep`, `drop`, `near`, `stem`, `sym`) và màn liên quan (`ref`).
+ * Trả về `{chosen, report}`: `report` ghi cho từng id lý do giữ / bỏ và màn
+ * cùng cụm được giữ (`ref`). Màn bị bỏ ghi lý do nặng nhất: `sym` (đối xứng)
+ * > `near` (gần trùng hình với `ref`) > `stem` (cùng gốc tên); ngoài ra
+ * `kept`, `keep` (giữ tay), `drop` (bỏ tay).
  */
 export function curateLevels(items, { symmetricShare = 0.2, nearDuplicate = 0.12, keep = [], drop = [] } = {}) {
   const forced = new Set(keep);
@@ -125,12 +115,17 @@ export function curateLevels(items, { symmetricShare = 0.2, nearDuplicate = 0.12
     .sort((a, b) => Number(a.symmetric) - Number(b.symmetric) || a.id.localeCompare(b.id));
   const clusters = clusterLevels([...chosen, ...pool], nearDuplicate);
 
-  const take = (cluster, pick) => {
-    if (!forced.has(pick.id)) {
+  // Lý do nặng nhất khiến [m] bị bỏ, khi màn [ref] cùng cụm được giữ.
+  const worst = (m, ref) => {
+    if (m.symmetric) return 'sym';
+    return solutionDistance(m.solution, ref.solution) < nearDuplicate ? 'near' : 'stem';
+  };
+  const take = (cluster, pick, keepIt = true) => {
+    if (keepIt && !forced.has(pick.id)) {
       chosen.push(pick);
       report.set(pick.id, { why: 'kept' });
     }
-    for (const m of cluster.members) if (!report.has(m.id)) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: pick.id });
+    for (const m of cluster.members) if (!report.has(m.id)) report.set(m.id, { why: worst(m, pick), ref: pick.id });
   };
   // Cụm có màn giữ tay: màn đó đại diện cho cả cụm.
   const open = [];
@@ -143,18 +138,18 @@ export function curateLevels(items, { symmetricShare = 0.2, nearDuplicate = 0.12
     const pick = c.members.find((m) => !m.symmetric);
     if (pick) take(c, pick);
   }
-  // Màn đối xứng: tối đa [symmetricShare] cả bộ (s / (n + s) ≤ share).
-  const symmetricOnly = spreadOrder(open.filter((c) => c.members.every((m) => m.symmetric)));
+  // Màn đối xứng: tối đa [symmetricShare] cả bộ (s / (n + s) ≤ share),
+  // cụm có màn khó nhất được giữ trước.
+  const hardest = (c) => c.members.reduce((a, b) => (b.score > a.score ? b : a));
+  const symmetricOnly = open
+    .filter((c) => c.members.every((m) => m.symmetric))
+    .sort((a, b) => hardest(b).score - hardest(a).score || hardest(a).id.localeCompare(hardest(b).id));
   const asymmetric = chosen.filter((it) => !it.symmetric).length;
   let room = Math.floor((asymmetric * symmetricShare) / (1 - symmetricShare)) - chosen.filter((it) => it.symmetric).length;
   for (const c of symmetricOnly) {
-    if (room-- > 0) {
-      take(c, c.members[0]);
-      continue;
-    }
-    const [head, ...rest] = c.members;
-    report.set(head.id, { why: 'sym' });
-    for (const m of rest) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: head.id });
+    const head = hardest(c);
+    if (room-- <= 0) report.set(head.id, { why: 'sym' });
+    take(c, head, room >= 0);
   }
   return { chosen, report };
 }

@@ -100,7 +100,8 @@ giống nhau và không spam màn đối xứng. Số màn là kết quả, khô
    "Key 2"…). Mỗi cụm giữ đúng một màn: màn không đối xứng đầu tiên nếu có.
 2. Màn **đối xứng** (≥ 95% số ô trùng với ô đối xứng qua một trục) chiếm tối
    đa **20%** bộ màn: cụm toàn màn đối xứng chỉ được giữ trong hạn mức đó,
-   rải đều độ khó.
+   **cụm khó trước** (giữ màn khó nhất của cụm).
+   Màn bị bỏ ghi một lý do nặng nhất: đối xứng > gần trùng hình > trùng tên.
 3. Chọn tay trong `tools/image_levels/data/curation_overrides.json`:
    `keep` (id luôn giữ, kể cả màn đối xứng, và đại diện cho cụm của nó) và
    `drop` (id luôn bỏ). Màn mở đầu trong `data/pinned_first.json` cũng luôn
