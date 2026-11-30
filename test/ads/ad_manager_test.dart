@@ -29,6 +29,9 @@ class _FakeConsent implements ConsentGate {
 
   @override
   Future<void> reset() async => resets++;
+
+  @override
+  Future<List<String>> debugReport() async => ['resets: $resets'];
 }
 
 class _FakeSlot implements FullScreenAdSlot {

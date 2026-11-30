@@ -19,6 +19,18 @@ class TesterConsentSection extends StatefulWidget {
 
 class _TesterConsentSectionState extends State<TesterConsentSection> {
   bool _busy = false;
+  List<String> _report = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshReport();
+  }
+
+  Future<void> _refreshReport() async {
+    final report = await widget.ads.debugConsentReport();
+    if (mounted) setState(() => _report = report);
+  }
 
   Future<void> _run(Future<void> Function() action, String done) async {
     setState(() => _busy = true);
@@ -27,6 +39,7 @@ class _TesterConsentSectionState extends State<TesterConsentSection> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+    await _refreshReport();
     if (mounted) testerToast(context, done);
   }
 
@@ -67,6 +80,7 @@ class _TesterConsentSectionState extends State<TesterConsentSection> {
             'Máy thử nghiệm đã khai báo',
             '${AdTestDevices.ids.length} máy',
           ),
+          if (_report.isNotEmpty) _ReportBox(_report),
           const SizedBox(height: 8),
           TesterButtons([
             TesterBtn(
@@ -77,16 +91,45 @@ class _TesterConsentSectionState extends State<TesterConsentSection> {
             ),
             TesterBtn(
               'Mở "Quyền riêng tư quảng cáo"',
-              _busy || !required ? null : ads.showPrivacyOptions,
+              _busy || !required
+                  ? null
+                  : () => _run(ads.showPrivacyOptions, 'Đã đóng hộp thoại'),
             ),
           ]),
           const TesterNote(
             'Chỉ có tác dụng trên máy ảo và máy có trong AdTestDevices.ids '
             '(lib/ads/ad_config.dart). Thêm máy: chạy app bản dev, tìm '
             '"addTestDeviceHashedId" trong logcat rồi chép mã vào danh sách. '
-            'Nút thật nằm ở tab Tôi → Thêm và hộp Cài đặt trong màn chơi.',
+            'Nút thật nằm ở tab Tôi → Thêm và hộp Cài đặt trong màn chơi. '
+            'Khung xám là trạng thái của SDK đồng ý (UMP), chụp gửi khi báo '
+            'lỗi.',
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Raw consent SDK state, so a missing consent form can be explained.
+class _ReportBox extends StatelessWidget {
+  const _ReportBox(this.lines);
+
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Container(
+      key: const ValueKey('tester-consent-report'),
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: SelectableText(
+        lines.join('\n'),
+        style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
       ),
     );
   }
