@@ -3,7 +3,9 @@
 // dữ liệu của trang) thành đầu vào cho tools/build_levels.dart.
 //
 // Cách dùng:
-//   node tools/image_levels/picks_to_levels.mjs <picks.json | thư mục chứa picks/*.json> [--out=tools/image_levels/out]
+//   node tools/image_levels/picks_to_levels.mjs <picks.json | thư mục chứa picks/*.json> [--out=tools/image_levels/out] [--report=file.json]
+//
+// --report: ghi lý do giữ / bỏ của từng màn (để duyệt lại, không commit).
 //
 // Bản chụp kết quả duyệt đang dùng cho app: tools/image_levels/data/picks.json.
 //
@@ -139,7 +141,15 @@ if (problems.length) console.warn(`Bỏ ${problems.length} màn không giải đ
 // Màn mở đầu chọn tay (danh sách id), xem tools/image_levels/README.md.
 const pinnedFile = path.join(here, 'data', 'pinned_first.json');
 const pinnedFirst = fs.existsSync(pinnedFile) ? JSON.parse(fs.readFileSync(pinnedFile, 'utf8')) : [];
-const curated = curateLevels(levels, { keep: pinnedFirst });
+// Màn giữ / bỏ chọn tay (danh sách id), xem docs/level_format.md.
+const overridesFile = path.join(here, 'data', 'curation_overrides.json');
+const overrides = fs.existsSync(overridesFile) ? JSON.parse(fs.readFileSync(overridesFile, 'utf8')) : {};
+const { chosen: curated, report } = curateLevels(levels, {
+  keep: [...pinnedFirst, ...(overrides.keep ?? [])],
+  drop: overrides.drop ?? [],
+});
+const reportArg = process.argv.find((a) => a.startsWith('--report='));
+if (reportArg) fs.writeFileSync(reportArg.slice(9), JSON.stringify(Object.fromEntries(report), null, 1) + '\n');
 const symmetricCount = curated.filter((it) => it.symmetric).length;
 console.log(`Tuyển chọn: ${curated.length}/${levels.length} màn, ${symmetricCount} màn đối xứng`);
 const ordered = orderLevels(curated, { pinnedFirst });

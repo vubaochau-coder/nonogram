@@ -94,13 +94,21 @@ assets đã commit, nên CI sẽ chặn dữ liệu hỏng.
 `tools/image_levels/picks_to_levels.mjs` không lấy hết các màn đã duyệt mà
 tuyển chọn lại (`curation.mjs`), ưu tiên sự phong phú hơn số lượng:
 
-1. Bỏ màn gần trùng: cùng kích thước và khác nhau dưới 12% số ô (so cả bản
-   lật), hoặc trùng gốc tên ("Stairs Up" / "Stairs Down", "Key 2"…).
+1. Gom màn gần trùng thành **cụm**: cùng kích thước và khác nhau dưới 12% số
+   ô (so cả bản lật), hoặc trùng gốc tên ("Stairs Up" / "Stairs Down",
+   "Key 2"…). Mỗi cụm giữ nhiều nhất một màn.
 2. Chia theo nhóm chủ đề (hai từ đầu tên icon của bộ Nikoichu, các bộ khác
-   theo bộ), lấy vòng tròn mỗi nhóm một màn tới khi đủ **500 màn**; trong
-   nhóm ưu tiên màn không đối xứng, rải đều độ khó.
+   theo bộ), lấy vòng tròn mỗi nhóm một cụm tới khi đủ **500 màn**; trong
+   nhóm ưu tiên cụm có màn không đối xứng, rải đều độ khó. Cụm nằm trong hàng
+   đợi của mọi nhóm có màn trong cụm. Tới lượt thì cụm giữ màn đầu tiên còn
+   hợp lệ (không đối xứng trước): màn đại diện bị loại thì màn khác trong cụm
+   thế chỗ.
 3. Màn **đối xứng** (≥ 95% số ô trùng với ô đối xứng qua một trục) chiếm tối
    đa **20%**.
+4. Chọn tay trong `tools/image_levels/data/curation_overrides.json`:
+   `keep` (id luôn giữ, kể cả màn trùng / đối xứng, vẫn tính vào 500 màn) và
+   `drop` (id luôn bỏ). Màn mở đầu trong `data/pinned_first.json` cũng luôn
+   được giữ. `--report=<file>` ghi lý do giữ / bỏ của từng màn để duyệt lại.
 
 Thứ tự (`ordering.mjs`):
 

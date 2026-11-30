@@ -78,44 +78,98 @@ function spreadOrder(items) {
 }
 
 /**
- * Chọn bộ màn từ [items] (mỗi phần tử có `id`, `title`, `score`, `solution`,
- * `group`). Màn trong [keep] (id) luôn được giữ.
+ * Gom màn thành cụm: màn trùng gốc tên hoặc gần trùng hình với màn đại diện
+ * của một cụm thì vào cụm đó. Màn đại diện là màn đầu tiên theo thứ tự ưu
+ * tiên (màn giữ tay, rồi màn không đối xứng).
  */
-export function curateLevels(items, { target = 500, groupCap = 25, symmetricShare = 0.2, nearDuplicate = 0.12, keep = [] } = {}) {
-  const kept = new Set(keep);
-  // Màn được giữ, rồi màn không đối xứng, được ưu tiên khi bỏ màn trùng.
-  const priority = (it) => (kept.has(it.id) ? 0 : it.symmetric ? 2 : 1);
-  const candidates = [...items].sort((a, b) => priority(a) - priority(b) || a.id.localeCompare(b.id));
-  const unique = [];
-  const titles = new Set();
+function clusterLevels(candidates, nearDuplicate) {
+  const clusters = [];
+  const byStem = new Map();
   for (const it of candidates) {
-    const title = titleStem(it.title);
-    const duplicate = titles.has(title) || unique.some((u) => solutionDistance(u.solution, it.solution) < nearDuplicate);
-    if (duplicate && !kept.has(it.id)) continue;
-    titles.add(title);
-    unique.push(it);
+    const stem = titleStem(it.title);
+    const sameStem = byStem.get(stem);
+    const near = sameStem ? null : clusters.find((c) => solutionDistance(c.members[0].solution, it.solution) < nearDuplicate);
+    const cluster = sameStem ?? near;
+    if (cluster) {
+      cluster.members.push(it);
+      it.duplicateKind = sameStem ? 'stem' : 'near';
+      continue;
+    }
+    const created = { members: [it], id: it.id, score: it.score };
+    byStem.set(stem, created);
+    clusters.push(created);
+  }
+  return clusters;
+}
+
+/**
+ * Chọn bộ màn từ [items] (mỗi phần tử có `id`, `title`, `score`, `solution`,
+ * `group`, `symmetric`). Màn trong [keep] (id) luôn được giữ, màn trong
+ * [drop] luôn bị bỏ (chọn tay, xem data/curation_overrides.json).
+ *
+ * Mỗi cụm màn trùng chỉ giữ một màn. Cụm được xếp vào hàng đợi của mọi nhóm
+ * chủ đề có màn trong cụm; khi tới lượt, cụm giữ màn đầu tiên còn hợp lệ
+ * (không đối xứng trước), nên màn đại diện bị loại thì màn khác thế chỗ.
+ *
+ * Trả về `{chosen, report}`: `report` ghi cho từng id lý do giữ / bỏ
+ * (`kept`, `keep`, `drop`, `near`, `stem`, `sym`, `group`) và màn liên quan.
+ */
+export function curateLevels(items, { target = 500, groupCap = 25, symmetricShare = 0.2, nearDuplicate = 0.12, keep = [], drop = [] } = {}) {
+  const forced = new Set(keep);
+  const banned = new Set(drop);
+  const report = new Map();
+  for (const it of items) if (banned.has(it.id) && !forced.has(it.id)) report.set(it.id, { why: 'drop' });
+
+  const priority = (it) => (it.symmetric ? 1 : 0);
+  const pool = items
+    .filter((it) => !report.has(it.id) && !forced.has(it.id))
+    .sort((a, b) => priority(a) - priority(b) || a.id.localeCompare(b.id));
+  const chosen = items.filter((it) => forced.has(it.id));
+  for (const it of chosen) report.set(it.id, { why: 'keep' });
+  // Màn giữ tay chiếm chỗ của cụm màn giống nó.
+  const all = clusterLevels([...chosen, ...pool], nearDuplicate);
+  const clusters = all.filter((c) => !c.members.some((m) => forced.has(m.id)));
+  for (const c of all) {
+    const pick = c.members.find((m) => forced.has(m.id));
+    if (pick) for (const m of c.members) if (!report.has(m.id)) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: pick.id });
   }
 
-  const groups = new Map();
-  for (const it of unique) groups.set(it.group, [...(groups.get(it.group) ?? []), it]);
-  // Trong mỗi nhóm: màn được giữ, rồi màn không đối xứng, rải đều độ khó.
-  const queues = [...groups.keys()].sort().map((g) => {
-    const members = groups.get(g);
-    const order = (filter) => spreadOrder(members.filter(filter));
-    return [...order((it) => kept.has(it.id)), ...order((it) => !kept.has(it.id) && !it.symmetric), ...order((it) => !kept.has(it.id) && it.symmetric)];
+  const queues = new Map();
+  for (const c of clusters) {
+    for (const g of new Set(c.members.map((m) => m.group))) queues.set(g, [...(queues.get(g) ?? []), c]);
+  }
+  // Trong mỗi nhóm: cụm có màn không đối xứng trước, rải đều độ khó.
+  const hasAsymmetric = (c) => c.members.some((m) => !m.symmetric);
+  const ordered = [...queues.keys()].sort().map((g) => {
+    const list = queues.get(g);
+    return [...spreadOrder(list.filter(hasAsymmetric)), ...spreadOrder(list.filter((c) => !hasAsymmetric(c)))];
   });
 
   const maxSymmetric = Math.floor(target * symmetricShare);
-  const chosen = [];
-  let symmetric = 0;
+  let symmetric = chosen.filter((it) => it.symmetric).length;
+  const done = new Set();
+  const cursor = ordered.map(() => 0);
   for (let round = 0; round < groupCap && chosen.length < target; round++) {
-    for (const queue of queues) {
-      const next = queue[round];
-      if (!next || chosen.length >= target) continue;
-      if (next.symmetric && symmetric >= maxSymmetric && !kept.has(next.id)) continue;
-      if (next.symmetric) symmetric++;
-      chosen.push(next);
-    }
+    ordered.forEach((queue, q) => {
+      while (cursor[q] < queue.length && done.has(queue[cursor[q]])) cursor[q]++;
+      const cluster = queue[cursor[q]];
+      if (!cluster || chosen.length >= target) return;
+      done.add(cluster);
+      const pick = cluster.members.find((m) => !m.symmetric) ?? (symmetric < maxSymmetric ? cluster.members[0] : null);
+      if (!pick) return;
+      if (pick.symmetric) symmetric++;
+      chosen.push(pick);
+      report.set(pick.id, { why: 'kept' });
+      for (const m of cluster.members) if (m !== pick) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: pick.id });
+    });
   }
-  return chosen;
+  // Cụm không được chọn: màn đại diện bị loại vì hạn mức, các màn còn lại
+  // ghi là trùng với nó.
+  for (const c of clusters) {
+    if (c.members.some((m) => report.get(m.id)?.why === 'kept')) continue;
+    const [head, ...rest] = c.members;
+    report.set(head.id, { why: done.has(c) ? 'sym' : 'group' });
+    for (const m of rest) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: head.id });
+  }
+  return { chosen, report };
 }
