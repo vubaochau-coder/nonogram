@@ -14,6 +14,7 @@ class FakeAdService extends AdService {
   int levelExits = 0;
   int privacyShown = 0;
   int consentResets = 0;
+  List<String> consentReport = const ['Consent status: unknown'];
 
   set privacyRequired(bool value) => _privacy.value = value;
 
@@ -43,4 +44,7 @@ class FakeAdService extends AdService {
 
   @override
   Future<void> debugResetConsent() async => consentResets++;
+
+  @override
+  Future<List<String>> debugConsentReport() async => consentReport;
 }

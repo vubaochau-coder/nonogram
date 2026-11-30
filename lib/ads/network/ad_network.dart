@@ -36,6 +36,10 @@ abstract class ConsentGate {
   /// Forget the stored consent choice (tester tools only), so the next
   /// [gather] asks again.
   Future<void> reset();
+
+  /// Tester tools only: current consent state and the last SDK error, as
+  /// short human-readable lines.
+  Future<List<String>> debugReport();
 }
 
 /// Kết quả hiện một quảng cáo toàn màn hình.

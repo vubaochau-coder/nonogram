@@ -90,6 +90,9 @@ class AdManager extends AdService {
   }
 
   @override
+  Future<List<String>> debugConsentReport() => _network.consent.debugReport();
+
+  @override
   Future<bool> showRewarded(AdPlacement placement) async {
     assert(placement.format == AdFormat.rewarded);
     final result = await _show(placement);

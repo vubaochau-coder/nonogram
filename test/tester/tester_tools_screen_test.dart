@@ -137,6 +137,7 @@ void main() {
     await tester.ensureVisible(find.text('Xoá lựa chọn & hỏi lại'));
     await tester.pumpAndSettle();
     expect(find.text('ẩn (không cần)'), findsOneWidget);
+    expect(find.text('Consent status: unknown'), findsOneWidget);
     final open = find.text('Mở "Quyền riêng tư quảng cáo"');
     expect(
       tester

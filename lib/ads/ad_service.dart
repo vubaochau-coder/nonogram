@@ -38,6 +38,9 @@ abstract class AdService {
   /// Tester tools only: forget the stored consent choice and ask again, so
   /// a changed debug geography takes effect without reinstalling the app.
   Future<void> debugResetConsent();
+
+  /// Tester tools only: consent state and last consent SDK error.
+  Future<List<String>> debugConsentReport();
 }
 
 /// Không có quảng cáo.
@@ -69,4 +72,7 @@ class NoAdService extends AdService {
 
   @override
   Future<void> debugResetConsent() async {}
+
+  @override
+  Future<List<String>> debugConsentReport() async => const [];
 }

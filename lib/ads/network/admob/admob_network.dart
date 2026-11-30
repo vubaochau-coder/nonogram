@@ -51,6 +51,7 @@ class _UmpConsentGate implements ConsentGate {
   _UmpConsentGate(this._debugEea);
 
   final bool Function()? _debugEea;
+  String? _lastError;
 
   ConsentRequestParameters _parameters() {
     if (_debugEea?.call() != true) return ConsentRequestParameters();
@@ -69,14 +70,15 @@ class _UmpConsentGate implements ConsentGate {
       if (!done.isCompleted) done.complete();
     }
 
+    _lastError = null;
     ConsentInformation.instance.requestConsentInfoUpdate(
       _parameters(),
       () => ConsentForm.loadAndShowConsentFormIfRequired((error) {
-        if (error != null) debugPrint('Consent form: ${error.message}');
+        if (error != null) _fail('Consent form', error);
         finish();
       }),
       (error) {
-        debugPrint('Consent info update: ${error.message}');
+        _fail('Consent info update', error);
         finish();
       },
     );
@@ -95,7 +97,7 @@ class _UmpConsentGate implements ConsentGate {
   Future<void> showPrivacyOptions() {
     final done = Completer<void>();
     ConsentForm.showPrivacyOptionsForm((error) {
-      if (error != null) debugPrint('Privacy options: ${error.message}');
+      if (error != null) _fail('Privacy options', error);
       if (!done.isCompleted) done.complete();
     });
     return done.future;
@@ -103,4 +105,22 @@ class _UmpConsentGate implements ConsentGate {
 
   @override
   Future<void> reset() => ConsentInformation.instance.reset();
+
+  void _fail(String step, FormError error) {
+    _lastError = '$step: ${error.errorCode} ${error.message}';
+    debugPrint(_lastError);
+  }
+
+  @override
+  Future<List<String>> debugReport() async {
+    final info = ConsentInformation.instance;
+    return [
+      'EEA debug: ${_debugEea?.call() == true ? 'on' : 'off'}',
+      'Consent status: ${(await info.getConsentStatus()).name}',
+      'Form available: ${await info.isConsentFormAvailable()}',
+      'Privacy options: ${(await info.getPrivacyOptionsRequirementStatus()).name}',
+      'Can request ads: ${await info.canRequestAds()}',
+      'Last error: ${_lastError ?? 'none'}',
+    ];
+  }
 }
