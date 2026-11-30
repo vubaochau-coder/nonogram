@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:nonogram/core/app_bloc.dart';
@@ -19,6 +21,19 @@ class NonogramDashboardBloc
       transformer: sequential(),
     );
     on<RefreshRequested>(_onRefreshRequested, transformer: droppable());
+    // Tester tools change progress while the dashboard stays alive in the
+    // home tab stack.
+    _progressChanges = _repository.progressChanges.listen(
+      (_) => add(const RefreshRequested()),
+    );
+  }
+
+  late final StreamSubscription<void> _progressChanges;
+
+  @override
+  Future<void> close() {
+    _progressChanges.cancel();
+    return super.close();
   }
 
   Future<void> _onDashboardInitialized(

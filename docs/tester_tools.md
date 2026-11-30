@@ -7,7 +7,7 @@ Tester → Công cụ tester**.
 | --- | --- |
 | **Ngày & điểm danh** | Tua giờ của game ±1 / +7 ngày (không đổi giờ điện thoại), điểm danh liền nhiều ngày tới quà mốc, xoá dữ liệu điểm danh. Lượt trong ngày của gói premium cũng hết hạn theo ngày đã tua. Lùi ngày thì tự gỡ chặn chống chỉnh giờ. |
 | **Gói không quảng cáo** | Chọn **Cửa hàng giả** (mặc định, không tốn tiền) hoặc **Google Play** thật. Với cửa hàng giả: chọn kết quả khi bấm mua (thành công / chờ thanh toán / huỷ / lỗi), hoàn tất giao dịch chờ, coi như đã mua, giả lập hoàn tiền (thu hồi gói). |
-| **Màn chơi** | Nút ⚡ **Giải ngay** trên thanh tiêu đề màn chơi (màn ngang: cột trái): tô đúng đáp án, hoàn thành màn như khi tự giải (lưu tiến độ, hiệu ứng, màn kết quả). |
+| **Màn chơi** | Nút ⚡ **Giải ngay** trên thanh tiêu đề màn chơi (màn ngang: cột trái): tô đúng đáp án, hoàn thành màn như khi tự giải (lưu tiến độ, hiệu ứng, màn kết quả). **Hoàn thành tới màn x / tổng**: coi như đã giải các màn 1..x (xoá ván dở), màn x + 1 là màn tiếp theo; nút **Tới màn cuối** (chỉ còn màn cuối để test giải xong toàn bộ), **Hoàn thành hết**, **Xoá tiến độ** (như người chơi mới). |
 | **Kho gợi ý / gậy phép** | +10 gợi ý, +10 gậy phép, hoặc đưa về 0 để test nút xem quảng cáo có thưởng. |
 | **Quảng cáo & đánh giá** | Bỏ giãn cách 5 phút của quảng cáo xen kẽ; đặt lại lời mời đánh giá (hỏi lại từ màn đã giải thứ 5). |
 | **Đồng ý quảng cáo (GDPR)** | Giả lập người dùng ở EEA: xoá lựa chọn đồng ý đã lưu rồi hỏi lại, để thấy hộp thoại đồng ý và nút **Quyền riêng tư quảng cáo** (tab Tôi → Thêm, hộp Cài đặt trong màn chơi) như người dùng châu Âu. Có nút mở thẳng hộp thoại đổi lựa chọn. |

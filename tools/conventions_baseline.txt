@@ -17,7 +17,7 @@ lib/screens/play/sections/nonogram_board_shell_section.dart 324
 lib/screens/play/sections/nonogram_completion_result_section.dart 330
 lib/screens/play/views/wand_action.dart 338
 lib/screens/tutorial/nonogram_tutorial_controller.dart 824
-lib/tester/tester_tools_screen.dart 519
+lib/tester/tester_tools_screen.dart 494
 test/screens/nonogram_bloc_test.dart 967
 test/screens/nonogram_board_gestures_test.dart 923
 test/engine/nonogram_engine_test.dart 340

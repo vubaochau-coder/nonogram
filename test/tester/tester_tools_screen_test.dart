@@ -121,10 +121,39 @@ void main() {
     // Chờ thông báo dưới đáy màn hình tắt (nó che các nút ở đáy).
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('+10 gợi ý'), 200);
+    await tester.scrollUntilVisible(
+      find.text('+10 gợi ý'),
+      200,
+      scrollable: _list,
+    );
+    await tester.ensureVisible(find.text('+10 gợi ý'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('+10 gợi ý'));
     await tester.pumpAndSettle();
     expect((await repository.getPowerUps()).hints, greaterThanOrEqualTo(10));
+  });
+
+  testWidgets('jumps the campaign to any level', (tester) async {
+    await pump(tester, const TesterToolsScreen());
+    final field = find.widgetWithText(TextField, 'Hoàn thành tới màn (0–10)');
+    await tester.scrollUntilVisible(field, 200, scrollable: _list);
+    await tester.ensureVisible(find.text('Xoá tiến độ'));
+    await tester.pumpAndSettle();
+    expect(find.text('0/10 màn'), findsOneWidget);
+
+    await tester.enterText(field, '4');
+    await tester.tap(find.text('Hoàn thành tới màn này'));
+    await tester.pumpAndSettle();
+    expect(find.text('4/10 màn'), findsOneWidget);
+    expect(await repository.getNextPlayableLevel(), 5);
+
+    await tester.tap(find.text('Tới màn cuối'));
+    await tester.pumpAndSettle();
+    expect(await repository.getNextPlayableLevel(), 10);
+
+    await tester.tap(find.text('Hoàn thành hết'));
+    await tester.pumpAndSettle();
+    expect(await repository.getNextPlayableLevel(), isNull);
   });
 
   testWidgets('simulated EEA resets consent and opens ad privacy', (
@@ -133,7 +162,7 @@ void main() {
     final ads = FakeAdService();
     await pump(tester, const TesterToolsScreen(), ads: ads);
     final eea = find.byKey(const ValueKey('tester-consent-eea'));
-    await tester.scrollUntilVisible(eea, 200);
+    await tester.scrollUntilVisible(eea, 200, scrollable: _list);
     await tester.ensureVisible(find.text('Xoá lựa chọn & hỏi lại'));
     await tester.pumpAndSettle();
     expect(find.text('ẩn (không cần)'), findsOneWidget);
@@ -161,3 +190,6 @@ void main() {
     expect(ads.privacyShown, 1);
   });
 }
+
+/// The tools list (text fields add scrollables of their own).
+final _list = find.byType(Scrollable).first;

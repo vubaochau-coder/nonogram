@@ -35,6 +35,29 @@ void main() {
       },
     );
 
+    test('debugCompleteUpTo completes exactly levels 1..count', () async {
+      await repository.saveCompletedProgress(_mockProgress(7));
+      await repository.saveCurrentProgress(_mockSnapshot(8));
+      var changes = 0;
+      final sub = repository.progressChanges.listen((_) => changes++);
+      addTearDown(sub.cancel);
+
+      await repository.debugCompleteUpTo(3);
+      final completed = await repository.getCompletedProgress();
+      expect(completed.map((e) => e.level).toSet(), {1, 2, 3});
+      final first = await repository.getPuzzleByLevel(1);
+      expect(completed.firstWhere((e) => e.level == 1).puzzleId, first!.id);
+      expect(await repository.getCurrentProgress(), isNull);
+      expect(await repository.getNextPlayableLevel(), 4);
+      expect(changes, 1);
+
+      await repository.debugCompleteUpTo(99);
+      expect(await repository.getNextPlayableLevel(), isNull);
+
+      await repository.debugCompleteUpTo(0);
+      expect(await repository.getCompletedProgress(), isEmpty);
+    });
+
     test('getCurrentLevel prioritizes in-progress session', () async {
       await repository.saveCompletedProgress(_mockProgress(1));
 
