@@ -8,6 +8,7 @@ import '../../ad_events.dart';
 import '../../ad_placement.dart';
 import '../ad_network.dart';
 import 'admob_slot.dart';
+import 'admob_test_device.dart';
 
 /// Google AdMob. Bật đấu giá (bidding) với các mạng khác chỉ cần cấu hình
 /// trên web AdMob và thêm package adapter tương ứng (`gma_mediation_*`), không
@@ -53,18 +54,24 @@ class _UmpConsentGate implements ConsentGate {
   final bool Function()? _debugEea;
   String? _lastError;
 
-  ConsentRequestParameters _parameters() {
-    if (_debugEea?.call() != true) return ConsentRequestParameters();
+  bool get _eea => _debugEea?.call() == true;
+
+  /// Debug geography only applies to test devices: in EEA mode, this device
+  /// is always one, so testers need not copy its ID from logcat.
+  Future<ConsentRequestParameters> _parameters() async {
+    if (!_eea) return ConsentRequestParameters();
+    final own = await AdMobTestDevice.hashedId();
     return ConsentRequestParameters(
       consentDebugSettings: ConsentDebugSettings(
         debugGeography: DebugGeography.debugGeographyEea,
-        testIdentifiers: AdTestDevices.ids,
+        testIdentifiers: [...AdTestDevices.ids, ?own],
       ),
     );
   }
 
   @override
-  Future<void> gather() {
+  Future<void> gather() async {
+    final parameters = await _parameters();
     final done = Completer<void>();
     void finish() {
       if (!done.isCompleted) done.complete();
@@ -72,7 +79,7 @@ class _UmpConsentGate implements ConsentGate {
 
     _lastError = null;
     ConsentInformation.instance.requestConsentInfoUpdate(
-      _parameters(),
+      parameters,
       () => ConsentForm.loadAndShowConsentFormIfRequired((error) {
         if (error != null) _fail('Consent form', error);
         finish();
@@ -82,7 +89,7 @@ class _UmpConsentGate implements ConsentGate {
         finish();
       },
     );
-    return done.future;
+    await done.future;
   }
 
   @override
@@ -115,7 +122,8 @@ class _UmpConsentGate implements ConsentGate {
   Future<List<String>> debugReport() async {
     final info = ConsentInformation.instance;
     return [
-      'EEA debug: ${_debugEea?.call() == true ? 'on' : 'off'}',
+      'EEA debug: ${_eea ? 'on' : 'off'}',
+      'This device: ${await AdMobTestDevice.hashedId() ?? 'unknown'}',
       'Consent status: ${(await info.getConsentStatus()).name}',
       'Form available: ${await info.isConsentFormAvailable()}',
       'Privacy options: ${(await info.getPrivacyOptionsRequirementStatus()).name}',

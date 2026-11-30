@@ -17,15 +17,15 @@ dữ liệu người chơi.
 
 ## Test hộp thoại đồng ý (EEA)
 
-Giả lập EEA chỉ có tác dụng trên máy ảo và trên máy có trong
-`AdTestDevices.ids` (`lib/ads/ad_config.dart`). Thêm một máy thật:
+Vào **Công cụ tester → Đồng ý quảng cáo (GDPR)** và bật **Giả lập người dùng
+ở EEA**. Máy đang dùng tự được khai báo là máy thử nghiệm của SDK đồng ý
+(UMP), nên không cần chép mã từ logcat. Hộp thoại đồng ý hiện ra; sau đó nút
+**Quyền riêng tư quảng cáo** xuất hiện ở tab Tôi.
 
-1. Cài bản `dev`, mở app khi đang cắm cáp, xem logcat.
-2. Tìm dòng có `addTestDeviceHashedId("...")` (hoặc `setTestDeviceIds`), chép
-   mã trong ngoặc vào `AdTestDevices.ids`.
-3. Build lại, vào **Công cụ tester → Đồng ý quảng cáo (GDPR)** và bật **Giả
-   lập người dùng ở EEA**. Hộp thoại đồng ý hiện ra; sau đó nút **Quyền riêng
-   tư quảng cáo** xuất hiện ở tab Tôi.
+Khung xám trong mục này là trạng thái thật của UMP (`Consent status`, `Form
+available`, lỗi gần nhất…). Dòng `This device` là mã thử nghiệm của máy. Mã
+này phụ thuộc khoá ký app: bản `dev` từ Firebase và bản tải từ Google Play
+trên cùng một máy có mã khác nhau.
 
 Muốn kiểm tra lại như người dùng mới: bấm **Xoá lựa chọn & hỏi lại**. Tắt giả
 lập thì app quay về vùng thật của máy (ở Việt Nam nút sẽ ẩn).

@@ -97,12 +97,10 @@ class _TesterConsentSectionState extends State<TesterConsentSection> {
             ),
           ]),
           const TesterNote(
-            'Chỉ có tác dụng trên máy ảo và máy có trong AdTestDevices.ids '
-            '(lib/ads/ad_config.dart). Thêm máy: chạy app bản dev, tìm '
-            '"addTestDeviceHashedId" trong logcat rồi chép mã vào danh sách. '
-            'Nút thật nằm ở tab Tôi → Thêm và hộp Cài đặt trong màn chơi. '
-            'Khung xám là trạng thái của SDK đồng ý (UMP), chụp gửi khi báo '
-            'lỗi.',
+            'Máy đang dùng tự được coi là máy thử nghiệm khi bật giả lập '
+            '(mã của nó ở dòng "This device"). Nút thật nằm ở tab Tôi → Thêm '
+            'và hộp Cài đặt trong màn chơi. Khung xám là trạng thái của SDK '
+            'đồng ý (UMP), chụp gửi khi báo lỗi.',
           ),
         ],
       ),
