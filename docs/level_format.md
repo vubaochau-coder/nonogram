@@ -71,13 +71,13 @@ Tuỳ chọn hay dùng:
 assets đã commit, nên CI sẽ chặn dữ liệu hỏng.
 
 > Dữ liệu hiện tại: **596 màn** có giấy phép dùng thương mại, tuyển chọn từ
-> 1.061 màn đã duyệt; 249 màn có ô ghim (xem `tools/image_levels/README.md`
+> 1.061 màn đã duyệt; 291 màn có ô ghim (xem `tools/image_levels/README.md`
 > và `docs/credits.md`):
 >
-> - 1-bit Pixel Icons của Nikoichu (CC0): 556 màn (gồm 1 màn Tux)
+> - 1-bit Pixel Icons của Nikoichu (CC0): 555 màn (gồm 1 màn Tux)
 > - Streamline Pixel (CC BY 4.0): 23 màn
-> - Pixelarticons (MIT): 11 màn
-> - nonogram-db (CC BY 3.0 / CC BY-SA 4.0): 6 màn dùng nguyên bản
+> - Pixelarticons (MIT): 10 màn
+> - nonogram-db (CC BY 3.0 / CC BY-SA 4.0): 8 màn dùng nguyên bản
 >
 > Sinh lại bằng:
 >

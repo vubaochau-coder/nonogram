@@ -5121,31 +5121,26 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-RPG_Item_Accessory_Trinket_Equipment_Slot_Finger_Ring_Jewelry",
-  "title": "Item Accessory Trinket Equipment Slot Finger Ring Jewelry",
+  "source_puzzle_id": "nikoichu-1bit-Cosmetics_Soap_Bar_Bubbles_Foam",
+  "title": "Soap Bar Bubbles Foam",
   "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.59,
-  "rows": 12,
-  "cols": 10,
+  "difficulty_score": 0.57,
+  "rows": 13,
+  "cols": 15,
   "solution": [
-   "0001111000",
-   "0001001000",
-   "0011001100",
-   "0110110110",
-   "1100000011",
-   "1000110001",
-   "1001111001",
-   "1001111001",
-   "1000110001",
-   "1100000011",
-   "0110000110",
-   "0011111100"
-  ],
-  "pinned": [
-   [
-    0,
-    3
-   ]
+   "000000011100000",
+   "001111010100000",
+   "011001111111100",
+   "110000101000110",
+   "100011111100010",
+   "101100000011010",
+   "101011111101111",
+   "110100000010101",
+   "010100000010111",
+   "010011111100100",
+   "010000000000100",
+   "011000000001100",
+   "001111111111000"
   ],
   "level": 196,
   "difficulty": "4/10"
@@ -5179,31 +5174,6 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Cosmetics_Soap_Bar_Bubbles_Foam",
-  "title": "Soap Bar Bubbles Foam",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.57,
-  "rows": 13,
-  "cols": 15,
-  "solution": [
-   "000000011100000",
-   "001111010100000",
-   "011001111111100",
-   "110000101000110",
-   "100011111100010",
-   "101100000011010",
-   "101011111101111",
-   "110100000010101",
-   "010100000010111",
-   "010011111100100",
-   "010000000000100",
-   "011000000001100",
-   "001111111111000"
-  ],
-  "level": 198,
-  "difficulty": "4/10"
- },
- {
   "source_puzzle_id": "nikoichu-1bit-Travel_Roadway_Turn_Corner_Curve",
   "title": "Roadway Turn Corner Curve",
   "author": "1-bit Pixel Icons (Nikoichu)",
@@ -5232,6 +5202,40 @@
    [
     7,
     7
+   ]
+  ],
+  "level": 198,
+  "difficulty": "4/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Hats_Balloon_Party",
+  "title": "Balloon Party",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.59,
+  "rows": 16,
+  "cols": 10,
+  "solution": [
+   "0011111000",
+   "0110001100",
+   "1100000110",
+   "1000000010",
+   "1000000010",
+   "1000000010",
+   "1000000010",
+   "1100000110",
+   "0110001100",
+   "0011011000",
+   "0001110000",
+   "0001011110",
+   "0011101011",
+   "0010101101",
+   "0010011111",
+   "0011110000"
+  ],
+  "pinned": [
+   [
+    2,
+    0
    ]
   ],
   "level": 199,
@@ -5323,34 +5327,34 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Hats_Balloon_Party",
-  "title": "Balloon Party",
+  "source_puzzle_id": "nikoichu-1bit-Emoji_Face_Smiling_Smiley",
+  "title": "Face Smiling Smiley",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.59,
-  "rows": 16,
-  "cols": 10,
+  "rows": 12,
+  "cols": 12,
   "solution": [
-   "0011111000",
-   "0110001100",
-   "1100000110",
-   "1000000010",
-   "1000000010",
-   "1000000010",
-   "1000000010",
-   "1100000110",
-   "0110001100",
-   "0011011000",
-   "0001110000",
-   "0001011110",
-   "0011101011",
-   "0010101101",
-   "0010011111",
-   "0011110000"
+   "001111111100",
+   "011000000110",
+   "110000000011",
+   "100110011001",
+   "100110011001",
+   "100000000001",
+   "101000000101",
+   "100100001001",
+   "100011110001",
+   "110000000011",
+   "011000000110",
+   "001111111100"
   ],
   "pinned": [
    [
-    2,
-    0
+    7,
+    3
+   ],
+   [
+    6,
+    9
    ]
   ],
   "level": 203,
@@ -5444,35 +5448,25 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Emoji_Face_Smiling_Smiley",
-  "title": "Face Smiling Smiley",
+  "source_puzzle_id": "nikoichu-1bit-Cosmetics_Perfume_Bottle_Aroma_Smell_1",
+  "title": "Perfume Bottle Aroma Smell",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.59,
   "rows": 12,
-  "cols": 12,
+  "cols": 13,
   "solution": [
-   "001111111100",
-   "011000000110",
-   "110000000011",
-   "100110011001",
-   "100110011001",
-   "100000000001",
-   "101000000101",
-   "100100001001",
-   "100011110001",
-   "110000000011",
-   "011000000110",
-   "001111111100"
-  ],
-  "pinned": [
-   [
-    7,
-    3
-   ],
-   [
-    6,
-    9
-   ]
+   "0111111111000",
+   "1100011001000",
+   "1000001001000",
+   "1100011111100",
+   "0111110000100",
+   "0001111111111",
+   "0001000000001",
+   "0001000000001",
+   "0001100000011",
+   "0000100000010",
+   "0000110000110",
+   "0000011111100"
   ],
   "level": 207,
   "difficulty": "4/10"
@@ -5506,25 +5500,35 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Cosmetics_Perfume_Bottle_Aroma_Smell_1",
-  "title": "Perfume Bottle Aroma Smell",
+  "source_puzzle_id": "nikoichu-1bit-Sports_Bowling_Pin",
+  "title": "Bowling Pin",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.59,
-  "rows": 12,
-  "cols": 13,
+  "rows": 16,
+  "cols": 8,
   "solution": [
-   "0111111111000",
-   "1100011001000",
-   "1000001001000",
-   "1100011111100",
-   "0111110000100",
-   "0001111111111",
-   "0001000000001",
-   "0001000000001",
-   "0001100000011",
-   "0000100000010",
-   "0000110000110",
-   "0000011111100"
+   "00111100",
+   "01100110",
+   "01000010",
+   "01000010",
+   "01100110",
+   "00111100",
+   "00100100",
+   "01111110",
+   "11000011",
+   "10000001",
+   "10000001",
+   "10000001",
+   "10000001",
+   "11000011",
+   "01000010",
+   "01111110"
+  ],
+  "pinned": [
+   [
+    0,
+    2
+   ]
   ],
   "level": 209,
   "difficulty": "4/10"
@@ -5642,35 +5646,20 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Sports_Bowling_Pin",
-  "title": "Bowling Pin",
+  "source_puzzle_id": "nikoichu-1bit-Hats_Mustache_Sir_Disguise",
+  "title": "Mustache Sir Disguise",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.59,
-  "rows": 16,
-  "cols": 8,
+  "rows": 7,
+  "cols": 15,
   "solution": [
-   "00111100",
-   "01100110",
-   "01000010",
-   "01000010",
-   "01100110",
-   "00111100",
-   "00100100",
-   "01111110",
-   "11000011",
-   "10000001",
-   "10000001",
-   "10000001",
-   "10000001",
-   "11000011",
-   "01000010",
-   "01111110"
-  ],
-  "pinned": [
-   [
-    0,
-    2
-   ]
+   "000011111110000",
+   "000110010011000",
+   "111100000001111",
+   "101000000000101",
+   "100000010000001",
+   "110001111100011",
+   "011111000111110"
   ],
   "level": 214,
   "difficulty": "4/10"
@@ -5776,49 +5765,30 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Hats_Mustache_Sir_Disguise",
-  "title": "Mustache Sir Disguise",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.59,
-  "rows": 7,
-  "cols": 15,
-  "solution": [
-   "000011111110000",
-   "000110010011000",
-   "111100000001111",
-   "101000000000101",
-   "100000010000001",
-   "110001111100011",
-   "011111000111110"
-  ],
-  "level": 219,
-  "difficulty": "4/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-Food_Alcohol_Drink_Martini_Cocktail_Olive",
-  "title": "Alcohol Drink Martini Cocktail Olive",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.59,
+  "source_puzzle_id": "nikoichu-1bit-Platforms_Linux_GNU_Penguin_Full",
+  "title": "Tux",
+  "author": "Tux (Larry Ewing, The GIMP)",
+  "difficulty_score": 0.58,
   "rows": 15,
   "cols": 13,
   "solution": [
-   "0000000011100",
-   "0000001110100",
-   "1111111001111",
-   "1000000000001",
-   "1101111001011",
-   "0110111110110",
-   "0011000001100",
-   "0001100011000",
-   "0000110110000",
-   "0000010100000",
-   "0000010100000",
-   "0000110110000",
+   "0000111110000",
    "0001100011000",
    "0001000001000",
-   "0001111111000"
+   "0001010101000",
+   "0011000001100",
+   "0010011100100",
+   "0110100010110",
+   "0100111110010",
+   "0100111110010",
+   "0111111111110",
+   "1100111110011",
+   "1000011100001",
+   "1000001000001",
+   "1100011100011",
+   "0111110111110"
   ],
-  "level": 220,
+  "level": 219,
   "difficulty": "4/10"
  },
  {
@@ -5846,7 +5816,7 @@
    "000010000010000",
    "000011111110000"
   ],
-  "level": 221,
+  "level": 220,
   "difficulty": "4/10"
  },
  {
@@ -5867,6 +5837,33 @@
    "0111100011",
    "0011000011",
    "0000000001"
+  ],
+  "level": 221,
+  "difficulty": "4/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Food_Alcohol_Drink_Martini_Cocktail_Olive",
+  "title": "Alcohol Drink Martini Cocktail Olive",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.59,
+  "rows": 15,
+  "cols": 13,
+  "solution": [
+   "0000000011100",
+   "0000001110100",
+   "1111111001111",
+   "1000000000001",
+   "1101111001011",
+   "0110111110110",
+   "0011000001100",
+   "0001100011000",
+   "0000110110000",
+   "0000010100000",
+   "0000010100000",
+   "0000110110000",
+   "0001100011000",
+   "0001000001000",
+   "0001111111000"
   ],
   "level": 222,
   "difficulty": "4/10"
@@ -5987,27 +5984,39 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Boardgames_Chip_Token_Circle_10_Ten",
-  "title": "Chip Token Circle Ten",
+  "source_puzzle_id": "nikoichu-1bit-Boardgames_Suit_Clubs",
+  "title": "Suit Clubs",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.59,
-  "rows": 14,
-  "cols": 14,
+  "rows": 12,
+  "cols": 13,
   "solution": [
-   "00011111111000",
-   "00110000001100",
-   "01100000000110",
-   "11001001110011",
-   "10011011011001",
-   "10111011011001",
-   "10011011011001",
-   "10011011011001",
-   "10011011011001",
-   "10011011011001",
-   "11011001110011",
-   "01100000000110",
-   "00110000001100",
-   "00011111111000"
+   "0000111110000",
+   "0001100011000",
+   "0001000001000",
+   "0111000001110",
+   "1100100010011",
+   "1000010100001",
+   "1000000000001",
+   "1000010100001",
+   "1100110110011",
+   "0111100011110",
+   "0001000001000",
+   "0001111111000"
+  ],
+  "pinned": [
+   [
+    0,
+    6
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    8
+   ]
   ],
   "level": 227,
   "difficulty": "4/10"
@@ -6117,39 +6126,27 @@
   "difficulty": "4/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Boardgames_Suit_Clubs",
-  "title": "Suit Clubs",
+  "source_puzzle_id": "nikoichu-1bit-Boardgames_Chip_Token_Circle_10_Ten",
+  "title": "Chip Token Circle Ten",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.59,
-  "rows": 12,
-  "cols": 13,
+  "rows": 14,
+  "cols": 14,
   "solution": [
-   "0000111110000",
-   "0001100011000",
-   "0001000001000",
-   "0111000001110",
-   "1100100010011",
-   "1000010100001",
-   "1000000000001",
-   "1000010100001",
-   "1100110110011",
-   "0111100011110",
-   "0001000001000",
-   "0001111111000"
-  ],
-  "pinned": [
-   [
-    0,
-    6
-   ],
-   [
-    4,
-    4
-   ],
-   [
-    4,
-    8
-   ]
+   "00011111111000",
+   "00110000001100",
+   "01100000000110",
+   "11001001110011",
+   "10011011011001",
+   "10111011011001",
+   "10011011011001",
+   "10011011011001",
+   "10011011011001",
+   "10011011011001",
+   "11011001110011",
+   "01100000000110",
+   "00110000001100",
+   "00011111111000"
   ],
   "level": 231,
   "difficulty": "4/10"
@@ -6239,28 +6236,32 @@
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-RPG_Royal_Floral_Motif_Emblem_Regal_Heraldry",
-  "title": "Royal Floral Motif Emblem Regal Heraldry",
+  "source_puzzle_id": "nikoichu-1bit-RPG_Coin_Gold_Currency_Money_GP_Dollar_Cent",
+  "title": "Coin Gold Currency Money GP Dollar Cent",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.59,
-  "rows": 15,
-  "cols": 13,
+  "rows": 13,
+  "cols": 12,
   "solution": [
-   "0000011100000",
-   "0000110110000",
-   "0000100010000",
-   "0001100011000",
-   "0001000001000",
-   "0111100011110",
-   "1100011100011",
-   "1001001001001",
-   "1011101011101",
-   "1101000001011",
-   "0111101011110",
-   "0001010101000",
-   "0001100011000",
-   "0000110110000",
-   "0000011100000"
+   "000111111000",
+   "001100001100",
+   "011011110110",
+   "110100001011",
+   "101001100101",
+   "101001000101",
+   "101000100101",
+   "101001100101",
+   "100100001001",
+   "110011110011",
+   "011000000110",
+   "001100001100",
+   "000111111000"
+  ],
+  "pinned": [
+   [
+    8,
+    3
+   ]
   ],
   "level": 235,
   "difficulty": "4/10"
@@ -6347,61 +6348,37 @@
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-RPG_Coin_Gold_Currency_Money_GP_Dollar_Cent",
-  "title": "Coin Gold Currency Money GP Dollar Cent",
+  "source_puzzle_id": "nikoichu-1bit-Map_Markers_Graveyard_Gravestone_Death_3",
+  "title": "Graveyard Gravestone Death",
   "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.59,
-  "rows": 13,
-  "cols": 12,
+  "difficulty_score": 0.6,
+  "rows": 15,
+  "cols": 11,
   "solution": [
-   "000111111000",
-   "001100001100",
-   "011011110110",
-   "110100001011",
-   "101001100101",
-   "101001000101",
-   "101000100101",
-   "101001100101",
-   "100100001001",
-   "110011110011",
-   "011000000110",
-   "001100001100",
-   "000111111000"
+   "00011111000",
+   "00010001000",
+   "00110001100",
+   "11100000111",
+   "10000100001",
+   "10001110001",
+   "10000100001",
+   "11100100111",
+   "00110001100",
+   "00010001000",
+   "01110001110",
+   "01000000010",
+   "11111111111",
+   "10000000001",
+   "11111111111"
   ],
   "pinned": [
    [
-    8,
+    0,
     3
    ]
   ],
   "level": 239,
   "difficulty": "4/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-Map_Markers_Building_Home_House",
-  "title": "Building Home House",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.6,
-  "rows": 14,
-  "cols": 13,
-  "solution": [
-   "0000011111110",
-   "0000110110010",
-   "0001100010010",
-   "0011000000010",
-   "0110001000010",
-   "1100011100011",
-   "1000110110001",
-   "1001100011001",
-   "1111000001111",
-   "0100011100010",
-   "0100010100010",
-   "0100010100010",
-   "0100010100010",
-   "0111110111110"
-  ],
-  "level": 240,
-  "difficulty": "5/10"
  },
  {
   "source_puzzle_id": "streamline-pixel-video-movies-vintage-tv-1",
@@ -6456,6 +6433,42 @@
     10
    ]
   ],
+  "level": 240,
+  "difficulty": "5/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Boardgames_Chip_Token_Circle_4_Four",
+  "title": "Chip Token Circle Four",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.61,
+  "rows": 14,
+  "cols": 14,
+  "solution": [
+   "00011111111000",
+   "00110000001100",
+   "01100000000110",
+   "11000110000011",
+   "10000110110001",
+   "10000110110001",
+   "10001100110001",
+   "10001111110001",
+   "10000000110001",
+   "10000000110001",
+   "11000000110011",
+   "01100000000110",
+   "00110000001100",
+   "00011111111000"
+  ],
+  "pinned": [
+   [
+    2,
+    11
+   ],
+   [
+    0,
+    10
+   ]
+  ],
   "level": 241,
   "difficulty": "5/10"
  },
@@ -6489,28 +6502,28 @@
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Boardgames_Chip_Token_Coin_Counter",
-  "title": "Chip Token Coin Counter",
+  "source_puzzle_id": "nikoichu-1bit-RPG_Royal_Floral_Motif_Emblem_Regal_Heraldry",
+  "title": "Royal Floral Motif Emblem Regal Heraldry",
   "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.6,
+  "difficulty_score": 0.59,
   "rows": 15,
-  "cols": 14,
+  "cols": 13,
   "solution": [
-   "00001111110000",
-   "00111000011100",
-   "01100111100110",
-   "11011000011011",
-   "10010000001001",
-   "10100000000101",
-   "10100000000101",
-   "10010000001001",
-   "11011000011011",
-   "10100111100101",
-   "10111000011101",
-   "11101111110111",
-   "01101100110110",
-   "00111100111100",
-   "00001111110000"
+   "0000011100000",
+   "0000110110000",
+   "0000100010000",
+   "0001100011000",
+   "0001000001000",
+   "0111100011110",
+   "1100011100011",
+   "1001001001001",
+   "1011101011101",
+   "1101000001011",
+   "0111101011110",
+   "0001010101000",
+   "0001100011000",
+   "0000110110000",
+   "0000011100000"
   ],
   "level": 243,
   "difficulty": "4/10"
@@ -6541,6 +6554,32 @@
    "01111111000000"
   ],
   "level": 244,
+  "difficulty": "5/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Map_Markers_Building_Home_House",
+  "title": "Building Home House",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.6,
+  "rows": 14,
+  "cols": 13,
+  "solution": [
+   "0000011111110",
+   "0000110110010",
+   "0001100010010",
+   "0011000000010",
+   "0110001000010",
+   "1100011100011",
+   "1000110110001",
+   "1001100011001",
+   "1111000001111",
+   "0100011100010",
+   "0100010100010",
+   "0100010100010",
+   "0100010100010",
+   "0111110111110"
+  ],
+  "level": 245,
   "difficulty": "5/10"
  },
  {
@@ -6575,71 +6614,28 @@
     3
    ]
   ],
-  "level": 245,
-  "difficulty": "5/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-RPG_Item_Weapon_Torch_Light_Flame_Fire",
-  "title": "Item Weapon Torch Light Flame Fire",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.61,
-  "rows": 15,
-  "cols": 13,
-  "solution": [
-   "0000000011100",
-   "0000001110110",
-   "0000011010010",
-   "0000010110011",
-   "0000010101001",
-   "0000010001101",
-   "0000011011101",
-   "0000111110011",
-   "0001100011110",
-   "0011000110000",
-   "0110001100000",
-   "1100011000000",
-   "1000110000000",
-   "1001100000000",
-   "1111000000000"
-  ],
-  "pinned": [
-   [
-    14,
-    0
-   ]
-  ],
   "level": 246,
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Map_Markers_Graveyard_Gravestone_Death_3",
-  "title": "Graveyard Gravestone Death",
+  "source_puzzle_id": "nikoichu-1bit-RPG_Stat_MP_Mana_Star_Small",
+  "title": "Stat MP Mana Star Small",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.6,
-  "rows": 15,
+  "rows": 11,
   "cols": 11,
   "solution": [
-   "00011111000",
-   "00010001000",
-   "00110001100",
-   "11100000111",
-   "10000100001",
-   "10001110001",
-   "10000100001",
-   "11100100111",
-   "00110001100",
-   "00010001000",
-   "01110001110",
-   "01000000010",
-   "11111111111",
+   "00001110000",
+   "00001010000",
+   "00011011000",
+   "11110001111",
    "10000000001",
-   "11111111111"
-  ],
-  "pinned": [
-   [
-    0,
-    3
-   ]
+   "11100000111",
+   "00110001100",
+   "01100000110",
+   "01000100010",
+   "01011111010",
+   "01110001110"
   ],
   "level": 247,
   "difficulty": "4/10"
@@ -6677,36 +6673,33 @@
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Boardgames_Chip_Token_Circle_4_Four",
-  "title": "Chip Token Circle Four",
+  "source_puzzle_id": "nikoichu-1bit-RPG_Item_Weapon_Torch_Light_Flame_Fire",
+  "title": "Item Weapon Torch Light Flame Fire",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.61,
-  "rows": 14,
-  "cols": 14,
+  "rows": 15,
+  "cols": 13,
   "solution": [
-   "00011111111000",
-   "00110000001100",
-   "01100000000110",
-   "11000110000011",
-   "10000110110001",
-   "10000110110001",
-   "10001100110001",
-   "10001111110001",
-   "10000000110001",
-   "10000000110001",
-   "11000000110011",
-   "01100000000110",
-   "00110000001100",
-   "00011111111000"
+   "0000000011100",
+   "0000001110110",
+   "0000011010010",
+   "0000010110011",
+   "0000010101001",
+   "0000010001101",
+   "0000011011101",
+   "0000111110011",
+   "0001100011110",
+   "0011000110000",
+   "0110001100000",
+   "1100011000000",
+   "1000110000000",
+   "1001100000000",
+   "1111000000000"
   ],
   "pinned": [
    [
-    2,
-    11
-   ],
-   [
-    0,
-    10
+    14,
+    0
    ]
   ],
   "level": 249,
@@ -6740,26 +6733,139 @@
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-RPG_Stat_MP_Mana_Star_Small",
-  "title": "Stat MP Mana Star Small",
+  "source_puzzle_id": "nikoichu-1bit-Map_Markers_Buildings_Houses_Homes_Village_Town",
+  "title": "Buildings Houses Homes Village Town",
   "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.6,
-  "rows": 11,
-  "cols": 11,
+  "difficulty_score": 0.59,
+  "rows": 15,
+  "cols": 15,
   "solution": [
-   "00001110000",
-   "00001010000",
-   "00011011000",
-   "11110001111",
-   "10000000001",
-   "11100000111",
-   "00110001100",
-   "01100000110",
-   "01000100010",
-   "01011111010",
-   "01110001110"
+   "000000111000000",
+   "111111101111111",
+   "101011000110101",
+   "110001111100011",
+   "100000101000001",
+   "111111111111111",
+   "010001101100010",
+   "010101000101010",
+   "011110000011110",
+   "000100000001000",
+   "000111111111000",
+   "000010000010000",
+   "000010010010000",
+   "000010010010000",
+   "000011111110000"
   ],
   "level": 251,
+  "difficulty": "4/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Travel_Veichle_Car_2",
+  "title": "Veichle Car",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.62,
+  "rows": 10,
+  "cols": 16,
+  "solution": [
+   "0001111111100000",
+   "0011000000110000",
+   "0110110011011000",
+   "1101110011101110",
+   "1000000000000011",
+   "1000000000000001",
+   "1011000000001101",
+   "1100100000010011",
+   "0100111111110010",
+   "0111100000011110"
+  ],
+  "pinned": [
+   [
+    0,
+    3
+   ]
+  ],
+  "level": 252,
+  "difficulty": "5/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Weather_Campfire_Camping_Site_Rest",
+  "title": "Campfire Camping Site Rest",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.62,
+  "rows": 16,
+  "cols": 14,
+  "solution": [
+   "00000011110000",
+   "00000110010000",
+   "00001100110000",
+   "00001000111100",
+   "01111000110110",
+   "01001000010010",
+   "01100101010010",
+   "01100001000010",
+   "01001011000010",
+   "01001111010010",
+   "01001101110010",
+   "01100111100110",
+   "11111101111111",
+   "10010000001001",
+   "10010000001001",
+   "11111111111111"
+  ],
+  "level": 253,
+  "difficulty": "5/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Tools_Crafting_Graphic_Design_Measurement_Triangle_Ruler",
+  "title": "Crafting Graphic Design Measurement Triangle Ruler",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.61,
+  "rows": 14,
+  "cols": 14,
+  "solution": [
+   "00000000000111",
+   "00000000001101",
+   "00000000011001",
+   "00000000110011",
+   "00000001100001",
+   "00000011000111",
+   "00000110000001",
+   "00001100010011",
+   "00011000110001",
+   "00110001110111",
+   "01100000000001",
+   "11000100010011",
+   "10010101010101",
+   "11111111111111"
+  ],
+  "level": 254,
+  "difficulty": "5/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-Boardgames_Chip_Token_Coin_Counter",
+  "title": "Chip Token Coin Counter",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.6,
+  "rows": 15,
+  "cols": 14,
+  "solution": [
+   "00001111110000",
+   "00111000011100",
+   "01100111100110",
+   "11011000011011",
+   "10010000001001",
+   "10100000000101",
+   "10100000000101",
+   "10010000001001",
+   "11011000011011",
+   "10100111100101",
+   "10111000011101",
+   "11101111110111",
+   "01101100110110",
+   "00111100111100",
+   "00001111110000"
+  ],
+  "level": 255,
   "difficulty": "4/10"
  },
  {
@@ -6793,115 +6899,6 @@
     3,
     9
    ]
-  ],
-  "level": 252,
-  "difficulty": "5/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-Travel_Veichle_Car_2",
-  "title": "Veichle Car",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.62,
-  "rows": 10,
-  "cols": 16,
-  "solution": [
-   "0001111111100000",
-   "0011000000110000",
-   "0110110011011000",
-   "1101110011101110",
-   "1000000000000011",
-   "1000000000000001",
-   "1011000000001101",
-   "1100100000010011",
-   "0100111111110010",
-   "0111100000011110"
-  ],
-  "pinned": [
-   [
-    0,
-    3
-   ]
-  ],
-  "level": 253,
-  "difficulty": "5/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-Tools_Crafting_Graphic_Design_Measurement_Triangle_Ruler",
-  "title": "Crafting Graphic Design Measurement Triangle Ruler",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.61,
-  "rows": 14,
-  "cols": 14,
-  "solution": [
-   "00000000000111",
-   "00000000001101",
-   "00000000011001",
-   "00000000110011",
-   "00000001100001",
-   "00000011000111",
-   "00000110000001",
-   "00001100010011",
-   "00011000110001",
-   "00110001110111",
-   "01100000000001",
-   "11000100010011",
-   "10010101010101",
-   "11111111111111"
-  ],
-  "level": 254,
-  "difficulty": "5/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-Map_Markers_Buildings_Houses_Homes_Village_Town",
-  "title": "Buildings Houses Homes Village Town",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.59,
-  "rows": 15,
-  "cols": 15,
-  "solution": [
-   "000000111000000",
-   "111111101111111",
-   "101011000110101",
-   "110001111100011",
-   "100000101000001",
-   "111111111111111",
-   "010001101100010",
-   "010101000101010",
-   "011110000011110",
-   "000100000001000",
-   "000111111111000",
-   "000010000010000",
-   "000010010010000",
-   "000010010010000",
-   "000011111110000"
-  ],
-  "level": 255,
-  "difficulty": "4/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-Weather_Campfire_Camping_Site_Rest",
-  "title": "Campfire Camping Site Rest",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.62,
-  "rows": 16,
-  "cols": 14,
-  "solution": [
-   "00000011110000",
-   "00000110010000",
-   "00001100110000",
-   "00001000111100",
-   "01111000110110",
-   "01001000010010",
-   "01100101010010",
-   "01100001000010",
-   "01001011000010",
-   "01001111010010",
-   "01001101110010",
-   "01100111100110",
-   "11111101111111",
-   "10010000001001",
-   "10010000001001",
-   "11111111111111"
   ],
   "level": 256,
   "difficulty": "5/10"
@@ -6966,34 +6963,23 @@
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-Warfare_Explosion_Nuke_Nuclear_Atomic_Bomb_Mushroom_Cloud",
-  "title": "Explosion Nuke Nuclear Atomic Bomb Mushroom Cloud",
+  "source_puzzle_id": "nikoichu-1bit-RPG_Stat_HP_Health_Heart_Small",
+  "title": "Stat HP Health Heart Small",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.6,
-  "rows": 15,
-  "cols": 14,
+  "rows": 10,
+  "cols": 11,
   "solution": [
-   "00000111100000",
-   "01111100111110",
-   "11001000010011",
-   "10000000000001",
-   "10000000000001",
-   "11000100100011",
-   "01111011011110",
-   "00011100111000",
-   "00110100101100",
-   "00101111110100",
-   "00110000001100",
-   "00011111111000",
-   "00011000011000",
-   "00010000001000",
-   "00011111111000"
-  ],
-  "pinned": [
-   [
-    0,
-    5
-   ]
+   "01111011110",
+   "11001110011",
+   "10000100001",
+   "10000000001",
+   "10000000001",
+   "11000000011",
+   "01100000110",
+   "00110001100",
+   "00011011000",
+   "00001110000"
   ],
   "level": 259,
   "difficulty": "4/10"
@@ -7026,36 +7012,6 @@
    ]
   ],
   "level": 260,
-  "difficulty": "5/10"
- },
- {
-  "source_puzzle_id": "nikoichu-1bit-RPG_Item_Weapon_Pistol_Gun_Ranged",
-  "title": "Item Weapon Pistol Gun Ranged",
-  "author": "1-bit Pixel Icons (Nikoichu)",
-  "difficulty_score": 0.62,
-  "rows": 12,
-  "cols": 16,
-  "solution": [
-   "0000011100000000",
-   "0000110100000111",
-   "0000101111111101",
-   "0011100000000001",
-   "0110000011111111",
-   "0100001100000001",
-   "1100110111111111",
-   "1001001100000000",
-   "1001111000000000",
-   "1000100000000000",
-   "1100100000000000",
-   "0111100000000000"
-  ],
-  "pinned": [
-   [
-    5,
-    7
-   ]
-  ],
-  "level": 261,
   "difficulty": "5/10"
  },
  {
@@ -7092,6 +7048,36 @@
    [
     1,
     9
+   ]
+  ],
+  "level": 261,
+  "difficulty": "5/10"
+ },
+ {
+  "source_puzzle_id": "nikoichu-1bit-RPG_Item_Weapon_Pistol_Gun_Ranged",
+  "title": "Item Weapon Pistol Gun Ranged",
+  "author": "1-bit Pixel Icons (Nikoichu)",
+  "difficulty_score": 0.62,
+  "rows": 12,
+  "cols": 16,
+  "solution": [
+   "0000011100000000",
+   "0000110100000111",
+   "0000101111111101",
+   "0011100000000001",
+   "0110000011111111",
+   "0100001100000001",
+   "1100110111111111",
+   "1001001100000000",
+   "1001111000000000",
+   "1000100000000000",
+   "1100100000000000",
+   "0111100000000000"
+  ],
+  "pinned": [
+   [
+    5,
+    7
    ]
   ],
   "level": 262,
@@ -7212,23 +7198,34 @@
   "difficulty": "5/10"
  },
  {
-  "source_puzzle_id": "nikoichu-1bit-RPG_Stat_HP_Health_Heart_Small",
-  "title": "Stat HP Health Heart Small",
+  "source_puzzle_id": "nikoichu-1bit-Warfare_Explosion_Nuke_Nuclear_Atomic_Bomb_Mushroom_Cloud",
+  "title": "Explosion Nuke Nuclear Atomic Bomb Mushroom Cloud",
   "author": "1-bit Pixel Icons (Nikoichu)",
   "difficulty_score": 0.6,
-  "rows": 10,
-  "cols": 11,
+  "rows": 15,
+  "cols": 14,
   "solution": [
-   "01111011110",
-   "11001110011",
-   "10000100001",
-   "10000000001",
-   "10000000001",
-   "11000000011",
-   "01100000110",
-   "00110001100",
-   "00011011000",
-   "00001110000"
+   "00000111100000",
+   "01111100111110",
+   "11001000010011",
+   "10000000000001",
+   "10000000000001",
+   "11000100100011",
+   "01111011011110",
+   "00011100111000",
+   "00110100101100",
+   "00101111110100",
+   "00110000001100",
+   "00011111111000",
+   "00011000011000",
+   "00010000001000",
+   "00011111111000"
+  ],
+  "pinned": [
+   [
+    0,
+    5
+   ]
   ],
   "level": 267,
   "difficulty": "4/10"

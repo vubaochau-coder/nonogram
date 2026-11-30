@@ -6,19 +6,19 @@ Nguồn và giấy phép của từng màn nằm trong `tools/image_levels/out/s
 
 | Bộ | Tác giả | Giấy phép | Số màn |
 |---|---|---|---|
-| [1-bit Pixel Icons](https://nikoichu.itch.io/pixel-icons) | Nikoichu | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 555 |
+| [1-bit Pixel Icons](https://nikoichu.itch.io/pixel-icons) | Nikoichu | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 554 |
 | Tux (bản pixel trong bộ 1-bit Pixel Icons) | Larry Ewing, The GIMP | Dùng tự do, ghi công Larry Ewing (lewing@isc.tamu.edu) và The GIMP | 1 |
 | [Streamline Pixel](https://github.com/webalys-hq/streamline-vectors) | Streamline | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 23 |
-| [Pixelarticons](https://github.com/halfmage/pixelarticons) | Gerrit Halfmann | [MIT](https://github.com/halfmage/pixelarticons/blob/master/LICENSE) | 11 |
+| [Pixelarticons](https://github.com/halfmage/pixelarticons) | Gerrit Halfmann | [MIT](https://github.com/halfmage/pixelarticons/blob/master/LICENSE) | 10 |
 
-Ngoài ra có 6 màn nonogram dùng nguyên bản (không chuyển từ icon), lấy từ bộ
+Ngoài ra có 8 màn nonogram dùng nguyên bản (không chuyển từ icon), lấy từ bộ
 [nonogram-db](https://github.com/Sprunth/nonogram-db). Dữ liệu ở
 `tools/image_levels/data/nonogram_db.json`.
 
 | Màn | Tác giả | Giấy phép |
 |---|---|---|
-| Dancer, Scaredy Cat, Slippery Conditions (© 2004), Swing (© 2006), từ webpbn.com | Jan Wolter | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
-| 42 (© 2010), từ gnonograms | Frederico Vera | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Dancer, Scaredy Cat, Probably Not, Slippery Conditions (© 2004), Swing (© 2006), từ webpbn.com | Jan Wolter | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| Spade, 42 (© 2010), từ gnonograms | Frederico Vera | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Bloop Bloop (© 2015, webpbn #26167) | Michael Terry | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 Các màn CC BY-SA phải tiếp tục để dưới CC BY-SA 4.0. Không dùng các màn GPL
