@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:nonogram/checkin/check_in_policy.dart';
 import 'package:nonogram/checkin/check_in_service.dart';
 import 'package:nonogram/checkin/game_clock.dart';
+import 'package:nonogram/ads/ad_service.dart';
 import 'package:nonogram/core/context_ext.dart';
 import 'package:nonogram/data/nonogram_repository.dart';
 import 'package:nonogram/models/power_up_inventory.dart';
@@ -12,12 +13,14 @@ import 'package:nonogram/premium/purchase_gateway.dart';
 import 'package:nonogram/rating/app_rating.dart';
 import 'package:provider/provider.dart';
 
+import 'sections/tester_consent_section.dart';
 import 'tester_purchase_gateway.dart';
 import 'tester_settings.dart';
+import 'widgets/tester_frame.dart';
 
 /// Công cụ tester (chỉ bản `dev`): test nhanh những thứ thường phải chờ —
 /// điểm danh qua nhiều ngày, mua gói không quảng cáo, hoàn thành màn, quảng
-/// cáo xen kẽ, lời mời đánh giá.
+/// cáo xen kẽ, lời mời đánh giá, hộp thoại đồng ý quảng cáo (GDPR).
 ///
 /// Chuỗi trên màn này không dịch: chỉ dành cho người test nội bộ.
 class TesterToolsScreen extends StatelessWidget {
@@ -38,6 +41,7 @@ class TesterToolsScreen extends StatelessWidget {
     final premium = _maybe<PremiumController>(context);
     final repository = _maybe<NonogramRepository>(context);
     final rating = _maybe<AppRatingController>(context);
+    final ads = _maybe<AdService>(context);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Công cụ tester')),
@@ -50,18 +54,11 @@ class TesterToolsScreen extends StatelessWidget {
           const _PlaySection(),
           if (repository != null) _PowerUpSection(repository: repository),
           _AdsRatingSection(rating: rating),
+          if (ads != null && ads.isEnabled) TesterConsentSection(ads: ads),
         ],
       ),
     );
   }
-}
-
-void _toast(BuildContext context, String message) {
-  ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
-    );
 }
 
 String _date(DateTime d) =>
@@ -101,7 +98,7 @@ class _CheckInSection extends StatelessWidget {
       done++;
     }
     if (!context.mounted) return;
-    _toast(
+    testerToast(
       context,
       done == days
           ? 'Đã điểm danh $done ngày (tổng ${checkIn.count} lần)'
@@ -110,7 +107,7 @@ class _CheckInSection extends StatelessWidget {
   }
 
   Future<void> _reset(BuildContext context) async {
-    final ok = await _confirm(
+    final ok = await testerConfirm(
       context,
       title: 'Xoá dữ liệu điểm danh?',
       message:
@@ -119,7 +116,7 @@ class _CheckInSection extends StatelessWidget {
     );
     if (ok != true) return;
     await checkIn.debugReset();
-    if (context.mounted) _toast(context, 'Đã xoá dữ liệu điểm danh');
+    if (context.mounted) testerToast(context, 'Đã xoá dữ liệu điểm danh');
   }
 
   @override
@@ -136,16 +133,16 @@ class _CheckInSection extends StatelessWidget {
         final toNext = next == null
             ? null
             : next - checkIn.streak(now.year, now.month).current;
-        return _Section(
+        return TesterSection(
           title: 'Ngày & điểm danh',
           children: [
-            _Info(
+            TesterInfo(
               'Ngày của game',
               '${_date(clock.now())}'
                   '${shift == 0 ? '' : '  (tua ${shift > 0 ? '+' : ''}$shift ngày)'}',
             ),
-            _Info('Đã điểm danh', '${checkIn.count} lần'),
-            _Info(
+            TesterInfo('Đã điểm danh', '${checkIn.count} lần'),
+            TesterInfo(
               'Hôm nay',
               checkIn.checkedInToday
                   ? 'đã điểm danh'
@@ -153,40 +150,43 @@ class _CheckInSection extends StatelessWidget {
                   ? 'chưa điểm danh'
                   : 'bị chặn (đã lùi giờ)',
             ),
-            _Info(
+            TesterInfo(
               'Quà mốc tiếp theo',
               toNext == null
                   ? 'đã nhận hết trong tháng'
                   : 'sau $toNext ngày nữa',
             ),
-            _Info('Gói không quảng cáo', checkIn.isPremium ? 'có' : 'không'),
+            TesterInfo(
+              'Gói không quảng cáo',
+              checkIn.isPremium ? 'có' : 'không',
+            ),
             const SizedBox(height: 8),
-            _Buttons([
-              _Btn('-1 ngày', () => _shift(context, -1)),
-              _Btn('+1 ngày', () => _shift(context, 1), primary: true),
-              _Btn('+7 ngày', () => _shift(context, 7)),
-              _Btn(
+            TesterButtons([
+              TesterBtn('-1 ngày', () => _shift(context, -1)),
+              TesterBtn('+1 ngày', () => _shift(context, 1), primary: true),
+              TesterBtn('+7 ngày', () => _shift(context, 7)),
+              TesterBtn(
                 'Về hôm nay',
                 shift == 0 ? null : () => _resetShift(context),
               ),
             ]),
-            _Buttons([
-              _Btn('Điểm danh 1 ngày', () => _checkInDays(context, 1)),
-              _Btn(
+            TesterButtons([
+              TesterBtn('Điểm danh 1 ngày', () => _checkInDays(context, 1)),
+              TesterBtn(
                 'Điểm danh ${toNext ?? 0} ngày (tới quà mốc)',
                 toNext == null || toNext <= 0
                     ? null
                     : () => _checkInDays(context, toNext),
               ),
             ]),
-            _Buttons([
-              _Btn(
+            TesterButtons([
+              TesterBtn(
                 'Xoá dữ liệu điểm danh',
                 () => _reset(context),
                 danger: true,
               ),
             ]),
-            const _Note(
+            const TesterNote(
               'Tua giờ chỉ đổi giờ của game (điểm danh, hạn của lượt trong '
               'ngày), không đổi giờ điện thoại. Lùi ngày sẽ tự gỡ chặn chống '
               'chỉnh giờ và bỏ các lần điểm danh "trong tương lai".',
@@ -219,7 +219,7 @@ class _PremiumSection extends StatelessWidget {
     await context.read<TesterSettings>().setFakeOwned(owned);
     await premium.refresh();
     if (context.mounted) {
-      _toast(
+      testerToast(
         context,
         owned ? 'Đã kích hoạt gói' : 'Đã thu hồi gói (hoàn tiền)',
       );
@@ -228,13 +228,14 @@ class _PremiumSection extends StatelessWidget {
 
   Future<void> _buy(BuildContext context) async {
     final outcome = await premium.buy();
-    if (context.mounted) _toast(context, 'Kết quả mua: ${_outcome(outcome)}');
+    if (!context.mounted) return;
+    testerToast(context, 'Kết quả mua: ${_outcome(outcome)}');
   }
 
   Future<void> _completePending(BuildContext context) async {
     final ok = await _gateway?.completePending() ?? false;
     if (context.mounted) {
-      _toast(
+      testerToast(
         context,
         ok ? 'Giao dịch chờ đã thanh toán xong' : 'Không có giao dịch chờ',
       );
@@ -257,11 +258,11 @@ class _PremiumSection extends StatelessWidget {
     return ListenableBuilder(
       listenable: premium,
       builder: (context, _) {
-        return _Section(
+        return TesterSection(
           title: 'Gói không quảng cáo',
           children: [
-            _Info('Trạng thái', premium.isPremium ? 'ĐÃ MUA' : 'chưa mua'),
-            _Info(
+            TesterInfo('Trạng thái', premium.isPremium ? 'ĐÃ MUA' : 'chưa mua'),
+            TesterInfo(
               'Cửa hàng',
               premium.canPurchase
                   ? 'dùng được · ${premium.price}'
@@ -304,27 +305,27 @@ class _PremiumSection extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              _Buttons([
-                _Btn(
+              TesterButtons([
+                TesterBtn(
                   'Bấm mua',
                   premium.isPremium || premium.isBusy
                       ? null
                       : () => _buy(context),
                   primary: true,
                 ),
-                _Btn(
+                TesterBtn(
                   'Hoàn tất giao dịch chờ',
                   gateway?.pendingProduct == null
                       ? null
                       : () => _completePending(context),
                 ),
               ]),
-              _Buttons([
-                _Btn(
+              TesterButtons([
+                TesterBtn(
                   'Coi như đã mua',
                   premium.isPremium ? null : () => _setFakeOwned(context, true),
                 ),
-                _Btn(
+                TesterBtn(
                   'Hoàn tiền / thu hồi',
                   premium.isPremium
                       ? () => _setFakeOwned(context, false)
@@ -333,7 +334,7 @@ class _PremiumSection extends StatelessWidget {
                 ),
               ]),
             ],
-            _Note(
+            TesterNote(
               fake
                   ? 'Cửa hàng giả không tốn tiền. Có thể mua ở đây hoặc ở thẻ '
                         'gói trong tab Tôi. "Hoàn tiền / thu hồi" giống lúc '
@@ -357,7 +358,7 @@ class _PlaySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tester = context.watch<TesterSettings>();
-    return _Section(
+    return TesterSection(
       title: 'Màn chơi',
       children: [
         SwitchListTile(
@@ -420,34 +421,37 @@ class _PowerUpSectionState extends State<_PowerUpSection> {
     final i = _inventory;
     // Đổi ngày (tua giờ) làm lượt trong ngày hết hạn.
     context.watch<TesterSettings>();
-    return _Section(
+    return TesterSection(
       title: 'Kho gợi ý / gậy phép',
       children: [
         if (i != null) ...[
-          _Info('Gợi ý', '${i.hints} vĩnh viễn + ${i.dailyHints} trong ngày'),
-          _Info(
+          TesterInfo(
+            'Gợi ý',
+            '${i.hints} vĩnh viễn + ${i.dailyHints} trong ngày',
+          ),
+          TesterInfo(
             'Gậy phép',
             '${i.wands} vĩnh viễn + ${i.dailyWands} trong ngày',
           ),
         ],
         const SizedBox(height: 8),
-        _Buttons([
-          _Btn(
+        TesterButtons([
+          TesterBtn(
             '+10 gợi ý',
             () => _save((i) => i.addPermanent(PowerUp.hint, 10)),
           ),
-          _Btn(
+          TesterBtn(
             '+10 gậy phép',
             () => _save((i) => i.addPermanent(PowerUp.wand, 10)),
           ),
-          _Btn(
+          TesterBtn(
             'Lượt trong ngày: 2 gợi ý · 1 gậy phép',
             () => _save(
               (i) =>
                   i.withDaily(hints: 2, wands: 1, day: widget.repository.today),
             ),
           ),
-          _Btn(
+          TesterBtn(
             'Về 0 (test quảng cáo có thưởng)',
             () => _save((_) => const PowerUpInventory(hints: 0, wands: 0)),
             danger: true,
@@ -469,7 +473,7 @@ class _AdsRatingSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final tester = context.watch<TesterSettings>();
     final rating = this.rating;
-    return _Section(
+    return TesterSection(
       title: 'Quảng cáo & đánh giá',
       children: [
         SwitchListTile(
@@ -487,18 +491,18 @@ class _AdsRatingSection extends StatelessWidget {
             builder: (context, setState) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Info(
+                TesterInfo(
                   'Lời mời đánh giá',
                   rating.state.answered
                       ? 'đã trả lời'
                       : 'đã hỏi ${rating.state.prompts} lần',
                 ),
-                _Buttons([
-                  _Btn('Đặt lại lời mời đánh giá', () async {
+                TesterButtons([
+                  TesterBtn('Đặt lại lời mời đánh giá', () async {
                     await rating.debugReset();
                     setState(() {});
                     if (context.mounted) {
-                      _toast(
+                      testerToast(
                         context,
                         'Đã đặt lại: hỏi khi rời màn hoàn thành, từ màn đã giải '
                         'thứ ${rating.policy.firstAfter}',
@@ -510,163 +514,6 @@ class _AdsRatingSection extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-// --- Khung ---
-
-Future<bool?> _confirm(
-  BuildContext context, {
-  required String title,
-  required String message,
-}) {
-  return showDialog<bool>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(title),
-      content: Text(message),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Huỷ'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Xoá'),
-        ),
-      ],
-    ),
-  );
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.children});
-
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 16),
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                title,
-                style: context.titleMedium.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 8),
-              ...children,
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Info extends StatelessWidget {
-  const _Info(this.label, this.value);
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Text(
-              label,
-              style: context.bodyMedium.copyWith(
-                color: context.color.onSurfaceVariant,
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Flexible(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: context.bodyMedium.copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _Note extends StatelessWidget {
-  const _Note(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Text(
-        text,
-        style: context.bodySmall.copyWith(
-          color: context.color.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
-}
-
-class _Btn {
-  const _Btn(
-    this.label,
-    this.onPressed, {
-    this.primary = false,
-    this.danger = false,
-  });
-
-  final String label;
-  final VoidCallback? onPressed;
-  final bool primary;
-  final bool danger;
-}
-
-class _Buttons extends StatelessWidget {
-  const _Buttons(this.buttons);
-
-  final List<_Btn> buttons;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 6),
-      child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final b in buttons)
-            b.primary
-                ? FilledButton(onPressed: b.onPressed, child: Text(b.label))
-                : OutlinedButton(
-                    onPressed: b.onPressed,
-                    style: b.danger
-                        ? OutlinedButton.styleFrom(
-                            foregroundColor: context.color.error,
-                          )
-                        : null,
-                    child: Text(b.label),
-                  ),
-        ],
-      ),
     );
   }
 }

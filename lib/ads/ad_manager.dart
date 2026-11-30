@@ -82,6 +82,14 @@ class AdManager extends AdService {
   }
 
   @override
+  Future<void> debugResetConsent() async {
+    await _network.consent.reset();
+    await _network.consent.gather();
+    await _refreshPrivacyStatus();
+    await _startIfAllowed();
+  }
+
+  @override
   Future<bool> showRewarded(AdPlacement placement) async {
     assert(placement.format == AdFormat.rewarded);
     final result = await _show(placement);

@@ -34,6 +34,10 @@ abstract class AdService {
 
   /// Mở lại hộp thoại lựa chọn đồng ý quảng cáo.
   Future<void> showPrivacyOptions();
+
+  /// Tester tools only: forget the stored consent choice and ask again, so
+  /// a changed debug geography takes effect without reinstalling the app.
+  Future<void> debugResetConsent();
 }
 
 /// Không có quảng cáo.
@@ -62,4 +66,7 @@ class NoAdService extends AdService {
 
   @override
   Future<void> showPrivacyOptions() async {}
+
+  @override
+  Future<void> debugResetConsent() async {}
 }

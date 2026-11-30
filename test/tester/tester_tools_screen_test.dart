@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nonogram/ads/ad_service.dart';
 import 'package:nonogram/checkin/check_in_service.dart';
 import 'package:nonogram/checkin/game_clock.dart';
 import 'package:nonogram/core/app_theme.dart';
@@ -13,6 +14,7 @@ import 'package:nonogram/tester/tester_settings.dart';
 import 'package:nonogram/tester/tester_tools_screen.dart';
 import 'package:provider/provider.dart';
 
+import '../mocks/fake_ad_service.dart';
 import '../mocks/fake_nonogram_repository.dart';
 import '../mocks/fake_purchase_gateway.dart';
 
@@ -49,6 +51,7 @@ void main() {
     WidgetTester tester,
     Widget home, {
     bool withTester = true,
+    AdService? ads,
   }) async {
     tester.view.physicalSize = const Size(360, 2400);
     tester.view.devicePixelRatio = 1;
@@ -62,6 +65,7 @@ void main() {
           ChangeNotifierProvider.value(value: checkIn),
           ChangeNotifierProvider.value(value: premium),
           if (withTester) ChangeNotifierProvider.value(value: settings),
+          if (ads != null) Provider<AdService>.value(value: ads),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
@@ -121,5 +125,38 @@ void main() {
     await tester.tap(find.text('+10 gợi ý'));
     await tester.pumpAndSettle();
     expect((await repository.getPowerUps()).hints, greaterThanOrEqualTo(10));
+  });
+
+  testWidgets('simulated EEA resets consent and opens ad privacy', (
+    tester,
+  ) async {
+    final ads = FakeAdService();
+    await pump(tester, const TesterToolsScreen(), ads: ads);
+    final eea = find.byKey(const ValueKey('tester-consent-eea'));
+    await tester.scrollUntilVisible(eea, 200);
+    await tester.ensureVisible(find.text('Xoá lựa chọn & hỏi lại'));
+    await tester.pumpAndSettle();
+    expect(find.text('ẩn (không cần)'), findsOneWidget);
+    final open = find.text('Mở "Quyền riêng tư quảng cáo"');
+    expect(
+      tester
+          .widget<OutlinedButton>(
+            find.ancestor(of: open, matching: find.byType(OutlinedButton)),
+          )
+          .onPressed,
+      isNull,
+    );
+
+    await tester.tap(eea);
+    await tester.pumpAndSettle();
+    expect(settings.consentDebugEea, isTrue);
+    expect(ads.consentResets, 1);
+
+    ads.privacyRequired = true;
+    await tester.pumpAndSettle();
+    expect(find.text('đang hiện'), findsOneWidget);
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+    expect(ads.privacyShown, 1);
   });
 }

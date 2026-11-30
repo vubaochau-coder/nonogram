@@ -12,9 +12,11 @@ import 'package:nonogram/core/app_flavor.dart';
 class _FakeConsent implements ConsentGate {
   bool allowed = true;
   bool privacyRequired = false;
+  int gathered = 0;
+  int resets = 0;
 
   @override
-  Future<void> gather() async {}
+  Future<void> gather() async => gathered++;
 
   @override
   Future<bool> canRequestAds() async => allowed;
@@ -24,6 +26,9 @@ class _FakeConsent implements ConsentGate {
 
   @override
   Future<void> showPrivacyOptions() async => allowed = true;
+
+  @override
+  Future<void> reset() async => resets++;
 }
 
 class _FakeSlot implements FullScreenAdSlot {
@@ -117,6 +122,22 @@ void main() {
     await ads.showPrivacyOptions();
     expect(network.initialized, isTrue);
   });
+
+  test(
+    'debug consent reset asks again and refreshes the privacy status',
+    () async {
+      final ads = manager();
+      await ads.initialize();
+      expect(ads.privacyOptionsRequired.value, isFalse);
+
+      // Tester switches to the simulated EEA geography.
+      network.consent.privacyRequired = true;
+      await ads.debugResetConsent();
+      expect(network.consent.resets, 1);
+      expect(network.consent.gathered, 2);
+      expect(ads.privacyOptionsRequired.value, isTrue);
+    },
+  );
 
   test('rewarded ads report the placement and the reward', () async {
     final ads = manager();
