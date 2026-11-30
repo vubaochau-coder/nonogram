@@ -7,14 +7,17 @@
 //
 // Bản chụp kết quả duyệt đang dùng cho app: tools/image_levels/data/picks.json.
 //
-// Ghi ra levels.json và sources.json (nguồn + giấy phép). Thứ tự và nhãn độ
-// khó tính lại từ lời giải (xem ordering.mjs), không dùng điểm của trang chọn màn.
+// Ghi ra levels.json và sources.json (nguồn + giấy phép). Bộ màn được tuyển
+// chọn lại (xem curation.mjs: bỏ màn gần trùng, cân bằng chủ đề, hạn chế màn
+// đối xứng); thứ tự và nhãn độ khó tính lại từ lời giải (xem ordering.mjs),
+// không dùng điểm của trang chọn màn.
 // Mỗi màn được kiểm tra lại: phải giải được hoàn toàn bằng suy luận.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { curateLevels, groupOf, isSymmetric } from './curation.mjs';
 import { difficultyLabels, difficultyMetrics, orderLevels } from './ordering.mjs';
 import { analyze } from './solver.mjs';
 
@@ -79,6 +82,9 @@ for (const p of picks) {
     title: p.title,
     score: metrics.score,
     cells: metrics.cells,
+    solution: grid,
+    symmetric: isSymmetric(grid),
+    group: groupOf({ set: p.set, icon: p.icon }),
     level: {
       source_puzzle_id: id,
       title: p.title,
@@ -113,6 +119,9 @@ for (const p of JSON.parse(fs.readFileSync(path.join(here, 'data', 'nonogram_db.
     title: p.title,
     score: metrics.score,
     cells: metrics.cells,
+    solution: grid,
+    symmetric: isSymmetric(grid),
+    group: groupOf({ set: 'nonogram-db' }),
     level: {
       source_puzzle_id: p.id,
       title: p.title,
@@ -130,7 +139,10 @@ if (problems.length) console.warn(`Bỏ ${problems.length} màn không giải đ
 // Màn mở đầu chọn tay (danh sách id), xem tools/image_levels/README.md.
 const pinnedFile = path.join(here, 'data', 'pinned_first.json');
 const pinnedFirst = fs.existsSync(pinnedFile) ? JSON.parse(fs.readFileSync(pinnedFile, 'utf8')) : [];
-const ordered = orderLevels(levels, { pinnedFirst });
+const curated = curateLevels(levels, { keep: pinnedFirst });
+const symmetricCount = curated.filter((it) => it.symmetric).length;
+console.log(`Tuyển chọn: ${curated.length}/${levels.length} màn, ${symmetricCount} màn đối xứng`);
+const ordered = orderLevels(curated, { pinnedFirst });
 const labels = difficultyLabels(ordered);
 const order = ordered.map((it, i) => {
   it.level.level = i + 1;

@@ -70,13 +70,14 @@ Tuỳ chọn hay dùng:
 `test/data/level_assets_test.dart` chạy lại toàn bộ các kiểm tra trên với
 assets đã commit, nên CI sẽ chặn dữ liệu hỏng.
 
-> Dữ liệu hiện tại: **1.061 màn** có giấy phép dùng thương mại, 389 màn có ô
-> ghim (xem `tools/image_levels/README.md` và `docs/credits.md`):
+> Dữ liệu hiện tại: **500 màn** có giấy phép dùng thương mại, tuyển chọn từ
+> 1.061 màn đã duyệt; 208 màn có ô ghim (xem `tools/image_levels/README.md`
+> và `docs/credits.md`):
 >
-> - 1-bit Pixel Icons của Nikoichu (CC0): 1.009 màn (gồm 2 màn Tux)
-> - Streamline Pixel (CC BY 4.0): 27 màn
-> - Pixelarticons (MIT): 17 màn
-> - nonogram-db (CC BY 3.0 / CC BY-SA 4.0): 8 màn dùng nguyên bản
+> - 1-bit Pixel Icons của Nikoichu (CC0): 466 màn (gồm 1 màn Tux)
+> - Streamline Pixel (CC BY 4.0): 18 màn
+> - Pixelarticons (MIT): 10 màn
+> - nonogram-db (CC BY 3.0 / CC BY-SA 4.0): 6 màn dùng nguyên bản
 >
 > Sinh lại bằng:
 >
@@ -87,6 +88,30 @@ assets đã commit, nên CI sẽ chặn dữ liệu hỏng.
 >
 > Bộ màn cũ lấy từ nonogram.org (574 màn) đã bị gỡ khỏi bộ màn chính vì không
 > được dùng thương mại.
+
+## Tuyển chọn và thứ tự màn
+
+`tools/image_levels/picks_to_levels.mjs` không lấy hết các màn đã duyệt mà
+tuyển chọn lại (`curation.mjs`), ưu tiên sự phong phú hơn số lượng:
+
+1. Bỏ màn gần trùng: cùng kích thước và khác nhau dưới 12% số ô (so cả bản
+   lật), hoặc trùng gốc tên ("Stairs Up" / "Stairs Down", "Key 2"…).
+2. Chia theo nhóm chủ đề (hai từ đầu tên icon của bộ Nikoichu, các bộ khác
+   theo bộ), lấy vòng tròn mỗi nhóm một màn tới khi đủ **500 màn**; trong
+   nhóm ưu tiên màn không đối xứng, rải đều độ khó.
+3. Màn **đối xứng** (≥ 95% số ô trùng với ô đối xứng qua một trục) chiếm tối
+   đa **20%**.
+
+Thứ tự (`ordering.mjs`):
+
+- Sắp dễ trước theo điểm độ khó, chia **chương 50 màn** (trùng với một nhãn
+  độ khó 1–10).
+- Trong chương, chia ba dải diện tích bàn (nhỏ / vừa / lớn) và lấy xen kẽ
+  theo vòng, bàn nhỏ trước: độ khó tăng theo chương, còn trong chương cứ ba
+  màn lại quay về bàn nhỏ, kích thước bàn luôn thay đổi (răng cưa).
+- Giãn cách: không trùng gốc tên trong 12 màn, không cùng nhóm chủ đề trong
+  5 màn, không có màn đối xứng trong 20 màn đầu và hai màn đối xứng cách nhau
+  ít nhất 3 màn. Màn mở đầu chọn tay ở `data/pinned_first.json`.
 
 ## Thay đổi dữ liệu sau khi đã phát hành
 
