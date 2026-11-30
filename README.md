@@ -179,7 +179,7 @@ lib/
     painters/                CustomPainter cho lưới, gợi ý, đáp án
   l10n/                      Chuỗi dịch (app_<mã>.arb, 15 ngôn ngữ) + code sinh từ đó
 assets/
-  levels/                    596 màn chơi có bản quyền (sinh bằng tools/build_levels.dart)
+  levels/                    528 màn chơi có bản quyền (sinh bằng tools/build_levels.dart)
   licenses/                  Văn bản giấy phép hình màn chơi (hiện ở Cài đặt → Giấy phép)
   fonts/                     Font Nunito (giấy phép OFL, xem Nunito-OFL.txt)
 tools/

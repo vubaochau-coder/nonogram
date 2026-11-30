@@ -40,15 +40,6 @@ const levelArtSources = <LevelArtSource>[
     authorField: '1-bit Pixel Icons (Nikoichu)',
   ),
   LevelArtSource(
-    name: 'Tux',
-    author: 'Larry Ewing, The GIMP',
-    license: 'Free use with attribution',
-    url: 'https://isc.tamu.edu/~lewing/linux/',
-    licenseUrl: 'https://isc.tamu.edu/~lewing/linux/',
-    licenseAsset: 'assets/licenses/tux-NOTICE.txt',
-    authorField: 'Tux (Larry Ewing, The GIMP)',
-  ),
-  LevelArtSource(
     name: 'Streamline Pixel',
     author: 'Streamline',
     license: 'CC BY 4.0',

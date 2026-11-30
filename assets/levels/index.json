@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "totalLevels": 596,
+  "totalLevels": 528,
   "packs": [
     {
       "file": "pack_001.json",
@@ -30,7 +30,7 @@
     {
       "file": "pack_006.json",
       "firstLevel": 501,
-      "lastLevel": 596
+      "lastLevel": 528
     }
   ]
 }
