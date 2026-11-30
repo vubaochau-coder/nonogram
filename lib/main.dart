@@ -76,9 +76,7 @@ Future<void> main() async {
     clock: clock,
     checkIn: checkIn,
     // Lời mời đánh giá mở CH Play: chỉ có trên Android.
-    rating: !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-        ? await AppRatingController.load()
-        : null,
+    rating: android ? await AppRatingController.load() : null,
     themeMode: await AppThemeModeController.load(),
     sounds: await AppSoundController.load(),
     locale: await AppLocaleController.load(),
@@ -90,7 +88,7 @@ Future<void> main() async {
 /// Quảng cáo AdMob chỉ có trên Android (chưa cấu hình cho iOS). Bản `store`
 /// dùng ID thật, bản `dev` dùng ID thử nghiệm (xem [AdConfig.forFlavor]).
 /// Mua gói không quảng cáo ([premium]) thì tắt quảng cáo xen kẽ.
-/// Công cụ tester ([tester]) bỏ được giãn cách quảng cáo xen kẽ.
+/// Công cụ tester ([tester]): bỏ giãn cách quảng cáo xen kẽ, giả lập EEA.
 AdService createAdService(
   AppFlavor flavor,
   PremiumController? premium, {
@@ -100,7 +98,9 @@ AdService createAdService(
   if (!android) return NoAdService();
   final config = AdConfig.forFlavor(flavor);
   return AdManager(
-    network: AdMobNetwork(),
+    network: AdMobNetwork(
+      debugEea: tester == null ? null : () => tester.consentDebugEea,
+    ),
     config: config,
     entitlements: premium ?? const NoAdEntitlements(),
     policy: InterstitialPolicy(

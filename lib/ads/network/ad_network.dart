@@ -32,6 +32,10 @@ abstract class ConsentGate {
   Future<bool> privacyOptionsRequired();
 
   Future<void> showPrivacyOptions();
+
+  /// Forget the stored consent choice (tester tools only), so the next
+  /// [gather] asks again.
+  Future<void> reset();
 }
 
 /// Kết quả hiện một quảng cáo toàn màn hình.

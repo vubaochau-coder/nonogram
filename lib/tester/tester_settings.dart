@@ -27,6 +27,7 @@ class TesterSettings extends ChangeNotifier {
     );
     _showSolveButton = _box?.get(_solveButtonKey) as bool? ?? true;
     _adsNoInterval = _box?.get(_adsNoIntervalKey) == true;
+    _consentDebugEea = _box?.get(_consentDebugEeaKey) == true;
   }
 
   static const _boxName = 'nonogram_tester_v1';
@@ -36,6 +37,7 @@ class TesterSettings extends ChangeNotifier {
   static const _fakeOutcomeKey = 'fake_buy_outcome';
   static const _solveButtonKey = 'solve_button';
   static const _adsNoIntervalKey = 'ads_no_interval';
+  static const _consentDebugEeaKey = 'consent_debug_eea';
 
   final Box<dynamic>? _box;
   final _dayShift = ValueNotifier(Duration.zero);
@@ -44,6 +46,7 @@ class TesterSettings extends ChangeNotifier {
   late PurchaseOutcome _fakeBuyOutcome;
   late bool _showSolveButton;
   late bool _adsNoInterval;
+  late bool _consentDebugEea;
 
   static Future<TesterSettings> load() async {
     Box<dynamic>? box;
@@ -105,6 +108,16 @@ class TesterSettings extends ChangeNotifier {
   Future<void> setAdsNoInterval(bool value) async {
     _adsNoInterval = value;
     await _box?.put(_adsNoIntervalKey, value);
+    notifyListeners();
+  }
+
+  /// Ask the consent SDK to treat this device as being in the EEA, so the
+  /// GDPR consent form and the ad privacy button can be tested anywhere.
+  /// Only applies on emulators and devices listed in `AdTestDevices.ids`.
+  bool get consentDebugEea => _consentDebugEea;
+  Future<void> setConsentDebugEea(bool value) async {
+    _consentDebugEea = value;
+    await _box?.put(_consentDebugEeaKey, value);
     notifyListeners();
   }
 

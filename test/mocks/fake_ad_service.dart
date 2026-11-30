@@ -13,6 +13,7 @@ class FakeAdService extends AdService {
   final List<AdPlacement> rewardedShown = [];
   int levelExits = 0;
   int privacyShown = 0;
+  int consentResets = 0;
 
   set privacyRequired(bool value) => _privacy.value = value;
 
@@ -39,4 +40,7 @@ class FakeAdService extends AdService {
 
   @override
   Future<void> showPrivacyOptions() async => privacyShown++;
+
+  @override
+  Future<void> debugResetConsent() async => consentResets++;
 }

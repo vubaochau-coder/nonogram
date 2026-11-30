@@ -13,10 +13,13 @@ import 'admob_slot.dart';
 /// trên web AdMob và thêm package adapter tương ứng (`gma_mediation_*`), không
 /// phải sửa lớp này.
 class AdMobNetwork implements AdNetwork {
-  AdMobNetwork();
+  /// [debugEea] (tester tools only): report this device as being in the EEA
+  /// to the consent SDK, on emulators and [AdTestDevices.ids].
+  AdMobNetwork({bool Function()? debugEea})
+    : consent = _UmpConsentGate(debugEea);
 
   @override
-  final ConsentGate consent = _UmpConsentGate();
+  final ConsentGate consent;
 
   @override
   Future<void> initialize() async {
@@ -45,6 +48,20 @@ class AdMobNetwork implements AdNetwork {
 /// Google User Messaging Platform: hỏi ý kiến theo GDPR (chỉ ở vùng bắt
 /// buộc). Lỗi mạng thì bỏ qua, lần mở app sau sẽ hỏi lại.
 class _UmpConsentGate implements ConsentGate {
+  _UmpConsentGate(this._debugEea);
+
+  final bool Function()? _debugEea;
+
+  ConsentRequestParameters _parameters() {
+    if (_debugEea?.call() != true) return ConsentRequestParameters();
+    return ConsentRequestParameters(
+      consentDebugSettings: ConsentDebugSettings(
+        debugGeography: DebugGeography.debugGeographyEea,
+        testIdentifiers: AdTestDevices.ids,
+      ),
+    );
+  }
+
   @override
   Future<void> gather() {
     final done = Completer<void>();
@@ -53,7 +70,7 @@ class _UmpConsentGate implements ConsentGate {
     }
 
     ConsentInformation.instance.requestConsentInfoUpdate(
-      ConsentRequestParameters(),
+      _parameters(),
       () => ConsentForm.loadAndShowConsentFormIfRequired((error) {
         if (error != null) debugPrint('Consent form: ${error.message}');
         finish();
@@ -83,4 +100,7 @@ class _UmpConsentGate implements ConsentGate {
     });
     return done.future;
   }
+
+  @override
+  Future<void> reset() => ConsentInformation.instance.reset();
 }
