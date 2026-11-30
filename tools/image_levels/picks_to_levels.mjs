@@ -152,7 +152,8 @@ const reportArg = process.argv.find((a) => a.startsWith('--report='));
 if (reportArg) fs.writeFileSync(reportArg.slice(9), JSON.stringify(Object.fromEntries(report), null, 1) + '\n');
 const symmetricCount = curated.filter((it) => it.symmetric).length;
 console.log(`Tuyển chọn: ${curated.length}/${levels.length} màn, ${symmetricCount} màn đối xứng`);
-const ordered = orderLevels(curated, { pinnedFirst });
+// Mỗi chương một phần mười bộ màn, trùng với một nhãn độ khó 1–10.
+const ordered = orderLevels(curated, { pinnedFirst, chapter: Math.ceil(curated.length / 10) });
 const labels = difficultyLabels(ordered);
 const order = ordered.map((it, i) => {
   it.level.level = i + 1;

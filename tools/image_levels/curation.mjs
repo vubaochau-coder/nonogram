@@ -1,10 +1,9 @@
-// Tuyển chọn bộ màn: ưu tiên sự phong phú hơn số lượng.
+// Tuyển chọn bộ màn: không lặp lại hình giống nhau, không spam màn đối xứng.
 //
-// 1. Bỏ màn gần trùng: cùng kích thước và khác nhau dưới [nearDuplicate] số ô
-//    (so cả bản lật ngang / dọc), hoặc trùng gốc tên (`titleStem`).
-// 2. Chia màn theo nhóm chủ đề (`groupOf`), lấy lần lượt mỗi nhóm một màn
-//    (vòng tròn) tới khi đủ [target] màn, mỗi nhóm tối đa [groupCap] màn.
-// 3. Màn đối xứng (`isSymmetric`) chiếm tối đa [symmetricShare] bộ màn.
+// 1. Gom màn gần trùng thành cụm: cùng kích thước và khác nhau dưới
+//    [nearDuplicate] số ô (so cả bản lật ngang / dọc), hoặc trùng gốc tên
+//    (`titleStem`). Mỗi cụm giữ một màn.
+// 2. Màn đối xứng (`isSymmetric`) chiếm tối đa [symmetricShare] bộ màn.
 
 // Từ chỉ biến thể ở cuối tên ("Stairs Up" / "Stairs Down", "Key 2"…).
 const variantWords = new Set(['up', 'down', 'left', 'right', 'empty', 'full', 'open', 'closed', 'negative', 'on', 'off', 'big', 'small', 'alt']);
@@ -34,7 +33,7 @@ export function symmetryRatio(solution) {
 /** Màn đối xứng: ít nhất 95% số ô trùng với ô đối xứng qua một trục. */
 export const isSymmetric = (solution) => symmetryRatio(solution) >= 0.95;
 
-/** Nhóm chủ đề: hai từ đầu tên icon của bộ Nikoichu, các bộ khác theo tên bộ. */
+/** Nhóm chủ đề (chỉ dùng để giãn cách khi xếp thứ tự): hai từ đầu tên icon của bộ Nikoichu, các bộ khác theo tên bộ. */
 export function groupOf(source) {
   if (source.set !== 'nikoichu-1bit') return source.set;
   return source.icon.split('_').slice(0, 2).join('_');
@@ -104,71 +103,57 @@ function clusterLevels(candidates, nearDuplicate) {
 
 /**
  * Chọn bộ màn từ [items] (mỗi phần tử có `id`, `title`, `score`, `solution`,
- * `group`, `symmetric`). Màn trong [keep] (id) luôn được giữ, màn trong
- * [drop] luôn bị bỏ (chọn tay, xem data/curation_overrides.json).
+ * `symmetric`). Màn trong [keep] (id) luôn được giữ, màn trong [drop] luôn
+ * bị bỏ (chọn tay, xem data/curation_overrides.json).
  *
- * Mỗi cụm màn trùng chỉ giữ một màn. Cụm được xếp vào hàng đợi của mọi nhóm
- * chủ đề có màn trong cụm; khi tới lượt, cụm giữ màn đầu tiên còn hợp lệ
- * (không đối xứng trước), nên màn đại diện bị loại thì màn khác thế chỗ.
+ * Mỗi cụm màn trùng giữ đúng một màn: màn không đối xứng đầu tiên của cụm
+ * nếu có. Cụm toàn màn đối xứng chỉ được giữ trong hạn mức
+ * [symmetricShare] của cả bộ, rải đều độ khó.
  *
  * Trả về `{chosen, report}`: `report` ghi cho từng id lý do giữ / bỏ
- * (`kept`, `keep`, `drop`, `near`, `stem`, `sym`, `group`) và màn liên quan.
+ * (`kept`, `keep`, `drop`, `near`, `stem`, `sym`) và màn liên quan (`ref`).
  */
-export function curateLevels(items, { target = 500, groupCap = 25, symmetricShare = 0.2, nearDuplicate = 0.12, keep = [], drop = [] } = {}) {
+export function curateLevels(items, { symmetricShare = 0.2, nearDuplicate = 0.12, keep = [], drop = [] } = {}) {
   const forced = new Set(keep);
-  const banned = new Set(drop);
   const report = new Map();
-  for (const it of items) if (banned.has(it.id) && !forced.has(it.id)) report.set(it.id, { why: 'drop' });
+  for (const it of items) if (drop.includes(it.id) && !forced.has(it.id)) report.set(it.id, { why: 'drop' });
 
-  const priority = (it) => (it.symmetric ? 1 : 0);
-  const pool = items
-    .filter((it) => !report.has(it.id) && !forced.has(it.id))
-    .sort((a, b) => priority(a) - priority(b) || a.id.localeCompare(b.id));
   const chosen = items.filter((it) => forced.has(it.id));
   for (const it of chosen) report.set(it.id, { why: 'keep' });
-  // Màn giữ tay chiếm chỗ của cụm màn giống nó.
-  const all = clusterLevels([...chosen, ...pool], nearDuplicate);
-  const clusters = all.filter((c) => !c.members.some((m) => forced.has(m.id)));
-  for (const c of all) {
-    const pick = c.members.find((m) => forced.has(m.id));
-    if (pick) for (const m of c.members) if (!report.has(m.id)) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: pick.id });
-  }
+  const pool = items
+    .filter((it) => !report.has(it.id))
+    .sort((a, b) => Number(a.symmetric) - Number(b.symmetric) || a.id.localeCompare(b.id));
+  const clusters = clusterLevels([...chosen, ...pool], nearDuplicate);
 
-  const queues = new Map();
-  for (const c of clusters) {
-    for (const g of new Set(c.members.map((m) => m.group))) queues.set(g, [...(queues.get(g) ?? []), c]);
-  }
-  // Trong mỗi nhóm: cụm có màn không đối xứng trước, rải đều độ khó.
-  const hasAsymmetric = (c) => c.members.some((m) => !m.symmetric);
-  const ordered = [...queues.keys()].sort().map((g) => {
-    const list = queues.get(g);
-    return [...spreadOrder(list.filter(hasAsymmetric)), ...spreadOrder(list.filter((c) => !hasAsymmetric(c)))];
-  });
-
-  const maxSymmetric = Math.floor(target * symmetricShare);
-  let symmetric = chosen.filter((it) => it.symmetric).length;
-  const done = new Set();
-  const cursor = ordered.map(() => 0);
-  for (let round = 0; round < groupCap && chosen.length < target; round++) {
-    ordered.forEach((queue, q) => {
-      while (cursor[q] < queue.length && done.has(queue[cursor[q]])) cursor[q]++;
-      const cluster = queue[cursor[q]];
-      if (!cluster || chosen.length >= target) return;
-      done.add(cluster);
-      const pick = cluster.members.find((m) => !m.symmetric) ?? (symmetric < maxSymmetric ? cluster.members[0] : null);
-      if (!pick) return;
-      if (pick.symmetric) symmetric++;
+  const take = (cluster, pick) => {
+    if (!forced.has(pick.id)) {
       chosen.push(pick);
       report.set(pick.id, { why: 'kept' });
-      for (const m of cluster.members) if (m !== pick) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: pick.id });
-    });
-  }
-  // Cụm không được chọn: màn đại diện bị loại vì hạn mức, các màn còn lại
-  // ghi là trùng với nó.
+    }
+    for (const m of cluster.members) if (!report.has(m.id)) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: pick.id });
+  };
+  // Cụm có màn giữ tay: màn đó đại diện cho cả cụm.
+  const open = [];
   for (const c of clusters) {
-    if (c.members.some((m) => report.get(m.id)?.why === 'kept')) continue;
+    const pinned = c.members.find((m) => forced.has(m.id));
+    if (pinned) take(c, pinned);
+    else open.push(c);
+  }
+  for (const c of open) {
+    const pick = c.members.find((m) => !m.symmetric);
+    if (pick) take(c, pick);
+  }
+  // Màn đối xứng: tối đa [symmetricShare] cả bộ (s / (n + s) ≤ share).
+  const symmetricOnly = spreadOrder(open.filter((c) => c.members.every((m) => m.symmetric)));
+  const asymmetric = chosen.filter((it) => !it.symmetric).length;
+  let room = Math.floor((asymmetric * symmetricShare) / (1 - symmetricShare)) - chosen.filter((it) => it.symmetric).length;
+  for (const c of symmetricOnly) {
+    if (room-- > 0) {
+      take(c, c.members[0]);
+      continue;
+    }
     const [head, ...rest] = c.members;
-    report.set(head.id, { why: done.has(c) ? 'sym' : 'group' });
+    report.set(head.id, { why: 'sym' });
     for (const m of rest) report.set(m.id, { why: m.duplicateKind ?? 'near', ref: head.id });
   }
   return { chosen, report };

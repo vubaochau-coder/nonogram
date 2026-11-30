@@ -70,13 +70,13 @@ Tuỳ chọn hay dùng:
 `test/data/level_assets_test.dart` chạy lại toàn bộ các kiểm tra trên với
 assets đã commit, nên CI sẽ chặn dữ liệu hỏng.
 
-> Dữ liệu hiện tại: **500 màn** có giấy phép dùng thương mại, tuyển chọn từ
-> 1.061 màn đã duyệt; 208 màn có ô ghim (xem `tools/image_levels/README.md`
+> Dữ liệu hiện tại: **596 màn** có giấy phép dùng thương mại, tuyển chọn từ
+> 1.061 màn đã duyệt; 249 màn có ô ghim (xem `tools/image_levels/README.md`
 > và `docs/credits.md`):
 >
-> - 1-bit Pixel Icons của Nikoichu (CC0): 466 màn (gồm 1 màn Tux)
-> - Streamline Pixel (CC BY 4.0): 18 màn
-> - Pixelarticons (MIT): 10 màn
+> - 1-bit Pixel Icons của Nikoichu (CC0): 556 màn (gồm 1 màn Tux)
+> - Streamline Pixel (CC BY 4.0): 23 màn
+> - Pixelarticons (MIT): 11 màn
 > - nonogram-db (CC BY 3.0 / CC BY-SA 4.0): 6 màn dùng nguyên bản
 >
 > Sinh lại bằng:
@@ -92,28 +92,24 @@ assets đã commit, nên CI sẽ chặn dữ liệu hỏng.
 ## Tuyển chọn và thứ tự màn
 
 `tools/image_levels/picks_to_levels.mjs` không lấy hết các màn đã duyệt mà
-tuyển chọn lại (`curation.mjs`), ưu tiên sự phong phú hơn số lượng:
+tuyển chọn lại (`curation.mjs`), chỉ với hai mục tiêu: không lặp lại hình
+giống nhau và không spam màn đối xứng. Số màn là kết quả, không đặt trước.
 
 1. Gom màn gần trùng thành **cụm**: cùng kích thước và khác nhau dưới 12% số
    ô (so cả bản lật), hoặc trùng gốc tên ("Stairs Up" / "Stairs Down",
-   "Key 2"…). Mỗi cụm giữ nhiều nhất một màn.
-2. Chia theo nhóm chủ đề (hai từ đầu tên icon của bộ Nikoichu, các bộ khác
-   theo bộ), lấy vòng tròn mỗi nhóm một cụm tới khi đủ **500 màn**; trong
-   nhóm ưu tiên cụm có màn không đối xứng, rải đều độ khó. Cụm nằm trong hàng
-   đợi của mọi nhóm có màn trong cụm. Tới lượt thì cụm giữ màn đầu tiên còn
-   hợp lệ (không đối xứng trước): màn đại diện bị loại thì màn khác trong cụm
-   thế chỗ.
-3. Màn **đối xứng** (≥ 95% số ô trùng với ô đối xứng qua một trục) chiếm tối
-   đa **20%**.
-4. Chọn tay trong `tools/image_levels/data/curation_overrides.json`:
-   `keep` (id luôn giữ, kể cả màn trùng / đối xứng, vẫn tính vào 500 màn) và
+   "Key 2"…). Mỗi cụm giữ đúng một màn: màn không đối xứng đầu tiên nếu có.
+2. Màn **đối xứng** (≥ 95% số ô trùng với ô đối xứng qua một trục) chiếm tối
+   đa **20%** bộ màn: cụm toàn màn đối xứng chỉ được giữ trong hạn mức đó,
+   rải đều độ khó.
+3. Chọn tay trong `tools/image_levels/data/curation_overrides.json`:
+   `keep` (id luôn giữ, kể cả màn đối xứng, và đại diện cho cụm của nó) và
    `drop` (id luôn bỏ). Màn mở đầu trong `data/pinned_first.json` cũng luôn
    được giữ. `--report=<file>` ghi lý do giữ / bỏ của từng màn để duyệt lại.
 
 Thứ tự (`ordering.mjs`):
 
-- Sắp dễ trước theo điểm độ khó, chia **chương 50 màn** (trùng với một nhãn
-  độ khó 1–10).
+- Sắp dễ trước theo điểm độ khó, chia **chương bằng một phần mười bộ màn**
+  (trùng với một nhãn độ khó 1–10).
 - Trong chương, chia ba dải diện tích bàn (nhỏ / vừa / lớn) và lấy xen kẽ
   theo vòng, bàn nhỏ trước: độ khó tăng theo chương, còn trong chương cứ ba
   màn lại quay về bàn nhỏ, kích thước bàn luôn thay đổi (răng cưa).

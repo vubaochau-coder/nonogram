@@ -1,4 +1,15 @@
 {
- "keep": [],
- "drop": []
+ "keep": [
+  "nikoichu-1bit-Map_Markers_Compass_Rose_3",
+  "nikoichu-1bit-Sports_Winner_Award_Cup_Achievement_Trophy_2nd_Second_Place",
+  "nikoichu-1bit-Tools_Crafting_Chest_Locked_Loot_3",
+  "nikoichu-1bit-Travel_Rating_Stars_5",
+  "nikoichu-1bit-Travel_Ship_Modern_1",
+  "streamline-pixel-social-rewards-vip-crown-king"
+ ],
+ "drop": [
+  "nikoichu-1bit-Food_Bowl_Soup",
+  "nikoichu-1bit-Travel_Bridge_1",
+  "nikoichu-1bit-Travel_Rating_Stars_1"
+ ]
 }
