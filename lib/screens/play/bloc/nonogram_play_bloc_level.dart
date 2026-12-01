@@ -66,7 +66,8 @@ mixin _LevelHandlers on _PlayBlocBase {
     Emitter emit,
   ) async {
     if (!state.isSolved) return;
-    emit(state.copyWith(level: state.level + 1, isLoading: true));
+    final next = await _repository.getLevelAfter(state.level);
+    emit(state.copyWith(level: next ?? state.level + 1, isLoading: true));
     add(const LevelLoadRequested());
   }
 

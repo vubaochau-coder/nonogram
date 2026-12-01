@@ -194,7 +194,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'Hai completato tutti i $total rompicapi. Rivedi la tua collezione quando vuoi.';
+    return 'Hai completato tutti i $total rompicapi. Nuovi rompicapi arriveranno con il prossimo aggiornamento.';
   }
 
   @override
@@ -923,4 +923,38 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Mostra timer';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'Hai risolto tutti i $total rompicapi!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle =>
+      'Ogni immagine disponibile è completata.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'La tua collezione di $total immagini';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '$time in totale';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Migliore $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'Nuovi rompicapi in arrivo';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'Altri rompicapi arriveranno con i prossimi aggiornamenti dell\'app. Aggiorna l\'app quando esce una nuova versione per continuare a giocare.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Vedi collezione';
 }

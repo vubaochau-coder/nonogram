@@ -186,6 +186,12 @@ class NonogramRepository {
     return level <= total ? level : null;
   }
 
+  /// Level after [level]; past the last one, the first level left unsolved.
+  Future<int?> getLevelAfter(int level) async {
+    if (level < await getTotalLevels()) return level + 1;
+    return getNextPlayableLevel();
+  }
+
   Future<
     ({
       int currentLevel,

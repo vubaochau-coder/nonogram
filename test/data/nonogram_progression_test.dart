@@ -35,6 +35,15 @@ void main() {
       },
     );
 
+    test('getLevelAfter moves on, then wraps to the first unsolved', () async {
+      expect(await repository.getLevelAfter(3), 4);
+      await repository.saveCompletedProgress(_mockProgress(1));
+      await repository.saveCompletedProgress(_mockProgress(10));
+      expect(await repository.getLevelAfter(10), 2);
+      await repository.debugCompleteUpTo(10);
+      expect(await repository.getLevelAfter(10), isNull);
+    });
+
     test('debugCompleteUpTo completes exactly levels 1..count', () async {
       await repository.saveCompletedProgress(_mockProgress(7));
       await repository.saveCurrentProgress(_mockSnapshot(8));

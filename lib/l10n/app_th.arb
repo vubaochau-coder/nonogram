@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "ดูทั้งหมด",
   "nonogramDashboardRecentEmpty": "ไขปริศนาแรกเพื่อเริ่มสะสมภาพของคุณ",
   "nonogramDashboardAllDoneTitle": "ไขปริศนาครบทุกข้อแล้ว!",
-  "nonogramDashboardAllDoneDesc": "คุณไขปริศนาครบทั้ง {total} ข้อแล้ว กลับมาดูคอลเลกชันของคุณได้ทุกเมื่อ",
+  "nonogramDashboardAllDoneDesc": "คุณไขปริศนาครบทั้ง {total} ข้อแล้ว ปริศนาใหม่จะมาในอัปเดตครั้งถัดไป",
   "nonogramDurationHoursMinutes": "{hours} ชม. {minutes} นาที",
   "nonogramHistoryBestTime": "ดีที่สุด {time}",
   "nonogramPlayActionDashboard": "หน้าหลัก",
@@ -244,5 +244,13 @@
   "playClockResume": "เล่นต่อ",
   "playClockPausedTitle": "หยุดชั่วคราว",
   "playClockPausedBody": "กระดานจะถูกซ่อนไว้ขณะหยุดตัวจับเวลา ตัวจับเวลาจะหยุดเองด้วยเมื่อคุณออกจากปริศนาหรือปิดแอป",
-  "settingsShowClock": "แสดงตัวจับเวลา"
+  "settingsShowClock": "แสดงตัวจับเวลา",
+  "nonogramFinaleTitle": "คุณไขปริศนาครบทั้ง {total} ข้อแล้ว!",
+  "nonogramFinaleSubtitle": "ภาพทั้งหมดที่มีตอนนี้เสร็จครบแล้ว",
+  "nonogramFinaleCollectionCaption": "คอลเลกชันของคุณ {total} ภาพ",
+  "nonogramFinaleTotalTime": "รวม {time}",
+  "nonogramFinaleBestTime": "เร็วที่สุด {time}",
+  "nonogramFinaleComingSoonTitle": "ปริศนาใหม่กำลังมา",
+  "nonogramFinaleComingSoonDesc": "จะมีปริศนาเพิ่มในอัปเดตแอปครั้งถัดไป อัปเดตแอปเมื่อมีเวอร์ชันใหม่เพื่อเล่นต่อ",
+  "nonogramFinaleViewCollection": "ดูคอลเลกชัน"
 }

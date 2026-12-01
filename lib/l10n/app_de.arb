@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Alle anzeigen",
   "nonogramDashboardRecentEmpty": "Löse dein erstes Rätsel, um deine Bildersammlung zu beginnen.",
   "nonogramDashboardAllDoneTitle": "Alle Rätsel gelöst!",
-  "nonogramDashboardAllDoneDesc": "Du hast alle {total} Rätsel gelöst. Sieh dir deine Sammlung jederzeit wieder an.",
+  "nonogramDashboardAllDoneDesc": "Du hast alle {total} Rätsel gelöst. Neue Rätsel kommen mit dem nächsten Update.",
   "nonogramDurationHoursMinutes": "{hours} Std. {minutes} Min.",
   "nonogramHistoryBestTime": "Bestzeit {time}",
   "nonogramPlayActionDashboard": "Startseite",
@@ -244,5 +244,13 @@
   "playClockResume": "Weiter",
   "playClockPausedTitle": "Pausiert",
   "playClockPausedBody": "Das Spielfeld ist ausgeblendet, solange der Timer pausiert. Der Timer stoppt auch von selbst, wenn du das Rätsel verlässt oder die App schließt.",
-  "settingsShowClock": "Timer anzeigen"
+  "settingsShowClock": "Timer anzeigen",
+  "nonogramFinaleTitle": "Du hast alle {total} Rätsel gelöst!",
+  "nonogramFinaleSubtitle": "Jedes bisher verfügbare Bild ist fertig.",
+  "nonogramFinaleCollectionCaption": "Deine Sammlung aus {total} Bildern",
+  "nonogramFinaleTotalTime": "{time} insgesamt",
+  "nonogramFinaleBestTime": "Bestzeit {time}",
+  "nonogramFinaleComingSoonTitle": "Neue Rätsel sind unterwegs",
+  "nonogramFinaleComingSoonDesc": "Weitere Rätsel kommen mit den nächsten App-Updates. Aktualisiere die App, sobald eine neue Version da ist, um weiterzuspielen.",
+  "nonogramFinaleViewCollection": "Sammlung ansehen"
 }

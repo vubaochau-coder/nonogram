@@ -193,7 +193,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'Du hast alle $total Rätsel gelöst. Sieh dir deine Sammlung jederzeit wieder an.';
+    return 'Du hast alle $total Rätsel gelöst. Neue Rätsel kommen mit dem nächsten Update.';
   }
 
   @override
@@ -923,4 +923,38 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Timer anzeigen';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'Du hast alle $total Rätsel gelöst!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle =>
+      'Jedes bisher verfügbare Bild ist fertig.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'Deine Sammlung aus $total Bildern';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '$time insgesamt';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Bestzeit $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'Neue Rätsel sind unterwegs';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'Weitere Rätsel kommen mit den nächsten App-Updates. Aktualisiere die App, sobald eine neue Version da ist, um weiterzuspielen.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Sammlung ansehen';
 }

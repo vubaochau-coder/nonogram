@@ -195,7 +195,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'Vous avez terminé les $total grilles. Revoyez votre collection quand vous voulez.';
+    return 'Vous avez terminé les $total grilles. De nouvelles grilles arrivent avec la prochaine mise à jour.';
   }
 
   @override
@@ -924,4 +924,38 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Afficher le chrono';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'Vous avez résolu les $total grilles !';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle =>
+      'Toutes les images disponibles sont terminées.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'Votre collection de $total images';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '$time au total';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Record $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'De nouvelles grilles arrivent';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'D\'autres grilles arriveront dans les prochaines mises à jour. Mettez l\'app à jour dès qu\'une nouvelle version sort pour continuer.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Voir la collection';
 }

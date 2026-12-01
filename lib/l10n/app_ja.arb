@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "すべて見る",
   "nonogramDashboardRecentEmpty": "最初のパズルを解いて、絵のコレクションを始めましょう。",
   "nonogramDashboardAllDoneTitle": "全パズルクリア！",
-  "nonogramDashboardAllDoneDesc": "全{total}問をクリアしました。コレクションはいつでも見返せます。",
+  "nonogramDashboardAllDoneDesc": "全{total}問をクリアしました。次のアップデートで新しいパズルが追加されます。",
   "nonogramDurationHoursMinutes": "{hours}時間{minutes}分",
   "nonogramHistoryBestTime": "ベスト {time}",
   "nonogramPlayActionDashboard": "ホーム",
@@ -244,5 +244,13 @@
   "playClockResume": "再開",
   "playClockPausedTitle": "一時停止中",
   "playClockPausedBody": "一時停止中は盤面が隠れます。パズルを離れたりアプリを閉じたりしたときも、タイマーは自動で止まります。",
-  "settingsShowClock": "タイマーを表示"
+  "settingsShowClock": "タイマーを表示",
+  "nonogramFinaleTitle": "全{total}問をクリアしました！",
+  "nonogramFinaleSubtitle": "現在のすべてのイラストが完成しました。",
+  "nonogramFinaleCollectionCaption": "あなたのコレクション（{total}枚）",
+  "nonogramFinaleTotalTime": "合計 {time}",
+  "nonogramFinaleBestTime": "最速 {time}",
+  "nonogramFinaleComingSoonTitle": "新しいパズルを準備中",
+  "nonogramFinaleComingSoonDesc": "今後のアップデートでパズルが追加されます。新しいバージョンが出たらアプリを更新して続きを楽しんでください。",
+  "nonogramFinaleViewCollection": "コレクションを見る"
 }

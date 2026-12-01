@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Ver todos",
   "nonogramDashboardRecentEmpty": "Resolva seu primeiro quebra-cabeça para começar sua coleção de imagens.",
   "nonogramDashboardAllDoneTitle": "Todos os quebra-cabeças resolvidos!",
-  "nonogramDashboardAllDoneDesc": "Você concluiu todos os {total} quebra-cabeças. Reveja sua coleção quando quiser.",
+  "nonogramDashboardAllDoneDesc": "Você concluiu todos os {total} quebra-cabeças. Novos quebra-cabeças chegam na próxima atualização.",
   "nonogramDurationHoursMinutes": "{hours} h {minutes} min",
   "nonogramHistoryBestTime": "Melhor {time}",
   "nonogramPlayActionDashboard": "Início",
@@ -244,5 +244,13 @@
   "playClockResume": "Continuar",
   "playClockPausedTitle": "Pausado",
   "playClockPausedBody": "O tabuleiro fica oculto enquanto o cronômetro está pausado. O cronômetro também para sozinho quando você sai do quebra-cabeça ou fecha o app.",
-  "settingsShowClock": "Mostrar cronômetro"
+  "settingsShowClock": "Mostrar cronômetro",
+  "nonogramFinaleTitle": "Você resolveu todos os {total} quebra-cabeças!",
+  "nonogramFinaleSubtitle": "Todas as imagens disponíveis estão completas.",
+  "nonogramFinaleCollectionCaption": "Sua coleção de {total} imagens",
+  "nonogramFinaleTotalTime": "{time} no total",
+  "nonogramFinaleBestTime": "Melhor {time}",
+  "nonogramFinaleComingSoonTitle": "Novos quebra-cabeças a caminho",
+  "nonogramFinaleComingSoonDesc": "Mais quebra-cabeças chegarão nas próximas atualizações do app. Atualize o app quando sair uma nova versão para continuar jogando.",
+  "nonogramFinaleViewCollection": "Ver coleção"
 }

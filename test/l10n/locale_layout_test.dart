@@ -19,6 +19,7 @@ import 'package:nonogram/models/nonogram_completed_progress.dart';
 import 'package:nonogram/engine/model/nonogram_puzzle.dart';
 import 'package:nonogram/rating/app_rating_dialog.dart';
 import 'package:nonogram/screens/dashboard/nonogram_dashboard_screen.dart';
+import 'package:nonogram/screens/finale/nonogram_finale_screen.dart';
 import 'package:nonogram/screens/guide/nonogram_guide_screen.dart';
 import 'package:nonogram/screens/history/nonogram_history_detail_screen.dart';
 import 'package:nonogram/screens/history/nonogram_history_screen.dart';
@@ -49,6 +50,7 @@ void main() {
     Widget home, {
     Size size = const Size(360, 640),
     bool withHistory = false,
+    bool allSolved = false,
     bool withCheckIn = false,
   }) async {
     tester.view.physicalSize = size;
@@ -59,8 +61,8 @@ void main() {
       for (var r = 0; r < 10; r++) [for (var c = 0; c < 10; c++) (r * c) % 2],
     ];
     final local = FakeNonogramLocalService();
-    if (withHistory) {
-      for (var level = 1; level <= 3; level++) {
+    if (withHistory || allSolved) {
+      for (var level = 1; level <= (allSolved ? 10 : 3); level++) {
         await local.saveCompletedProgress(
           NonogramCompletedProgress(
             puzzleId: 'p-$level',
@@ -218,6 +220,27 @@ void main() {
           const Scaffold(body: Center(child: AppRatingDialog())),
         );
         expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('all levels solved: dashboard and finale', (tester) async {
+        for (final size in const [Size(360, 640), Size(640, 360)]) {
+          await pump(
+            tester,
+            locale,
+            const NonogramDashboardScreen(),
+            allSolved: true,
+            size: size,
+          );
+          expect(tester.takeException(), isNull, reason: '$size');
+          await pump(
+            tester,
+            locale,
+            const NonogramFinaleScreen(),
+            allSolved: true,
+            size: size,
+          );
+          expect(tester.takeException(), isNull, reason: '$size');
+        }
       });
 
       testWidgets('tutorial and guide', (tester) async {

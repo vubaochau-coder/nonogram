@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "查看全部",
   "nonogramDashboardRecentEmpty": "完成第一个谜题，开始收集你的图画吧。",
   "nonogramDashboardAllDoneTitle": "全部谜题已完成！",
-  "nonogramDashboardAllDoneDesc": "你已完成全部 {total} 个谜题。随时回来欣赏你的收藏吧。",
+  "nonogramDashboardAllDoneDesc": "你已完成全部 {total} 个谜题。下次更新将带来新谜题。",
   "nonogramDurationHoursMinutes": "{hours}小时{minutes}分",
   "nonogramHistoryBestTime": "最佳 {time}",
   "nonogramPlayActionDashboard": "主页",
@@ -244,5 +244,13 @@
   "playClockResume": "继续",
   "playClockPausedTitle": "已暂停",
   "playClockPausedBody": "计时暂停时棋盘会被隐藏。离开谜题或关闭应用时，计时也会自动停止。",
-  "settingsShowClock": "显示计时"
+  "settingsShowClock": "显示计时",
+  "nonogramFinaleTitle": "你已解开全部 {total} 个谜题！",
+  "nonogramFinaleSubtitle": "目前所有图画都已完成。",
+  "nonogramFinaleCollectionCaption": "你的 {total} 幅图画收藏",
+  "nonogramFinaleTotalTime": "共 {time}",
+  "nonogramFinaleBestTime": "最快 {time}",
+  "nonogramFinaleComingSoonTitle": "新谜题正在路上",
+  "nonogramFinaleComingSoonDesc": "后续的应用更新会加入更多谜题。新版本推出后请更新应用继续游戏。",
+  "nonogramFinaleViewCollection": "查看收藏"
 }

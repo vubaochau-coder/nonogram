@@ -192,7 +192,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return '$total bulmacanın hepsini tamamladın. Koleksiyonuna istediğin zaman göz atabilirsin.';
+    return '$total bulmacanın hepsini tamamladın. Yeni bulmacalar bir sonraki güncellemede geliyor.';
   }
 
   @override
@@ -886,4 +886,38 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Zamanlayıcıyı göster';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return '$total bulmacanın hepsini çözdün!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle =>
+      'Şu ana kadarki tüm resimler tamamlandı.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return '$total resimlik koleksiyonun';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return 'Toplam $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'En hızlı $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'Yeni bulmacalar yolda';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'Yeni bulmacalar sonraki uygulama güncellemeleriyle gelecek. Oynamaya devam etmek için yeni sürüm çıkınca uygulamayı güncelle.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Koleksiyonu gör';
 }

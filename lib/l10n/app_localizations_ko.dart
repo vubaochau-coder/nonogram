@@ -188,7 +188,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return '퍼즐 $total개를 모두 완료했습니다. 언제든 컬렉션을 다시 둘러보세요.';
+    return '퍼즐 $total개를 모두 완료했습니다. 다음 업데이트에서 새 퍼즐이 추가됩니다.';
   }
 
   @override
@@ -866,4 +866,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsShowClock => '타이머 표시';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return '퍼즐 $total개를 모두 풀었어요!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle => '지금까지 공개된 그림을 모두 완성했어요.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return '내 컬렉션 $total점';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '총 $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return '최단 $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => '새 퍼즐을 준비하고 있어요';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      '앞으로의 앱 업데이트에서 퍼즐이 추가됩니다. 새 버전이 나오면 앱을 업데이트하고 계속 플레이하세요.';
+
+  @override
+  String get nonogramFinaleViewCollection => '컬렉션 보기';
 }

@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Lihat semua",
   "nonogramDashboardRecentEmpty": "Selesaikan teka-teki pertamamu untuk memulai koleksi gambarmu.",
   "nonogramDashboardAllDoneTitle": "Semua teka-teki selesai!",
-  "nonogramDashboardAllDoneDesc": "Kamu telah menyelesaikan semua {total} teka-teki. Lihat lagi koleksimu kapan saja.",
+  "nonogramDashboardAllDoneDesc": "Kamu telah menyelesaikan semua {total} teka-teki. Teka-teki baru hadir di pembaruan berikutnya.",
   "nonogramDurationHoursMinutes": "{hours} j {minutes} mnt",
   "nonogramHistoryBestTime": "Terbaik {time}",
   "nonogramPlayActionDashboard": "Beranda",
@@ -244,5 +244,13 @@
   "playClockResume": "Lanjutkan",
   "playClockPausedTitle": "Dijeda",
   "playClockPausedBody": "Papan disembunyikan selama pengatur waktu dijeda. Pengatur waktu juga berhenti sendiri saat kamu keluar dari teka-teki atau menutup aplikasi.",
-  "settingsShowClock": "Tampilkan pengatur waktu"
+  "settingsShowClock": "Tampilkan pengatur waktu",
+  "nonogramFinaleTitle": "Kamu menyelesaikan semua {total} teka-teki!",
+  "nonogramFinaleSubtitle": "Semua gambar yang tersedia sudah selesai.",
+  "nonogramFinaleCollectionCaption": "Koleksimu: {total} gambar",
+  "nonogramFinaleTotalTime": "Total {time}",
+  "nonogramFinaleBestTime": "Tercepat {time}",
+  "nonogramFinaleComingSoonTitle": "Teka-teki baru sedang disiapkan",
+  "nonogramFinaleComingSoonDesc": "Teka-teki baru akan hadir di pembaruan aplikasi berikutnya. Perbarui aplikasi saat versi baru tersedia untuk lanjut bermain.",
+  "nonogramFinaleViewCollection": "Lihat koleksi"
 }

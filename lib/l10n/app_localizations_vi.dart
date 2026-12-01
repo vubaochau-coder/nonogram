@@ -193,7 +193,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'Bạn đã hoàn thành cả $total màn. Xem lại bộ sưu tập bất cứ lúc nào.';
+    return 'Bạn đã hoàn thành cả $total màn. Màn mới sẽ có trong bản cập nhật tới.';
   }
 
   @override
@@ -885,4 +885,37 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Hiện đồng hồ';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'Bạn đã giải hết $total màn!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle => 'Bạn đã tô xong mọi bức tranh hiện có.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'Bộ sưu tập $total bức tranh của bạn';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return 'Tổng $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Nhanh nhất $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'Màn mới đang được vẽ';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'App sẽ cập nhật thêm màn trong các bản tới. Hãy cập nhật app khi có bản mới để chơi tiếp.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Xem bộ sưu tập';
 }

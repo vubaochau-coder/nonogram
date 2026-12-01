@@ -116,7 +116,7 @@
   "nonogramDashboardSeeAll": "See all",
   "nonogramDashboardRecentEmpty": "Solve your first puzzle to start your picture collection.",
   "nonogramDashboardAllDoneTitle": "All puzzles solved!",
-  "nonogramDashboardAllDoneDesc": "You have completed all {total} puzzles. Revisit your collection anytime.",
+  "nonogramDashboardAllDoneDesc": "You have completed all {total} puzzles. New puzzles are coming in the next update.",
   "@nonogramDashboardAllDoneDesc": {
     "placeholders": {
       "total": {
@@ -478,5 +478,41 @@
   "playClockResume": "Resume",
   "playClockPausedTitle": "Paused",
   "playClockPausedBody": "The board is hidden while the timer is paused. The timer also stops on its own when you leave the puzzle or close the app.",
-  "settingsShowClock": "Show timer"
+  "settingsShowClock": "Show timer",
+  "nonogramFinaleTitle": "You solved all {total} puzzles!",
+  "@nonogramFinaleTitle": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nonogramFinaleSubtitle": "Every picture available so far is complete.",
+  "nonogramFinaleCollectionCaption": "Your collection of {total} pictures",
+  "@nonogramFinaleCollectionCaption": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nonogramFinaleTotalTime": "{time} in total",
+  "@nonogramFinaleTotalTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nonogramFinaleBestTime": "Best {time}",
+  "@nonogramFinaleBestTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nonogramFinaleComingSoonTitle": "New puzzles are on the way",
+  "nonogramFinaleComingSoonDesc": "More puzzles will arrive in upcoming app updates. Update the app when a new version is out to keep playing.",
+  "nonogramFinaleViewCollection": "View collection"
 }
