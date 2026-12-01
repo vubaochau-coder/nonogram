@@ -1037,9 +1037,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get createRedo => 'Ulangi';
 
   @override
-  String get createTestPlay => 'Coba main';
-
-  @override
   String get createDeleteLevel => 'Hapus level';
 
   @override

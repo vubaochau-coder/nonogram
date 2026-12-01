@@ -1034,9 +1034,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get createRedo => 'Yinele';
 
   @override
-  String get createTestPlay => 'Deneme oyunu';
-
-  @override
   String get createDeleteLevel => 'Bölümü sil';
 
   @override

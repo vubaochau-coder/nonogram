@@ -286,7 +286,6 @@
   "createToolMove": "Taşı",
   "createUndo": "Geri al",
   "createRedo": "Yinele",
-  "createTestPlay": "Deneme oyunu",
   "createDeleteLevel": "Bölümü sil",
   "createChecking": "Bölüm kontrol ediliyor",
   "createCheckingDetail": "Satır ve sütun mantığıyla çözülüyor",

@@ -41,6 +41,25 @@ void main() {
     expect(controller.isEmpty, isTrue);
   });
 
+  test('with the pen, tapping a filled cell clears it', () {
+    stroke([(row: 0, col: 0), (row: 0, col: 3)]);
+    stroke([(row: 0, col: 2)]);
+    expect(controller.filled, {
+      (row: 0, col: 0),
+      (row: 0, col: 1),
+      (row: 0, col: 3),
+    });
+    controller.undo();
+    expect(controller.filled, hasLength(4));
+  });
+
+  test('a pen drag starting on a filled cell erases, even over empty '
+      'cells', () {
+    stroke([(row: 0, col: 0), (row: 0, col: 2)]);
+    stroke([(row: 0, col: 1), (row: 0, col: 5)]);
+    expect(controller.filled, {(row: 0, col: 0)});
+  });
+
   test('the move tool never draws', () {
     controller.tool = EditorTool.move;
     stroke([(row: 0, col: 0), (row: 0, col: 3)]);

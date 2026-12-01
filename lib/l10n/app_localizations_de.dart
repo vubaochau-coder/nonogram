@@ -1072,9 +1072,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get createRedo => 'Wiederholen';
 
   @override
-  String get createTestPlay => 'Probespielen';
-
-  @override
   String get createDeleteLevel => 'Level löschen';
 
   @override

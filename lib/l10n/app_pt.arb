@@ -286,7 +286,6 @@
   "createToolMove": "Mover",
   "createUndo": "Desfazer",
   "createRedo": "Refazer",
-  "createTestPlay": "Testar",
   "createDeleteLevel": "Excluir nível",
   "createChecking": "Verificando o nível",
   "createCheckingDetail": "Resolvendo com lógica de linhas e colunas",

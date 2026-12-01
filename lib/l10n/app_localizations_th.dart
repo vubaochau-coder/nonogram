@@ -1029,9 +1029,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get createRedo => 'ทำซ้ำ';
 
   @override
-  String get createTestPlay => 'ทดลองเล่น';
-
-  @override
   String get createDeleteLevel => 'ลบด่าน';
 
   @override

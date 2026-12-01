@@ -286,7 +286,6 @@
   "createToolMove": "이동",
   "createUndo": "실행 취소",
   "createRedo": "다시 실행",
-  "createTestPlay": "테스트 플레이",
   "createDeleteLevel": "레벨 삭제",
   "createChecking": "레벨 확인 중",
   "createCheckingDetail": "행과 열 추리로 푸는 중",

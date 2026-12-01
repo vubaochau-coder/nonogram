@@ -286,7 +286,6 @@
   "createToolMove": "Verschieben",
   "createUndo": "Rückgängig",
   "createRedo": "Wiederholen",
-  "createTestPlay": "Probespielen",
   "createDeleteLevel": "Level löschen",
   "createChecking": "Level wird geprüft",
   "createCheckingDetail": "Lösen mit Zeilen- und Spaltenlogik",

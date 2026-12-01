@@ -576,7 +576,6 @@
   "createToolMove": "Move",
   "createUndo": "Undo",
   "createRedo": "Redo",
-  "createTestPlay": "Test play",
   "createDeleteLevel": "Delete level",
   "createChecking": "Checking the level",
   "createCheckingDetail": "Solving with row and column logic",

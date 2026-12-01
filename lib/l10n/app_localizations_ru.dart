@@ -1073,9 +1073,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createRedo => 'Повторить';
 
   @override
-  String get createTestPlay => 'Пробная игра';
-
-  @override
   String get createDeleteLevel => 'Удалить уровень';
 
   @override

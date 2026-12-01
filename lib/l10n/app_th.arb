@@ -286,7 +286,6 @@
   "createToolMove": "เลื่อน",
   "createUndo": "เลิกทำ",
   "createRedo": "ทำซ้ำ",
-  "createTestPlay": "ทดลองเล่น",
   "createDeleteLevel": "ลบด่าน",
   "createChecking": "กำลังตรวจด่าน",
   "createCheckingDetail": "กำลังไขด้วยตรรกะของแถวและคอลัมน์",

@@ -133,8 +133,10 @@ trên trang chủ và tab Tôi).
 - **Màn hình tạo màn** (`editor/`): `LevelEditorController` chỉ lưu các ô tô
   (tập hợp toạ độ, kể cả toạ độ âm) và đếm ô theo hàng/cột để biết khung
   hình; `EditorCanvasPainter` chỉ vẽ phần lưới đang hiện trên màn hình. Một
-  ngón: vẽ / tẩy / kéo theo công cụ; hai ngón: luôn kéo và phóng to. Hoàn
-  tác theo từng nét (tối đa 200).
+  ngón: vẽ / tẩy / kéo (bàn tay) theo công cụ; với bút, nét bắt đầu từ ô
+  đã tô sẽ xoá (chạm ô đã tô là xoá ô đó); hai ngón: luôn kéo và phóng to.
+  Hoàn tác theo từng nét (tối đa 200). Thanh công cụ ở trên, *Lưu nháp* /
+  *Chia sẻ* ở dưới cùng.
 - **Kiểm tra khi Chia sẻ**: chạy `checkLevelForSharing` trong isolate
   (`compute`), hiện ít nhất 0,9 giây. Trong lúc đó: sóng nổi ô giống hiệu ứng
   giải xong (`SolveWavePainter.cellProgress`) nhưng chỉ nổi 7% thay vì 16% và
@@ -143,7 +145,7 @@ trên trang chủ và tab Tôi).
   `CustomLevelPlay`). Ván dở và lần giải lưu vào kho màn tự tạo; không ghi
   tiến độ màn chính, không hỏi đánh giá app, không hiện quảng cáo xen kẽ khi
   rời màn kết quả. Màn kết quả có nút *Về Sáng tạo* thay cho *Màn tiếp*.
-  *Chơi thử* trong màn hình tạo màn dùng một kho tạm, không lưu gì.
+  Màn hình tạo màn không có *Chơi thử*: người tạo đã biết lời giải.
 
 ## Nền tảng
 

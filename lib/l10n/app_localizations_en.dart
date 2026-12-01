@@ -1065,9 +1065,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createRedo => 'Redo';
 
   @override
-  String get createTestPlay => 'Test play';
-
-  @override
   String get createDeleteLevel => 'Delete level';
 
   @override

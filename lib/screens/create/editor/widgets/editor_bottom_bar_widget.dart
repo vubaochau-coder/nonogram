@@ -5,8 +5,8 @@ import 'package:nonogram/core/context_ext.dart';
 
 import '../level_editor_controller.dart';
 
-/// Bottom of the level editor: "Save draft" / "Share" above the drawing
-/// tools. While the level is checked, the buttons are disabled and the
+/// Bottom of the level editor: the drawing tools above "Save draft" /
+/// "Share". While the level is checked, the buttons are disabled and the
 /// tools give way to a progress line.
 class EditorBottomBarWidget extends StatelessWidget {
   const EditorBottomBarWidget({
@@ -27,24 +27,21 @@ class EditorBottomBarWidget extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _actions(context),
         DecoratedBox(
           decoration: BoxDecoration(
             color: context.color.surfaceContainerLowest,
             border: Border(
-              top: BorderSide(color: context.gameColors.cardBorder),
+              bottom: BorderSide(color: context.gameColors.cardBorder),
             ),
           ),
-          child: SafeArea(
-            top: false,
-            child: SizedBox(
-              height: 64,
-              child: checking
-                  ? const _CheckingStatus()
-                  : _Tools(controller: controller),
-            ),
+          child: SizedBox(
+            height: 64,
+            child: checking
+                ? const _CheckingStatus()
+                : _Tools(controller: controller),
           ),
         ),
+        SafeArea(top: false, child: _actions(context)),
       ],
     );
   }
@@ -52,7 +49,7 @@ class EditorBottomBarWidget extends StatelessWidget {
   Widget _actions(BuildContext context) {
     final l10n = context.l10n;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
       child: Row(
         children: [
           Expanded(
@@ -115,7 +112,7 @@ class _Tools extends StatelessWidget {
           children: [
             tool(EditorTool.pen, LucideIcons.pencil, l10n.createToolPen),
             tool(EditorTool.eraser, LucideIcons.eraser, l10n.createToolEraser),
-            tool(EditorTool.move, LucideIcons.move, l10n.createToolMove),
+            tool(EditorTool.move, LucideIcons.hand, l10n.createToolMove),
             SizedBox(
               height: 28,
               child: VerticalDivider(color: context.color.outlineVariant),

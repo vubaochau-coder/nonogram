@@ -1072,9 +1072,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get createRedo => 'Rehacer';
 
   @override
-  String get createTestPlay => 'Probar';
-
-  @override
   String get createDeleteLevel => 'Borrar nivel';
 
   @override

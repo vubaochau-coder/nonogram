@@ -1839,12 +1839,6 @@ abstract class AppLocalizations {
   /// **'Redo'**
   String get createRedo;
 
-  /// No description provided for @createTestPlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Test play'**
-  String get createTestPlay;
-
   /// No description provided for @createDeleteLevel.
   ///
   /// In en, this message translates to:

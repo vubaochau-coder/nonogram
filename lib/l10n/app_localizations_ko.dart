@@ -1008,9 +1008,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get createRedo => '다시 실행';
 
   @override
-  String get createTestPlay => '테스트 플레이';
-
-  @override
   String get createDeleteLevel => '레벨 삭제';
 
   @override

@@ -1031,9 +1031,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createRedo => 'Làm lại';
 
   @override
-  String get createTestPlay => 'Chơi thử';
-
-  @override
   String get createDeleteLevel => 'Xoá màn';
 
   @override

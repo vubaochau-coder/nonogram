@@ -1073,9 +1073,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createRedo => 'Rétablir';
 
   @override
-  String get createTestPlay => 'Tester';
-
-  @override
   String get createDeleteLevel => 'Supprimer le niveau';
 
   @override

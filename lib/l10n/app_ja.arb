@@ -286,7 +286,6 @@
   "createToolMove": "移動",
   "createUndo": "元に戻す",
   "createRedo": "やり直す",
-  "createTestPlay": "テストプレイ",
   "createDeleteLevel": "レベルを削除",
   "createChecking": "レベルをチェック中",
   "createCheckingDetail": "行と列の推理で解いています",

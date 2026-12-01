@@ -152,30 +152,6 @@ mixin _EditorFlow on State<LevelEditorScreen> {
     return true;
   }
 
-  /// Plays the current drawing without saving anything.
-  void testPlay() {
-    final l10n = context.l10n;
-    if (controller.isEmpty) {
-      return ToastUtils.info(title: l10n.createEmptyCanvas);
-    }
-    final now = DateTime.now();
-    final entry = CustomLevelEntry(
-      id: 'test',
-      origin: CustomLevelOrigin.mine,
-      level: controller.toLevel(
-        title: title.isEmpty ? l10n.createEditorNewTitle : title,
-        author: author,
-      ),
-      createdAt: now,
-      updatedAt: now,
-    );
-    // A throwaway store: the test game is never kept.
-    final scratch = CustomLevelRepository(CustomLevelStore.inMemory());
-    context.navigate(
-      CustomPlayIntent(customLevel: CustomLevelPlay(scratch, entry)),
-    );
-  }
-
   Future<void> deleteLevel() async {
     final id = entryId;
     if (id == null || !await confirmDelete(context, title)) return;

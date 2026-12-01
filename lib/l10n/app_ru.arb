@@ -286,7 +286,6 @@
   "createToolMove": "Двигать",
   "createUndo": "Отменить",
   "createRedo": "Повторить",
-  "createTestPlay": "Пробная игра",
   "createDeleteLevel": "Удалить уровень",
   "createChecking": "Проверка уровня",
   "createCheckingDetail": "Решение логикой строк и столбцов",

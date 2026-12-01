@@ -286,7 +286,6 @@
   "createToolMove": "Geser",
   "createUndo": "Urungkan",
   "createRedo": "Ulangi",
-  "createTestPlay": "Coba main",
   "createDeleteLevel": "Hapus level",
   "createChecking": "Mengecek level",
   "createCheckingDetail": "Menyelesaikan dengan logika baris dan kolom",

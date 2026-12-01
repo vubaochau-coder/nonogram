@@ -1071,9 +1071,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get createRedo => 'Refazer';
 
   @override
-  String get createTestPlay => 'Testar';
-
-  @override
   String get createDeleteLevel => 'Excluir nível';
 
   @override

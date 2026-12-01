@@ -286,7 +286,6 @@
   "createToolMove": "移动",
   "createUndo": "撤销",
   "createRedo": "重做",
-  "createTestPlay": "试玩",
   "createDeleteLevel": "删除关卡",
   "createChecking": "正在检查关卡",
   "createCheckingDetail": "正在用行列推理求解",

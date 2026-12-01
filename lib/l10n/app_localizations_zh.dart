@@ -980,9 +980,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createRedo => '重做';
 
   @override
-  String get createTestPlay => '试玩';
-
-  @override
   String get createDeleteLevel => '删除关卡';
 
   @override
@@ -2138,9 +2135,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get createRedo => '重做';
-
-  @override
-  String get createTestPlay => '試玩';
 
   @override
   String get createDeleteLevel => '刪除關卡';

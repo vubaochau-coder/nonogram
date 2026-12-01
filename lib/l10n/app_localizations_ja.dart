@@ -1006,9 +1006,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get createRedo => 'やり直す';
 
   @override
-  String get createTestPlay => 'テストプレイ';
-
-  @override
   String get createDeleteLevel => 'レベルを削除';
 
   @override
