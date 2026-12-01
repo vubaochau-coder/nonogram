@@ -24,7 +24,14 @@ flutter run --flavor dev      # Android: luôn phải chọn flavor
 
 - Hai flavor dùng chung code và bộ màn `assets/levels/`; khác nhau ở công cụ
   tester và ID quảng cáo.
-- Build bản store: `flutter build appbundle --release --flavor store --obfuscate --split-debug-info=build/symbols`.
+- Build bản store: `flutter build appbundle --release --flavor store --dart-define=FLAVOR=store --obfuscate --split-debug-info=build/symbols`.
+- Build bản dev release: `flutter build apk --release --flavor dev --dart-define=FLAVOR=dev`.
+  **Công cụ tester chỉ được biên dịch vào bản release khi có
+  `--dart-define=FLAVOR=dev`** (hằng số `kTesterToolsCompiled` trong
+  `lib/core/app_flavor.dart`): bản store không chứa mã tester. Quên cờ này thì
+  bản dev mất công cụ tester, không bao giờ lộ sang bản store. Chạy debug /
+  profile / `flutter test` luôn có công cụ tester. Mọi chỗ ngoài `lib/tester/`
+  dùng tới mã tester phải đặt sau điều kiện `kTesterToolsCompiled`.
   Bản release Android bật R8 (làm rối + rút gọn, keep rules ở
   `android/app/proguard-rules.pro`) và `--obfuscate` làm rối mã Dart. Lưu lại
   thư mục `build/symbols` (và `mapping.txt` của R8) để giải mã stack trace.

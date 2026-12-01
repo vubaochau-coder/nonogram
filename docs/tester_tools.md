@@ -3,6 +3,12 @@
 Chỉ có ở bản build `--flavor dev` (bản `store` không có). Mở: tab **Tôi →
 Tester → Công cụ tester**.
 
+Bản release chỉ chứa mã tester khi build kèm `--dart-define=FLAVOR=dev`
+(workflow Distribute đã truyền sẵn). Bản store không có cờ này nên trình biên
+dịch bỏ hẳn mọi màn hình và hàm tester (`kTesterToolsCompiled` trong
+`lib/core/app_flavor.dart`). Code mới ngoài `lib/tester/` gọi tới công cụ
+tester phải đặt sau điều kiện `kTesterToolsCompiled`.
+
 | Mục | Dùng để test |
 | --- | --- |
 | **Ngày & điểm danh** | Tua giờ của game ±1 / +7 ngày (không đổi giờ điện thoại), điểm danh liền nhiều ngày tới quà mốc, xoá dữ liệu điểm danh. Lượt trong ngày của gói premium cũng hết hạn theo ngày đã tua. Lùi ngày thì tự gỡ chặn chống chỉnh giờ. |

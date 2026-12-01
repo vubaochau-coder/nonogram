@@ -1,7 +1,6 @@
 # Files written before the 300-line rule (docs/conventions.md), with their
 # current length. A listed file may shrink but not grow; once it fits the
 # limit, remove its line. Never add new entries: split the file instead.
-lib/main.dart 306
 lib/checkin/check_in_celebration.dart 995
 lib/checkin/check_in_service.dart 419
 lib/premium/premium_benefits_screen.dart 607

@@ -7,12 +7,8 @@ import 'package:toastification/toastification.dart';
 
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'ads/ad_config.dart';
-import 'ads/ad_entitlements.dart';
-import 'ads/ad_manager.dart';
+import 'ads/create_ad_service.dart';
 import 'ads/ad_service.dart';
-import 'ads/interstitial_policy.dart';
-import 'ads/network/admob/admob_network.dart';
 import 'core/app_flavor.dart';
 import 'core/app_licenses.dart';
 import 'core/app_locale.dart';
@@ -43,11 +39,13 @@ Future<void> main() async {
   final flavor = AppFlavor.current;
   final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   // Công cụ tester (tua giờ, cửa hàng giả, giải ngay...): chỉ bản `dev`.
-  final tester = flavor.hasTesterTools ? await TesterSettings.load() : null;
+  final tester = kTesterToolsCompiled && flavor.hasTesterTools
+      ? await TesterSettings.load()
+      : null;
   // Gói "Chơi không quảng cáo" bán qua Google Play: chỉ có trên Android (bản
   // `dev` thì có thêm cửa hàng giả của tester trên mọi nền tảng).
   final PremiumController? premium;
-  if (tester != null) {
+  if (kTesterToolsCompiled && tester != null) {
     premium = await PremiumController.load(
       gateway: TesterPurchaseGateway(
         settings: tester,
@@ -62,7 +60,7 @@ Future<void> main() async {
   // Giờ của game theo giờ mạng (điểm danh, hạn của lượt trong ngày).
   final clock = await GameClock.load(
     trusted: NetworkTrustedClock(),
-    debugShift: tester?.dayShift,
+    debugShift: kTesterToolsCompiled ? tester?.dayShift : null,
   );
   final checkIn = await CheckInService.load(
     clock: clock,
@@ -83,31 +81,6 @@ Future<void> main() async {
     onboarding: await OnboardingPreferences.load(),
   );
   await launcher.launch();
-}
-
-/// Quảng cáo AdMob chỉ có trên Android (chưa cấu hình cho iOS). Bản `store`
-/// dùng ID thật, bản `dev` dùng ID thử nghiệm (xem [AdConfig.forFlavor]).
-/// Mua gói không quảng cáo ([premium]) thì tắt quảng cáo xen kẽ.
-/// Công cụ tester ([tester]): bỏ giãn cách quảng cáo xen kẽ, giả lập EEA.
-AdService createAdService(
-  AppFlavor flavor,
-  PremiumController? premium, {
-  TesterSettings? tester,
-}) {
-  final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-  if (!android) return NoAdService();
-  final config = AdConfig.forFlavor(flavor);
-  return AdManager(
-    network: AdMobNetwork(
-      debugEea: tester == null ? null : () => tester.consentDebugEea,
-    ),
-    config: config,
-    entitlements: premium ?? const NoAdEntitlements(),
-    policy: InterstitialPolicy(
-      config: config.interstitial,
-      ignoreInterval: tester == null ? null : () => tester.adsNoInterval,
-    ),
-  );
 }
 
 /// Khởi động app: dựng các dịch vụ chạy nền rồi mở màn chính.
@@ -288,7 +261,8 @@ class NonogramApp extends StatelessWidget {
         Provider<AdService>.value(value: adService ?? NoAdService()),
         if (rating != null) Provider.value(value: rating!),
         if (premium != null) ChangeNotifierProvider.value(value: premium!),
-        if (tester != null) ChangeNotifierProvider.value(value: tester!),
+        if (kTesterToolsCompiled && tester != null)
+          ChangeNotifierProvider.value(value: tester!),
         if (checkIn != null) ChangeNotifierProvider.value(value: checkIn!),
         if (clock != null) ChangeNotifierProvider.value(value: clock!),
         if (onboarding != null) Provider.value(value: onboarding!),

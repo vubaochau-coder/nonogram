@@ -10,6 +10,7 @@ import 'package:nonogram/core/context_ext.dart';
 import 'package:nonogram/premium/premium_card.dart';
 import 'package:nonogram/premium/premium_controller.dart';
 import 'package:nonogram/screens/licenses/app_licenses_screen.dart';
+import 'package:nonogram/core/app_flavor.dart';
 import 'package:nonogram/tester/tester_settings.dart';
 import 'package:nonogram/tester/tester_tools_screen.dart';
 import 'package:nonogram/widgets/app_language_selector.dart';
@@ -131,7 +132,7 @@ class MeScreen extends StatelessWidget {
               ],
             ),
             // Chỉ bản `dev`: chuỗi không dịch (dành cho người test nội bộ).
-            if (tester != null)
+            if (kTesterToolsCompiled && tester != null)
               _Group(
                 title: 'Tester',
                 children: [
