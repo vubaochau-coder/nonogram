@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nonogram/screens/dashboard/nonogram_dashboard_screen.dart';
+import 'package:nonogram/screens/finale/nonogram_finale_screen.dart';
 import 'package:nonogram/screens/guide/nonogram_guide_screen.dart';
 import 'package:nonogram/screens/history/nonogram_history_detail_screen.dart';
 import 'package:nonogram/screens/history/nonogram_history_screen.dart';
@@ -12,6 +13,8 @@ sealed class AppRouteIntent<T> {
   const AppRouteIntent();
 
   Widget build();
+
+  Route<T> route() => MaterialPageRoute<T>(builder: (_) => build());
 }
 
 class NonogramIntent extends AppRouteIntent<void> {
@@ -44,6 +47,14 @@ class NonogramCompletedResultDetailIntent extends AppRouteIntent<void> {
   Widget build() => NonogramHistoryDetailScreen(level: level);
 }
 
+/// Congratulations shown after the player has solved every level.
+class NonogramFinaleIntent extends AppRouteIntent<void> {
+  const NonogramFinaleIntent();
+
+  @override
+  Widget build() => const NonogramFinaleScreen();
+}
+
 class NonogramGuideIntent extends AppRouteIntent<void> {
   const NonogramGuideIntent();
 
@@ -62,8 +73,6 @@ class NonogramTutorialIntent extends AppRouteIntent<bool> {
 
 extension AppRouteNavigation on BuildContext {
   Future<T?> navigate<T>(AppRouteIntent<T> intent) {
-    return Navigator.of(
-      this,
-    ).push<T>(MaterialPageRoute<T>(builder: (_) => intent.build()));
+    return Navigator.of(this).push<T>(intent.route());
   }
 }

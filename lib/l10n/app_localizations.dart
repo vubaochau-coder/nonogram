@@ -432,7 +432,7 @@ abstract class AppLocalizations {
   /// No description provided for @nonogramDashboardAllDoneDesc.
   ///
   /// In en, this message translates to:
-  /// **'You have completed all {total} puzzles. Revisit your collection anytime.'**
+  /// **'You have completed all {total} puzzles. New puzzles are coming in the next update.'**
   String nonogramDashboardAllDoneDesc(int total);
 
   /// No description provided for @nonogramDurationHoursMinutes.
@@ -1592,6 +1592,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show timer'**
   String get settingsShowClock;
+
+  /// No description provided for @nonogramFinaleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You solved all {total} puzzles!'**
+  String nonogramFinaleTitle(int total);
+
+  /// No description provided for @nonogramFinaleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every picture available so far is complete.'**
+  String get nonogramFinaleSubtitle;
+
+  /// No description provided for @nonogramFinaleCollectionCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Your collection of {total} pictures'**
+  String nonogramFinaleCollectionCaption(int total);
+
+  /// No description provided for @nonogramFinaleTotalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} in total'**
+  String nonogramFinaleTotalTime(String time);
+
+  /// No description provided for @nonogramFinaleBestTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Best {time}'**
+  String nonogramFinaleBestTime(String time);
+
+  /// No description provided for @nonogramFinaleComingSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New puzzles are on the way'**
+  String get nonogramFinaleComingSoonTitle;
+
+  /// No description provided for @nonogramFinaleComingSoonDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'More puzzles will arrive in upcoming app updates. Update the app when a new version is out to keep playing.'**
+  String get nonogramFinaleComingSoonDesc;
+
+  /// No description provided for @nonogramFinaleViewCollection.
+  ///
+  /// In en, this message translates to:
+  /// **'View collection'**
+  String get nonogramFinaleViewCollection;
 }
 
 class _AppLocalizationsDelegate

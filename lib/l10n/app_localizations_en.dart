@@ -193,7 +193,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'You have completed all $total puzzles. Revisit your collection anytime.';
+    return 'You have completed all $total puzzles. New puzzles are coming in the next update.';
   }
 
   @override
@@ -917,4 +917,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Show timer';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'You solved all $total puzzles!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle =>
+      'Every picture available so far is complete.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'Your collection of $total pictures';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '$time in total';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Best $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'New puzzles are on the way';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'More puzzles will arrive in upcoming app updates. Update the app when a new version is out to keep playing.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'View collection';
 }

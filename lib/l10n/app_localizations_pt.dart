@@ -195,7 +195,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'Você concluiu todos os $total quebra-cabeças. Reveja sua coleção quando quiser.';
+    return 'Você concluiu todos os $total quebra-cabeças. Novos quebra-cabeças chegam na próxima atualização.';
   }
 
   @override
@@ -922,4 +922,38 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Mostrar cronômetro';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'Você resolveu todos os $total quebra-cabeças!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle =>
+      'Todas as imagens disponíveis estão completas.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'Sua coleção de $total imagens';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '$time no total';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Melhor $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'Novos quebra-cabeças a caminho';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'Mais quebra-cabeças chegarão nas próximas atualizações do app. Atualize o app quando sair uma nova versão para continuar jogando.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Ver coleção';
 }

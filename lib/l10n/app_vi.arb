@@ -96,7 +96,7 @@
   "nonogramDashboardSeeAll": "Xem tất cả",
   "nonogramDashboardRecentEmpty": "Giải màn đầu tiên để bắt đầu bộ sưu tập tranh của bạn.",
   "nonogramDashboardAllDoneTitle": "Bạn đã giải hết mọi màn!",
-  "nonogramDashboardAllDoneDesc": "Bạn đã hoàn thành cả {total} màn. Xem lại bộ sưu tập bất cứ lúc nào.",
+  "nonogramDashboardAllDoneDesc": "Bạn đã hoàn thành cả {total} màn. Màn mới sẽ có trong bản cập nhật tới.",
   "nonogramDurationHoursMinutes": "{hours} giờ {minutes} phút",
   "nonogramHistoryBestTime": "Kỷ lục {time}",
   "nonogramPlayActionDashboard": "Trang chủ",
@@ -289,5 +289,13 @@
   "playClockResume": "Tiếp tục",
   "playClockPausedTitle": "Đang tạm dừng",
   "playClockPausedBody": "Bàn chơi được che khi đồng hồ dừng. Đồng hồ cũng tự dừng khi bạn rời màn hoặc tắt app.",
-  "settingsShowClock": "Hiện đồng hồ"
+  "settingsShowClock": "Hiện đồng hồ",
+  "nonogramFinaleTitle": "Bạn đã giải hết {total} màn!",
+  "nonogramFinaleSubtitle": "Bạn đã tô xong mọi bức tranh hiện có.",
+  "nonogramFinaleCollectionCaption": "Bộ sưu tập {total} bức tranh của bạn",
+  "nonogramFinaleTotalTime": "Tổng {time}",
+  "nonogramFinaleBestTime": "Nhanh nhất {time}",
+  "nonogramFinaleComingSoonTitle": "Màn mới đang được vẽ",
+  "nonogramFinaleComingSoonDesc": "App sẽ cập nhật thêm màn trong các bản tới. Hãy cập nhật app khi có bản mới để chơi tiếp.",
+  "nonogramFinaleViewCollection": "Xem bộ sưu tập"
 }

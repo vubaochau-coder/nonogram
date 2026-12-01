@@ -191,7 +191,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'Kamu telah menyelesaikan semua $total teka-teki. Lihat lagi koleksimu kapan saja.';
+    return 'Kamu telah menyelesaikan semua $total teka-teki. Teka-teki baru hadir di pembaruan berikutnya.';
   }
 
   @override
@@ -888,4 +888,38 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Tampilkan pengatur waktu';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'Kamu menyelesaikan semua $total teka-teki!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle =>
+      'Semua gambar yang tersedia sudah selesai.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'Koleksimu: $total gambar';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return 'Total $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Tercepat $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'Teka-teki baru sedang disiapkan';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'Teka-teki baru akan hadir di pembaruan aplikasi berikutnya. Perbarui aplikasi saat versi baru tersedia untuk lanjut bermain.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Lihat koleksi';
 }

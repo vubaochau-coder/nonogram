@@ -188,7 +188,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return '你已完成全部 $total 个谜题。随时回来欣赏你的收藏吧。';
+    return '你已完成全部 $total 个谜题。下次更新将带来新谜题。';
   }
 
   @override
@@ -839,6 +839,38 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsShowClock => '显示计时';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return '你已解开全部 $total 个谜题！';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle => '目前所有图画都已完成。';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return '你的 $total 幅图画收藏';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '共 $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return '最快 $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => '新谜题正在路上';
+
+  @override
+  String get nonogramFinaleComingSoonDesc => '后续的应用更新会加入更多谜题。新版本推出后请更新应用继续游戏。';
+
+  @override
+  String get nonogramFinaleViewCollection => '查看收藏';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1025,7 +1057,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return '你已完成全部 $total 個謎題。隨時回來欣賞你的收藏吧。';
+    return '你已完成全部 $total 個謎題。下次更新將帶來新謎題。';
   }
 
   @override
@@ -1677,4 +1709,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsShowClock => '顯示計時';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return '你已解開全部 $total 個謎題！';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle => '目前所有圖畫都已完成。';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return '你的 $total 幅圖畫收藏';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '共 $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return '最快 $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => '新謎題正在路上';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      '後續的應用程式更新會加入更多謎題。新版本推出後請更新應用程式繼續遊戲。';
+
+  @override
+  String get nonogramFinaleViewCollection => '查看收藏';
 }

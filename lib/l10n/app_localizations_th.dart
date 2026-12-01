@@ -192,7 +192,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'คุณไขปริศนาครบทั้ง $total ข้อแล้ว กลับมาดูคอลเลกชันของคุณได้ทุกเมื่อ';
+    return 'คุณไขปริศนาครบทั้ง $total ข้อแล้ว ปริศนาใหม่จะมาในอัปเดตครั้งถัดไป';
   }
 
   @override
@@ -884,4 +884,37 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'แสดงตัวจับเวลา';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'คุณไขปริศนาครบทั้ง $total ข้อแล้ว!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle => 'ภาพทั้งหมดที่มีตอนนี้เสร็จครบแล้ว';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'คอลเลกชันของคุณ $total ภาพ';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return 'รวม $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'เร็วที่สุด $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'ปริศนาใหม่กำลังมา';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'จะมีปริศนาเพิ่มในอัปเดตแอปครั้งถัดไป อัปเดตแอปเมื่อมีเวอร์ชันใหม่เพื่อเล่นต่อ';
+
+  @override
+  String get nonogramFinaleViewCollection => 'ดูคอลเลกชัน';
 }

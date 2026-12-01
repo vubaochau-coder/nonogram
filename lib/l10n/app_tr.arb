@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Tümünü gör",
   "nonogramDashboardRecentEmpty": "Resim koleksiyonunu başlatmak için ilk bulmacanı çöz.",
   "nonogramDashboardAllDoneTitle": "Tüm bulmacalar çözüldü!",
-  "nonogramDashboardAllDoneDesc": "{total} bulmacanın hepsini tamamladın. Koleksiyonuna istediğin zaman göz atabilirsin.",
+  "nonogramDashboardAllDoneDesc": "{total} bulmacanın hepsini tamamladın. Yeni bulmacalar bir sonraki güncellemede geliyor.",
   "nonogramDurationHoursMinutes": "{hours} sa {minutes} dk",
   "nonogramHistoryBestTime": "En iyi {time}",
   "nonogramPlayActionDashboard": "Ana sayfa",
@@ -244,5 +244,13 @@
   "playClockResume": "Devam et",
   "playClockPausedTitle": "Duraklatıldı",
   "playClockPausedBody": "Zamanlayıcı duraklatılmışken tahta gizlenir. Bulmacadan çıktığında veya uygulamayı kapattığında zamanlayıcı kendiliğinden de durur.",
-  "settingsShowClock": "Zamanlayıcıyı göster"
+  "settingsShowClock": "Zamanlayıcıyı göster",
+  "nonogramFinaleTitle": "{total} bulmacanın hepsini çözdün!",
+  "nonogramFinaleSubtitle": "Şu ana kadarki tüm resimler tamamlandı.",
+  "nonogramFinaleCollectionCaption": "{total} resimlik koleksiyonun",
+  "nonogramFinaleTotalTime": "Toplam {time}",
+  "nonogramFinaleBestTime": "En hızlı {time}",
+  "nonogramFinaleComingSoonTitle": "Yeni bulmacalar yolda",
+  "nonogramFinaleComingSoonDesc": "Yeni bulmacalar sonraki uygulama güncellemeleriyle gelecek. Oynamaya devam etmek için yeni sürüm çıkınca uygulamayı güncelle.",
+  "nonogramFinaleViewCollection": "Koleksiyonu gör"
 }

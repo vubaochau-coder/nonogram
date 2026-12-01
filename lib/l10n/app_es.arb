@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Ver todo",
   "nonogramDashboardRecentEmpty": "Resuelve tu primer puzle para empezar tu colección de dibujos.",
   "nonogramDashboardAllDoneTitle": "¡Todos los puzles resueltos!",
-  "nonogramDashboardAllDoneDesc": "Has completado los {total} puzles. Vuelve a ver tu colección cuando quieras.",
+  "nonogramDashboardAllDoneDesc": "Has completado los {total} puzles. Habrá nuevos puzles en la próxima actualización.",
   "nonogramDurationHoursMinutes": "{hours} h {minutes} min",
   "nonogramHistoryBestTime": "Mejor {time}",
   "nonogramPlayActionDashboard": "Inicio",
@@ -244,5 +244,13 @@
   "playClockResume": "Continuar",
   "playClockPausedTitle": "En pausa",
   "playClockPausedBody": "El tablero se oculta mientras el cronómetro está en pausa. El cronómetro también se detiene solo al salir del puzle o cerrar la app.",
-  "settingsShowClock": "Mostrar cronómetro"
+  "settingsShowClock": "Mostrar cronómetro",
+  "nonogramFinaleTitle": "¡Has resuelto los {total} puzles!",
+  "nonogramFinaleSubtitle": "Has completado todas las imágenes disponibles.",
+  "nonogramFinaleCollectionCaption": "Tu colección de {total} imágenes",
+  "nonogramFinaleTotalTime": "{time} en total",
+  "nonogramFinaleBestTime": "Mejor {time}",
+  "nonogramFinaleComingSoonTitle": "Llegan nuevos puzles",
+  "nonogramFinaleComingSoonDesc": "Habrá más puzles en las próximas actualizaciones de la app. Actualiza la app cuando salga una nueva versión para seguir jugando.",
+  "nonogramFinaleViewCollection": "Ver colección"
 }

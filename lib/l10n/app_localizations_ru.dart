@@ -192,7 +192,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return 'Вы решили все головоломки ($total). Возвращайтесь к своей коллекции в любое время.';
+    return 'Вы решили все головоломки ($total). Новые появятся в следующем обновлении.';
   }
 
   @override
@@ -925,4 +925,37 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'Показывать таймер';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return 'Вы решили все головоломки ($total)!';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle => 'Все доступные картинки готовы.';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'Ваша коллекция: $total картинок';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return 'Всего $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return 'Лучшее $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => 'Новые головоломки уже в пути';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      'Новые головоломки появятся в следующих обновлениях. Обновите приложение, когда выйдет новая версия, чтобы продолжить игру.';
+
+  @override
+  String get nonogramFinaleViewCollection => 'Открыть коллекцию';
 }

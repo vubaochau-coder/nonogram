@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Tout voir",
   "nonogramDashboardRecentEmpty": "Résolvez votre première grille pour commencer votre collection d'images.",
   "nonogramDashboardAllDoneTitle": "Toutes les grilles sont résolues !",
-  "nonogramDashboardAllDoneDesc": "Vous avez terminé les {total} grilles. Revoyez votre collection quand vous voulez.",
+  "nonogramDashboardAllDoneDesc": "Vous avez terminé les {total} grilles. De nouvelles grilles arrivent avec la prochaine mise à jour.",
   "nonogramDurationHoursMinutes": "{hours} h {minutes} min",
   "nonogramHistoryBestTime": "Record {time}",
   "nonogramPlayActionDashboard": "Accueil",
@@ -244,5 +244,13 @@
   "playClockResume": "Reprendre",
   "playClockPausedTitle": "En pause",
   "playClockPausedBody": "La grille est masquée pendant la pause. Le chrono s'arrête aussi tout seul quand vous quittez la grille ou fermez l'app.",
-  "settingsShowClock": "Afficher le chrono"
+  "settingsShowClock": "Afficher le chrono",
+  "nonogramFinaleTitle": "Vous avez résolu les {total} grilles !",
+  "nonogramFinaleSubtitle": "Toutes les images disponibles sont terminées.",
+  "nonogramFinaleCollectionCaption": "Votre collection de {total} images",
+  "nonogramFinaleTotalTime": "{time} au total",
+  "nonogramFinaleBestTime": "Record {time}",
+  "nonogramFinaleComingSoonTitle": "De nouvelles grilles arrivent",
+  "nonogramFinaleComingSoonDesc": "D'autres grilles arriveront dans les prochaines mises à jour. Mettez l'app à jour dès qu'une nouvelle version sort pour continuer.",
+  "nonogramFinaleViewCollection": "Voir la collection"
 }

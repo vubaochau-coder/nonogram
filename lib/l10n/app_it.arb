@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Vedi tutti",
   "nonogramDashboardRecentEmpty": "Risolvi il tuo primo rompicapo per iniziare la tua collezione di immagini.",
   "nonogramDashboardAllDoneTitle": "Tutti i rompicapi risolti!",
-  "nonogramDashboardAllDoneDesc": "Hai completato tutti i {total} rompicapi. Rivedi la tua collezione quando vuoi.",
+  "nonogramDashboardAllDoneDesc": "Hai completato tutti i {total} rompicapi. Nuovi rompicapi arriveranno con il prossimo aggiornamento.",
   "nonogramDurationHoursMinutes": "{hours} h {minutes} min",
   "nonogramHistoryBestTime": "Record {time}",
   "nonogramPlayActionDashboard": "Home",
@@ -244,5 +244,13 @@
   "playClockResume": "Riprendi",
   "playClockPausedTitle": "In pausa",
   "playClockPausedBody": "Lo schema è nascosto mentre il timer è in pausa. Il timer si ferma anche da solo quando esci dal puzzle o chiudi l'app.",
-  "settingsShowClock": "Mostra timer"
+  "settingsShowClock": "Mostra timer",
+  "nonogramFinaleTitle": "Hai risolto tutti i {total} rompicapi!",
+  "nonogramFinaleSubtitle": "Ogni immagine disponibile è completata.",
+  "nonogramFinaleCollectionCaption": "La tua collezione di {total} immagini",
+  "nonogramFinaleTotalTime": "{time} in totale",
+  "nonogramFinaleBestTime": "Migliore {time}",
+  "nonogramFinaleComingSoonTitle": "Nuovi rompicapi in arrivo",
+  "nonogramFinaleComingSoonDesc": "Altri rompicapi arriveranno con i prossimi aggiornamenti dell'app. Aggiorna l'app quando esce una nuova versione per continuare a giocare.",
+  "nonogramFinaleViewCollection": "Vedi collezione"
 }

@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "查看全部",
   "nonogramDashboardRecentEmpty": "完成第一個謎題，開始收集你的圖畫吧。",
   "nonogramDashboardAllDoneTitle": "全部謎題已完成！",
-  "nonogramDashboardAllDoneDesc": "你已完成全部 {total} 個謎題。隨時回來欣賞你的收藏吧。",
+  "nonogramDashboardAllDoneDesc": "你已完成全部 {total} 個謎題。下次更新將帶來新謎題。",
   "nonogramDurationHoursMinutes": "{hours}小時{minutes}分",
   "nonogramHistoryBestTime": "最佳 {time}",
   "nonogramPlayActionDashboard": "主頁",
@@ -244,5 +244,13 @@
   "playClockResume": "繼續",
   "playClockPausedTitle": "已暫停",
   "playClockPausedBody": "計時暫停時棋盤會被隱藏。離開謎題或關閉 App 時，計時也會自動停止。",
-  "settingsShowClock": "顯示計時"
+  "settingsShowClock": "顯示計時",
+  "nonogramFinaleTitle": "你已解開全部 {total} 個謎題！",
+  "nonogramFinaleSubtitle": "目前所有圖畫都已完成。",
+  "nonogramFinaleCollectionCaption": "你的 {total} 幅圖畫收藏",
+  "nonogramFinaleTotalTime": "共 {time}",
+  "nonogramFinaleBestTime": "最快 {time}",
+  "nonogramFinaleComingSoonTitle": "新謎題正在路上",
+  "nonogramFinaleComingSoonDesc": "後續的應用程式更新會加入更多謎題。新版本推出後請更新應用程式繼續遊戲。",
+  "nonogramFinaleViewCollection": "查看收藏"
 }

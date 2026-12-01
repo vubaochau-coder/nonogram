@@ -188,7 +188,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String nonogramDashboardAllDoneDesc(int total) {
-    return '全$total問をクリアしました。コレクションはいつでも見返せます。';
+    return '全$total問をクリアしました。次のアップデートで新しいパズルが追加されます。';
   }
 
   @override
@@ -864,4 +864,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsShowClock => 'タイマーを表示';
+
+  @override
+  String nonogramFinaleTitle(int total) {
+    return '全$total問をクリアしました！';
+  }
+
+  @override
+  String get nonogramFinaleSubtitle => '現在のすべてのイラストが完成しました。';
+
+  @override
+  String nonogramFinaleCollectionCaption(int total) {
+    return 'あなたのコレクション（$total枚）';
+  }
+
+  @override
+  String nonogramFinaleTotalTime(String time) {
+    return '合計 $time';
+  }
+
+  @override
+  String nonogramFinaleBestTime(String time) {
+    return '最速 $time';
+  }
+
+  @override
+  String get nonogramFinaleComingSoonTitle => '新しいパズルを準備中';
+
+  @override
+  String get nonogramFinaleComingSoonDesc =>
+      '今後のアップデートでパズルが追加されます。新しいバージョンが出たらアプリを更新して続きを楽しんでください。';
+
+  @override
+  String get nonogramFinaleViewCollection => 'コレクションを見る';
 }

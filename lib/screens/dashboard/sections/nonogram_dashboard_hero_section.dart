@@ -11,6 +11,7 @@ import 'package:shimmer/shimmer.dart';
 import '../bloc/nonogram_dashboard_bloc.dart';
 import '../bloc/nonogram_dashboard_state.dart';
 import '../dashboard_navigation.dart';
+import '../widgets/nonogram_dashboard_all_done_widget.dart';
 
 /// Thẻ chính của dashboard: màn đang chơi dở hoặc màn kế tiếp, nút chơi.
 class NonogramDashboardHeroSection extends StatelessWidget {
@@ -32,7 +33,7 @@ class NonogramDashboardHeroSection extends StatelessWidget {
         if (state.isLoading) {
           child = const _HeroSkeleton();
         } else if (state.isCampaignComplete) {
-          child = _AllDoneContent(total: state.totalLevels);
+          child = NonogramDashboardAllDoneWidget(total: state.totalLevels);
         } else {
           child = _PlayContent(state: state);
         }
@@ -241,52 +242,6 @@ class _Preview extends StatelessWidget {
         border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
       ),
       child: content,
-    );
-  }
-}
-
-class _AllDoneContent extends StatelessWidget {
-  const _AllDoneContent({required this.total});
-
-  final int total;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.16),
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            LucideIcons.trophy,
-            color: context.gameColors.reward,
-            size: 32,
-          ),
-        ),
-        const SizedBox(width: 16),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.l10n.nonogramDashboardAllDoneTitle,
-                style: context.titleLarge.copyWith(color: Colors.white),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                context.l10n.nonogramDashboardAllDoneDesc(total),
-                style: context.bodyMedium.copyWith(
-                  color: Colors.white.withValues(alpha: 0.85),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

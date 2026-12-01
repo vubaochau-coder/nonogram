@@ -51,7 +51,7 @@
   "nonogramDashboardSeeAll": "Все",
   "nonogramDashboardRecentEmpty": "Решите первую головоломку, чтобы начать собирать коллекцию картинок.",
   "nonogramDashboardAllDoneTitle": "Все головоломки решены!",
-  "nonogramDashboardAllDoneDesc": "Вы решили все головоломки ({total}). Возвращайтесь к своей коллекции в любое время.",
+  "nonogramDashboardAllDoneDesc": "Вы решили все головоломки ({total}). Новые появятся в следующем обновлении.",
   "nonogramDurationHoursMinutes": "{hours} ч {minutes} мин",
   "nonogramHistoryBestTime": "Рекорд {time}",
   "nonogramPlayActionDashboard": "На главную",
@@ -244,5 +244,13 @@
   "playClockResume": "Продолжить",
   "playClockPausedTitle": "Пауза",
   "playClockPausedBody": "Пока таймер на паузе, поле скрыто. Таймер также останавливается сам, когда вы выходите из головоломки или закрываете приложение.",
-  "settingsShowClock": "Показывать таймер"
+  "settingsShowClock": "Показывать таймер",
+  "nonogramFinaleTitle": "Вы решили все головоломки ({total})!",
+  "nonogramFinaleSubtitle": "Все доступные картинки готовы.",
+  "nonogramFinaleCollectionCaption": "Ваша коллекция: {total} картинок",
+  "nonogramFinaleTotalTime": "Всего {time}",
+  "nonogramFinaleBestTime": "Лучшее {time}",
+  "nonogramFinaleComingSoonTitle": "Новые головоломки уже в пути",
+  "nonogramFinaleComingSoonDesc": "Новые головоломки появятся в следующих обновлениях. Обновите приложение, когда выйдет новая версия, чтобы продолжить игру.",
+  "nonogramFinaleViewCollection": "Открыть коллекцию"
 }
