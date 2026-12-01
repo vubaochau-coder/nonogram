@@ -959,304 +959,309 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nonogramFinaleViewCollection => 'Vedi collezione';
 
   @override
-  String get createTitle => 'Create';
+  String get createTitle => 'Crea';
 
   @override
-  String get createSubtitle => 'Design levels and share them with friends';
+  String get createSubtitle => 'Crea livelli e condividili con gli amici';
 
   @override
-  String get createNewLevel => 'New level';
+  String get createNewLevel => 'Nuovo livello';
 
   @override
   String get createNewLevelHint =>
-      'Draw a picture, the clues are worked out for you';
+      'Disegna un\'immagine, gli indizi vengono calcolati per te';
 
   @override
-  String get createScanQr => 'Scan a friend\'s QR code';
+  String get createScanQr => 'Scansiona il QR di un amico';
 
   @override
   String createTabMine(int count) {
-    return 'Mine ($count)';
+    return 'Miei ($count)';
   }
 
   @override
   String createTabReceived(int count) {
-    return 'Received ($count)';
+    return 'Ricevuti ($count)';
   }
 
   @override
-  String get createStatusDraft => 'Draft';
+  String get createStatusDraft => 'Bozza';
 
   @override
-  String get createStatusChecked => 'Checked';
+  String get createStatusChecked => 'Verificato';
 
   @override
-  String get createStatusNew => 'New';
+  String get createStatusNew => 'Nuovo';
 
   @override
-  String get createStatusPlaying => 'In progress';
+  String get createStatusPlaying => 'In corso';
 
   @override
-  String get createStatusSolved => 'Solved';
+  String get createStatusSolved => 'Risolto';
 
   @override
   String createFrom(String name) {
-    return 'From $name';
+    return 'Da $name';
   }
 
   @override
   String get createNoRewardsNote =>
-      'Custom levels earn no rewards and don\'t count toward level progress.';
+      'I livelli creati non danno ricompense e non contano per i progressi dei livelli.';
 
   @override
   String get createReceivedNote =>
-      'Pictures stay hidden until you solve them. Long-press a level to delete it.';
+      'Le immagini restano nascoste finché non le risolvi. Tieni premuto un livello per eliminarlo.';
 
   @override
-  String get createMineNote => 'Long-press a level to delete it.';
+  String get createMineNote => 'Tieni premuto un livello per eliminarlo.';
 
   @override
-  String get createEmptyMine => 'No levels yet. Tap New level to draw one.';
+  String get createEmptyMine =>
+      'Ancora nessun livello. Tocca Nuovo livello per disegnarne uno.';
 
   @override
   String get createEmptyReceived =>
-      'Nothing yet. Scan a friend\'s QR code to play their level.';
+      'Ancora niente. Scansiona il QR di un amico per giocare il suo livello.';
 
   @override
   String createDeleteTitle(String title) {
-    return 'Delete \"$title\"?';
+    return 'Eliminare \"$title\"?';
   }
 
   @override
-  String get createDeleteAction => 'Delete';
+  String get createDeleteAction => 'Elimina';
 
   @override
-  String get createShareAction => 'Share';
+  String get createShareAction => 'Condividi';
 
   @override
-  String get createPlayAction => 'Play';
+  String get createPlayAction => 'Gioca';
 
   @override
-  String get createReplayAction => 'Play again';
+  String get createReplayAction => 'Rigioca';
 
   @override
-  String get createEditorNewTitle => 'New level';
+  String get createEditorNewTitle => 'Nuovo livello';
 
   @override
   String get createShrinkHint =>
-      'The level shrinks to fit your picture when saved.';
+      'Al salvataggio il livello si adatta al tuo disegno.';
 
   @override
-  String get createHideHint => 'Hide tip';
+  String get createHideHint => 'Nascondi suggerimento';
 
   @override
-  String get createDraftSaved => 'Draft saved';
+  String get createDraftSaved => 'Bozza salvata';
 
   @override
-  String get createSaveDraft => 'Save draft';
+  String get createSaveDraft => 'Salva bozza';
 
   @override
-  String get createToolPen => 'Draw';
+  String get createToolPen => 'Disegna';
 
   @override
-  String get createToolEraser => 'Erase';
+  String get createToolEraser => 'Cancella';
 
   @override
-  String get createToolMove => 'Move';
+  String get createToolMove => 'Sposta';
 
   @override
-  String get createUndo => 'Undo';
+  String get createUndo => 'Annulla';
 
   @override
-  String get createRedo => 'Redo';
+  String get createRedo => 'Ripeti';
 
   @override
-  String get createTestPlay => 'Test play';
+  String get createTestPlay => 'Prova';
 
   @override
-  String get createDeleteLevel => 'Delete level';
+  String get createDeleteLevel => 'Elimina livello';
 
   @override
-  String get createChecking => 'Checking the level';
+  String get createChecking => 'Verifica del livello';
 
   @override
-  String get createCheckingDetail => 'Solving with row and column logic';
+  String get createCheckingDetail =>
+      'Risoluzione con la logica di righe e colonne';
 
   @override
-  String get createEmptyCanvas => 'Draw something first.';
+  String get createEmptyCanvas => 'Disegna prima qualcosa.';
 
   @override
   String createIssueTooSmall(int min) {
-    return 'Make the picture at least $min cells wide and tall.';
+    return 'L\'immagine deve essere larga e alta almeno $min caselle.';
   }
 
   @override
   String createIssueTooLarge(int max) {
-    return 'The picture can be at most $max × $max cells.';
+    return 'L\'immagine può essere al massimo $max × $max caselle.';
   }
 
   @override
   String createGuessCount(int count) {
-    return '$count cells need guessing';
+    return '$count caselle da indovinare';
   }
 
   @override
-  String get createGuessTitle => 'Not shared yet: friends would have to guess';
+  String get createGuessTitle =>
+      'Non ancora condivisibile: gli amici dovrebbero tirare a indovinare';
 
   @override
   String createGuessBody(int count) {
-    return 'Cells outlined in yellow can\'t be worked out from the row and column clues. Pin $count cells for players and keep sharing, or edit the picture there.';
+    return 'Le caselle bordate di giallo non si ricavano dagli indizi di righe e colonne. Fissa $count caselle per i giocatori e continua a condividere, oppure modifica l\'immagine in quel punto.';
   }
 
   @override
-  String get createGuessLegend => 'Needs guessing';
+  String get createGuessLegend => 'Da indovinare';
 
   @override
-  String get createPinLegend => 'Will be pinned';
+  String get createPinLegend => 'Verrà fissata';
 
   @override
-  String get createPinAndContinue => 'Pin and continue';
+  String get createPinAndContinue => 'Fissa e continua';
 
   @override
-  String get createEditPicture => 'Edit picture';
+  String get createEditPicture => 'Modifica immagine';
 
   @override
   String createPinLimit(int max) {
-    return 'Up to $max pinned cells for this level.';
+    return 'Al massimo $max caselle fisse per questo livello.';
   }
 
   @override
   String get createCannotPin =>
-      'Even with pinned cells, this picture would need guessing. Try making it simpler.';
+      'Anche con caselle fisse, questa immagine richiederebbe di indovinare. Prova a semplificarla.';
 
   @override
-  String get createLeaveTitle => 'Leave without saving?';
+  String get createLeaveTitle => 'Uscire senza salvare?';
 
   @override
-  String get createLeaveAction => 'Leave';
+  String get createLeaveAction => 'Esci';
 
   @override
-  String get createNameTitle => 'Name your level';
+  String get createNameTitle => 'Dai un nome al livello';
 
   @override
   String get createNameDescription =>
-      'Friends see this name when they scan the QR code.';
+      'Gli amici vedranno questo nome scansionando il QR.';
 
   @override
-  String get createNameLevel => 'Level name';
+  String get createNameLevel => 'Nome del livello';
 
   @override
-  String get createNameLevelHint => 'e.g. My cat';
+  String get createNameLevelHint => 'es. Il mio gatto';
 
   @override
-  String get createNameRequired => 'Required';
+  String get createNameRequired => 'Obbligatorio';
 
   @override
-  String get createNameMissing => 'Enter a name to save';
+  String get createNameMissing => 'Inserisci un nome per salvare';
 
   @override
-  String get createNameAuthor => 'Your name';
+  String get createNameAuthor => 'Il tuo nome';
 
   @override
-  String get createNameAuthorHint => 'Optional';
+  String get createNameAuthorHint => 'Facoltativo';
 
   @override
-  String get createNameAuthorNote => 'Remembered for next time';
+  String get createNameAuthorNote => 'Ricordato per la prossima volta';
 
   @override
-  String get createShareTitle => 'Share level';
+  String get createShareTitle => 'Condividi livello';
 
   @override
-  String get createShareSaved => 'Checked and saved to your levels';
+  String get createShareSaved => 'Verificato e salvato nei tuoi livelli';
 
   @override
   String createBy(String name) {
-    return 'by $name';
+    return 'di $name';
   }
 
   @override
   String get createShareHowTo =>
-      'Friends open Pixel Nonogram › Create › Scan QR to play. They can scan this screen or a saved image.';
+      'Gli amici aprono Pixel Nonogram › Crea › Scansiona QR per giocare. Possono scansionare questa schermata o un\'immagine salvata.';
 
   @override
-  String get createSaveQrImage => 'Save QR image';
+  String get createSaveQrImage => 'Salva immagine QR';
 
   @override
-  String get createQrSaved => 'QR image saved to your photos';
+  String get createQrSaved => 'Immagine QR salvata nelle foto';
 
   @override
   String get createQrSaveFailed =>
-      'Couldn\'t save the image. Check photo access in Settings.';
+      'Impossibile salvare l\'immagine. Controlla l\'accesso alle foto nelle Impostazioni.';
 
   @override
-  String get createDone => 'Done';
+  String get createDone => 'Fatto';
 
   @override
-  String get createScanTitle => 'Scan level QR';
+  String get createScanTitle => 'Scansiona QR livello';
 
   @override
   String get createScanHint =>
-      'Point the camera at a level QR code. Codes shown on another phone work too.';
+      'Inquadra un QR di livello. Funzionano anche i codici mostrati su un altro telefono.';
 
   @override
-  String get createPickImage => 'Choose QR image from photos';
+  String get createPickImage => 'Scegli immagine QR dalle foto';
 
   @override
   String get createFlash => 'Flash';
 
   @override
-  String get createScanNoCode => 'No QR code found in this image.';
+  String get createScanNoCode => 'Nessun QR trovato in questa immagine.';
 
   @override
   String get createScanNotLevel =>
-      'This QR code is not a Pixel Nonogram level.';
+      'Questo QR non è un livello di Pixel Nonogram.';
 
   @override
-  String get createScanUpdate => 'This level needs a newer version of the app.';
+  String get createScanUpdate =>
+      'Questo livello richiede una versione più recente dell\'app.';
 
   @override
   String get createScanBroken =>
-      'This code is damaged. Ask your friend to share it again.';
+      'Questo codice è danneggiato. Chiedi al tuo amico di condividerlo di nuovo.';
 
   @override
   String get createScanInvalid =>
-      'This level breaks the level rules and can\'t be played.';
+      'Questo livello non rispetta le regole e non si può giocare.';
 
   @override
-  String get createScanOwn => 'That\'s one of your own levels.';
+  String get createScanOwn => 'È uno dei tuoi livelli.';
 
   @override
   String get createScanNoCamera =>
-      'Camera unavailable. Allow camera access in Settings, or choose a QR image from your photos.';
+      'Fotocamera non disponibile. Consenti l\'accesso alla fotocamera nelle Impostazioni o scegli un\'immagine QR dalle foto.';
 
   @override
   String createReceivedFrom(String name) {
-    return '$name sent you a level';
+    return '$name ti ha inviato un livello';
   }
 
   @override
-  String get createReceivedAnon => 'You received a level';
+  String get createReceivedAnon => 'Hai ricevuto un livello';
 
   @override
-  String get createAlreadyReceived => 'You already have this level.';
+  String get createAlreadyReceived => 'Hai già questo livello.';
 
   @override
-  String get createPlayNow => 'Play now';
+  String get createPlayNow => 'Gioca ora';
 
   @override
-  String get createLater => 'Later (saved in Received)';
+  String get createLater => 'Più tardi (salvato in Ricevuti)';
 
   @override
-  String get createLevelGeneric => 'Custom level';
+  String get createLevelGeneric => 'Livello creato';
 
   @override
   String createLevelBy(String name) {
-    return 'By $name';
+    return 'Di $name';
   }
 
   @override
-  String get createSolvedMessage => 'Well done! You solved this custom level.';
+  String get createSolvedMessage =>
+      'Ottimo! Hai risolto questo livello creato.';
 
   @override
-  String get createBackToHub => 'Back to Create';
+  String get createBackToHub => 'Torna a Crea';
 }

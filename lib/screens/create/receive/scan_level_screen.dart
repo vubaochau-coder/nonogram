@@ -106,24 +106,29 @@ class _ScanLevelScreenState extends State<ScanLevelScreen> {
               ],
             ),
           ),
-          SafeArea(
-            top: false,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: OutlinedButton.icon(
-                key: const ValueKey('scan-pick-image'),
-                onPressed: _pickImage,
-                style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
-                  foregroundColor: Colors.white,
-                  side: const BorderSide(color: Colors.white54),
-                ),
-                icon: const Icon(LucideIcons.image, size: 20),
-                label: Text(l10n.createPickImage),
-              ),
-            ),
-          ),
+          _pickButton(context),
         ],
+      ),
+    );
+  }
+
+  Widget _pickButton(BuildContext context) {
+    final l10n = context.l10n;
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: OutlinedButton.icon(
+          key: const ValueKey('scan-pick-image'),
+          onPressed: _pickImage,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(52),
+            foregroundColor: Colors.white,
+            side: const BorderSide(color: Colors.white54),
+          ),
+          icon: const Icon(LucideIcons.image, size: 20),
+          label: Text(l10n.createPickImage),
+        ),
       ),
     );
   }

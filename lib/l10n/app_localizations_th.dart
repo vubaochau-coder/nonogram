@@ -919,304 +919,298 @@ class AppLocalizationsTh extends AppLocalizations {
   String get nonogramFinaleViewCollection => 'ดูคอลเลกชัน';
 
   @override
-  String get createTitle => 'Create';
+  String get createTitle => 'สร้าง';
 
   @override
-  String get createSubtitle => 'Design levels and share them with friends';
+  String get createSubtitle => 'ออกแบบด่านและแชร์กับเพื่อน';
 
   @override
-  String get createNewLevel => 'New level';
+  String get createNewLevel => 'ด่านใหม่';
 
   @override
-  String get createNewLevelHint =>
-      'Draw a picture, the clues are worked out for you';
+  String get createNewLevelHint => 'วาดภาพ แล้วตัวเลขคำใบ้จะคำนวณให้เอง';
 
   @override
-  String get createScanQr => 'Scan a friend\'s QR code';
+  String get createScanQr => 'สแกน QR ของเพื่อน';
 
   @override
   String createTabMine(int count) {
-    return 'Mine ($count)';
+    return 'ของฉัน ($count)';
   }
 
   @override
   String createTabReceived(int count) {
-    return 'Received ($count)';
+    return 'ที่ได้รับ ($count)';
   }
 
   @override
-  String get createStatusDraft => 'Draft';
+  String get createStatusDraft => 'ฉบับร่าง';
 
   @override
-  String get createStatusChecked => 'Checked';
+  String get createStatusChecked => 'ตรวจแล้ว';
 
   @override
-  String get createStatusNew => 'New';
+  String get createStatusNew => 'ใหม่';
 
   @override
-  String get createStatusPlaying => 'In progress';
+  String get createStatusPlaying => 'กำลังเล่น';
 
   @override
-  String get createStatusSolved => 'Solved';
+  String get createStatusSolved => 'ไขแล้ว';
 
   @override
   String createFrom(String name) {
-    return 'From $name';
+    return 'จาก $name';
   }
 
   @override
   String get createNoRewardsNote =>
-      'Custom levels earn no rewards and don\'t count toward level progress.';
+      'ด่านที่สร้างเองไม่ได้รับรางวัลและไม่นับรวมในความคืบหน้าของด่าน';
 
   @override
   String get createReceivedNote =>
-      'Pictures stay hidden until you solve them. Long-press a level to delete it.';
+      'ภาพจะถูกซ่อนไว้จนกว่าคุณจะไขสำเร็จ กดค้างที่ด่านเพื่อลบ';
 
   @override
-  String get createMineNote => 'Long-press a level to delete it.';
+  String get createMineNote => 'กดค้างที่ด่านเพื่อลบ';
 
   @override
-  String get createEmptyMine => 'No levels yet. Tap New level to draw one.';
+  String get createEmptyMine => 'ยังไม่มีด่าน แตะด่านใหม่เพื่อเริ่มวาด';
 
   @override
   String get createEmptyReceived =>
-      'Nothing yet. Scan a friend\'s QR code to play their level.';
+      'ยังไม่มีอะไร สแกน QR ของเพื่อนเพื่อเล่นด่านของเขา';
 
   @override
   String createDeleteTitle(String title) {
-    return 'Delete \"$title\"?';
+    return 'ลบ \"$title\" ไหม';
   }
 
   @override
-  String get createDeleteAction => 'Delete';
+  String get createDeleteAction => 'ลบ';
 
   @override
-  String get createShareAction => 'Share';
+  String get createShareAction => 'แชร์';
 
   @override
-  String get createPlayAction => 'Play';
+  String get createPlayAction => 'เล่น';
 
   @override
-  String get createReplayAction => 'Play again';
+  String get createReplayAction => 'เล่นอีกครั้ง';
 
   @override
-  String get createEditorNewTitle => 'New level';
+  String get createEditorNewTitle => 'ด่านใหม่';
 
   @override
-  String get createShrinkHint =>
-      'The level shrinks to fit your picture when saved.';
+  String get createShrinkHint => 'เมื่อบันทึก ด่านจะย่อให้พอดีกับภาพของคุณ';
 
   @override
-  String get createHideHint => 'Hide tip';
+  String get createHideHint => 'ซ่อนเคล็ดลับ';
 
   @override
-  String get createDraftSaved => 'Draft saved';
+  String get createDraftSaved => 'บันทึกฉบับร่างแล้ว';
 
   @override
-  String get createSaveDraft => 'Save draft';
+  String get createSaveDraft => 'บันทึกฉบับร่าง';
 
   @override
-  String get createToolPen => 'Draw';
+  String get createToolPen => 'วาด';
 
   @override
-  String get createToolEraser => 'Erase';
+  String get createToolEraser => 'ลบ';
 
   @override
-  String get createToolMove => 'Move';
+  String get createToolMove => 'เลื่อน';
 
   @override
-  String get createUndo => 'Undo';
+  String get createUndo => 'เลิกทำ';
 
   @override
-  String get createRedo => 'Redo';
+  String get createRedo => 'ทำซ้ำ';
 
   @override
-  String get createTestPlay => 'Test play';
+  String get createTestPlay => 'ทดลองเล่น';
 
   @override
-  String get createDeleteLevel => 'Delete level';
+  String get createDeleteLevel => 'ลบด่าน';
 
   @override
-  String get createChecking => 'Checking the level';
+  String get createChecking => 'กำลังตรวจด่าน';
 
   @override
-  String get createCheckingDetail => 'Solving with row and column logic';
+  String get createCheckingDetail => 'กำลังไขด้วยตรรกะของแถวและคอลัมน์';
 
   @override
-  String get createEmptyCanvas => 'Draw something first.';
+  String get createEmptyCanvas => 'วาดอะไรสักอย่างก่อนนะ';
 
   @override
   String createIssueTooSmall(int min) {
-    return 'Make the picture at least $min cells wide and tall.';
+    return 'ภาพต้องกว้างและสูงอย่างน้อย $min ช่อง';
   }
 
   @override
   String createIssueTooLarge(int max) {
-    return 'The picture can be at most $max × $max cells.';
+    return 'ภาพมีขนาดได้สูงสุด $max × $max ช่อง';
   }
 
   @override
   String createGuessCount(int count) {
-    return '$count cells need guessing';
+    return 'ต้องเดา $count ช่อง';
   }
 
   @override
-  String get createGuessTitle => 'Not shared yet: friends would have to guess';
+  String get createGuessTitle => 'ยังแชร์ไม่ได้: เพื่อนจะต้องเดา';
 
   @override
   String createGuessBody(int count) {
-    return 'Cells outlined in yellow can\'t be worked out from the row and column clues. Pin $count cells for players and keep sharing, or edit the picture there.';
+    return 'ช่องที่มีกรอบสีเหลืองไม่สามารถหาได้จากคำใบ้แถวและคอลัมน์ ปักหมุด $count ช่องให้ผู้เล่นแล้วแชร์ต่อ หรือแก้ภาพตรงนั้น';
   }
 
   @override
-  String get createGuessLegend => 'Needs guessing';
+  String get createGuessLegend => 'ต้องเดา';
 
   @override
-  String get createPinLegend => 'Will be pinned';
+  String get createPinLegend => 'จะถูกปักหมุด';
 
   @override
-  String get createPinAndContinue => 'Pin and continue';
+  String get createPinAndContinue => 'ปักหมุดแล้วไปต่อ';
 
   @override
-  String get createEditPicture => 'Edit picture';
+  String get createEditPicture => 'แก้ภาพ';
 
   @override
   String createPinLimit(int max) {
-    return 'Up to $max pinned cells for this level.';
+    return 'ด่านนี้ปักหมุดได้สูงสุด $max ช่อง';
   }
 
   @override
   String get createCannotPin =>
-      'Even with pinned cells, this picture would need guessing. Try making it simpler.';
+      'แม้จะปักหมุดแล้ว ภาพนี้ก็ยังต้องเดา ลองทำให้เรียบง่ายขึ้น';
 
   @override
-  String get createLeaveTitle => 'Leave without saving?';
+  String get createLeaveTitle => 'ออกโดยไม่บันทึกไหม';
 
   @override
-  String get createLeaveAction => 'Leave';
+  String get createLeaveAction => 'ออก';
 
   @override
-  String get createNameTitle => 'Name your level';
+  String get createNameTitle => 'ตั้งชื่อด่าน';
 
   @override
-  String get createNameDescription =>
-      'Friends see this name when they scan the QR code.';
+  String get createNameDescription => 'เพื่อนจะเห็นชื่อนี้เมื่อสแกน QR';
 
   @override
-  String get createNameLevel => 'Level name';
+  String get createNameLevel => 'ชื่อด่าน';
 
   @override
-  String get createNameLevelHint => 'e.g. My cat';
+  String get createNameLevelHint => 'เช่น แมวของฉัน';
 
   @override
-  String get createNameRequired => 'Required';
+  String get createNameRequired => 'จำเป็น';
 
   @override
-  String get createNameMissing => 'Enter a name to save';
+  String get createNameMissing => 'ใส่ชื่อเพื่อบันทึก';
 
   @override
-  String get createNameAuthor => 'Your name';
+  String get createNameAuthor => 'ชื่อของคุณ';
 
   @override
-  String get createNameAuthorHint => 'Optional';
+  String get createNameAuthorHint => 'ไม่บังคับ';
 
   @override
-  String get createNameAuthorNote => 'Remembered for next time';
+  String get createNameAuthorNote => 'จำไว้ใช้ครั้งหน้า';
 
   @override
-  String get createShareTitle => 'Share level';
+  String get createShareTitle => 'แชร์ด่าน';
 
   @override
-  String get createShareSaved => 'Checked and saved to your levels';
+  String get createShareSaved => 'ตรวจและบันทึกในด่านของคุณแล้ว';
 
   @override
   String createBy(String name) {
-    return 'by $name';
+    return 'โดย $name';
   }
 
   @override
   String get createShareHowTo =>
-      'Friends open Pixel Nonogram › Create › Scan QR to play. They can scan this screen or a saved image.';
+      'เพื่อนเปิด Pixel Nonogram › สร้าง › สแกน QR เพื่อเล่น สแกนหน้าจอนี้หรือภาพที่บันทึกไว้ก็ได้';
 
   @override
-  String get createSaveQrImage => 'Save QR image';
+  String get createSaveQrImage => 'บันทึกภาพ QR';
 
   @override
-  String get createQrSaved => 'QR image saved to your photos';
+  String get createQrSaved => 'บันทึกภาพ QR ลงในรูปภาพแล้ว';
 
   @override
   String get createQrSaveFailed =>
-      'Couldn\'t save the image. Check photo access in Settings.';
+      'บันทึกภาพไม่ได้ ตรวจสอบสิทธิ์เข้าถึงรูปภาพในการตั้งค่า';
 
   @override
-  String get createDone => 'Done';
+  String get createDone => 'เสร็จสิ้น';
 
   @override
-  String get createScanTitle => 'Scan level QR';
+  String get createScanTitle => 'สแกน QR ด่าน';
 
   @override
   String get createScanHint =>
-      'Point the camera at a level QR code. Codes shown on another phone work too.';
+      'เล็งกล้องไปที่ QR ของด่าน โค้ดที่แสดงบนโทรศัพท์เครื่องอื่นก็สแกนได้';
 
   @override
-  String get createPickImage => 'Choose QR image from photos';
+  String get createPickImage => 'เลือกภาพ QR จากรูปภาพ';
 
   @override
-  String get createFlash => 'Flash';
+  String get createFlash => 'แฟลช';
 
   @override
-  String get createScanNoCode => 'No QR code found in this image.';
+  String get createScanNoCode => 'ไม่พบ QR ในภาพนี้';
 
   @override
-  String get createScanNotLevel =>
-      'This QR code is not a Pixel Nonogram level.';
+  String get createScanNotLevel => 'QR นี้ไม่ใช่ด่านของ Pixel Nonogram';
 
   @override
-  String get createScanUpdate => 'This level needs a newer version of the app.';
+  String get createScanUpdate => 'ด่านนี้ต้องใช้แอปเวอร์ชันใหม่กว่า';
 
   @override
-  String get createScanBroken =>
-      'This code is damaged. Ask your friend to share it again.';
+  String get createScanBroken => 'โค้ดนี้เสียหาย ขอให้เพื่อนแชร์อีกครั้ง';
 
   @override
-  String get createScanInvalid =>
-      'This level breaks the level rules and can\'t be played.';
+  String get createScanInvalid => 'ด่านนี้ไม่ถูกตามกฎจึงเล่นไม่ได้';
 
   @override
-  String get createScanOwn => 'That\'s one of your own levels.';
+  String get createScanOwn => 'นี่คือด่านของคุณเอง';
 
   @override
   String get createScanNoCamera =>
-      'Camera unavailable. Allow camera access in Settings, or choose a QR image from your photos.';
+      'ใช้กล้องไม่ได้ อนุญาตการเข้าถึงกล้องในการตั้งค่า หรือเลือกภาพ QR จากรูปภาพ';
 
   @override
   String createReceivedFrom(String name) {
-    return '$name sent you a level';
+    return '$name ส่งด่านมาให้คุณ';
   }
 
   @override
-  String get createReceivedAnon => 'You received a level';
+  String get createReceivedAnon => 'คุณได้รับด่าน';
 
   @override
-  String get createAlreadyReceived => 'You already have this level.';
+  String get createAlreadyReceived => 'คุณมีด่านนี้อยู่แล้ว';
 
   @override
-  String get createPlayNow => 'Play now';
+  String get createPlayNow => 'เล่นเลย';
 
   @override
-  String get createLater => 'Later (saved in Received)';
+  String get createLater => 'ไว้ทีหลัง (บันทึกในที่ได้รับแล้ว)';
 
   @override
-  String get createLevelGeneric => 'Custom level';
+  String get createLevelGeneric => 'ด่านที่สร้างเอง';
 
   @override
   String createLevelBy(String name) {
-    return 'By $name';
+    return 'โดย $name';
   }
 
   @override
-  String get createSolvedMessage => 'Well done! You solved this custom level.';
+  String get createSolvedMessage => 'เยี่ยม! คุณไขด่านที่สร้างเองนี้สำเร็จ';
 
   @override
-  String get createBackToHub => 'Back to Create';
+  String get createBackToHub => 'กลับไปที่สร้าง';
 }

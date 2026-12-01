@@ -105,25 +105,7 @@ class _Thumbnail extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: hidden
-          ? FittedBox(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '?',
-                    style: context.titleLarge.copyWith(
-                      color: context.color.primary,
-                    ),
-                  ),
-                  Text(
-                    '${level.cols}×${level.rows}',
-                    style: context.labelSmall.copyWith(
-                      color: context.color.primary,
-                    ),
-                  ),
-                ],
-              ),
-            )
+          ? _HiddenPicture(cols: level.cols, rows: level.rows)
           : NonogramPixelArt.fromSolution(
               solution: level.solution,
               color: context.color.onSurface,
@@ -134,23 +116,51 @@ class _Thumbnail extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         box,
-        Positioned(
-          right: -3,
-          top: -3,
-          child: Container(
-            width: 12,
-            height: 12,
-            decoration: BoxDecoration(
-              color: CreateColors.pin,
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: context.color.surfaceContainerLowest,
-                width: 2,
-              ),
-            ),
-          ),
-        ),
+        const Positioned(right: -3, top: -3, child: _NewDot()),
       ],
+    );
+  }
+}
+
+/// "?" with the board size, for a received level not solved yet.
+class _HiddenPicture extends StatelessWidget {
+  const _HiddenPicture({required this.cols, required this.rows});
+
+  final int cols;
+  final int rows;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = context.color.primary;
+    return FittedBox(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('?', style: context.titleLarge.copyWith(color: color)),
+          Text('$cols×$rows', style: context.labelSmall.copyWith(color: color)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Orange dot on a level never opened.
+class _NewDot extends StatelessWidget {
+  const _NewDot();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 12,
+      height: 12,
+      decoration: BoxDecoration(
+        color: CreateColors.pin,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: context.color.surfaceContainerLowest,
+          width: 2,
+        ),
+      ),
     );
   }
 }

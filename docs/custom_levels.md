@@ -121,12 +121,48 @@ Code: `lib/data/custom_levels/`, `lib/models/custom_level_entry.dart`.
   màn sai luật.
 - Danh sách *Nhận được*: màn chưa giải lên trước, rồi mới nhận trước.
 
+## Giao diện
+
+Code: `lib/screens/create/` (lối vào: `widgets/create_entry_card_widget.dart`
+trên trang chủ và tab Tôi).
+
+- **Màn hình Sáng tạo** (`create_hub_screen.dart`): nút *Tạo màn mới*, *Quét QR*,
+  hai tab *Của tôi* / *Nhận được*. Có màn mới nhận thì mở sẵn tab *Nhận
+  được*. Bấm màn của tôi để sửa, bấm màn nhận được để chơi; giữ lâu để xoá.
+  Màn nhận được chưa giải hiện ô "?" thay cho hình.
+- **Màn hình tạo màn** (`editor/`): `LevelEditorController` chỉ lưu các ô tô
+  (tập hợp toạ độ, kể cả toạ độ âm) và đếm ô theo hàng/cột để biết khung
+  hình; `EditorCanvasPainter` chỉ vẽ phần lưới đang hiện trên màn hình. Một
+  ngón: vẽ / tẩy / kéo theo công cụ; hai ngón: luôn kéo và phóng to. Hoàn
+  tác theo từng nét (tối đa 200).
+- **Kiểm tra khi Chia sẻ**: chạy `checkLevelForSharing` trong isolate
+  (`compute`), hiện ít nhất 0,9 giây. Trong lúc đó: sóng nổi ô giống hiệu ứng
+  giải xong (`SolveWavePainter.cellProgress`) nhưng chỉ nổi 7% thay vì 16% và
+  lặp lại, nút bị khoá, thanh công cụ thay bằng dòng tiến trình.
+- **Chơi màn tự tạo**: dùng lại màn chơi (`NonogramPlayScreen` với
+  `CustomLevelPlay`). Ván dở và lần giải lưu vào kho màn tự tạo; không ghi
+  tiến độ màn chính, không hỏi đánh giá app, không hiện quảng cáo xen kẽ khi
+  rời màn kết quả. Màn kết quả có nút *Về Sáng tạo* thay cho *Màn tiếp*.
+  *Chơi thử* trong màn hình tạo màn dùng một kho tạm, không lưu gì.
+
+## Nền tảng
+
+- `mobile_scanner` dùng bản ML Kit tải qua Google Play services
+  (`android/gradle.properties`), app nặng thêm khoảng 600 KB thay vì 3–10 MB.
+- Android: quyền `CAMERA` (camera không bắt buộc, vẫn quét từ ảnh được) và
+  `WRITE_EXTERNAL_STORAGE` cho Android 10 trở xuống (lưu ảnh QR).
+- iOS: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`,
+  `NSPhotoLibraryAddUsageDescription` trong `Info.plist`.
+- Chưa thử trên máy thật: cần kiểm tra quét QR màn hình-qua-màn hình (logo ở
+  giữa), lưu ảnh vào thư viện, và quyền camera trên Android lẫn iOS.
+
 ## Kế hoạch
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Engine: model, luật, mã QR, kiểm tra giải được, gợi ý ghim, độ khó, co khung | ✅ |
 | 2 | Lưu trữ: Hive box riêng (Của tôi / Nhận được), id lấy từ mã, ván dở từng màn | ✅ |
-| 3 | Màn hình tạo màn: lưới vô cực, công cụ, Lưu nháp / Chia sẻ, popup tên | ⬜ |
-| 4 | Chia sẻ và quét: `qr_flutter`, `mobile_scanner`, `gal`, `image_picker` | ⬜ |
-| 5 | Lối vào (trang chủ, tab Tôi), màn hình Sáng tạo, nhận màn, chơi màn tự tạo không cộng thưởng, l10n | ⬜ |
+| 3 | Màn hình tạo màn: lưới vô cực, công cụ, Lưu nháp / Chia sẻ, popup tên | ✅ |
+| 4 | Chia sẻ và quét: `qr_flutter`, `mobile_scanner`, `gal`, `image_picker` | ✅ |
+| 5 | Lối vào (trang chủ, tab Tôi), màn hình Sáng tạo, nhận màn, chơi màn tự tạo không cộng thưởng, l10n | ✅ |
+| 6 | Thử trên máy thật (Android, iOS): quét QR có logo, lưu ảnh, quyền | ⬜ |

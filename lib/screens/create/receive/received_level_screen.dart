@@ -5,6 +5,7 @@ import 'package:nonogram/core/app_theme.dart';
 import 'package:nonogram/core/context_ext.dart';
 import 'package:nonogram/data/custom_levels/custom_level_play.dart';
 import 'package:nonogram/data/custom_levels/custom_level_repository.dart';
+import 'package:nonogram/engine/model/nonogram_puzzle.dart';
 import 'package:provider/provider.dart';
 
 import '../widgets/hidden_board_widget.dart';
@@ -48,24 +49,7 @@ class ReceivedLevelScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                 children: [
-                  Text(
-                    author.isEmpty
-                        ? l10n.createReceivedAnon
-                        : l10n.createReceivedFrom(author),
-                    style: context.labelLarge.copyWith(
-                      color: context.color.primary,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(puzzle.title, style: context.headlineSmall),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${puzzle.cols}×${puzzle.rows} · '
-                    '${l10n.nonogramDashboardDifficulty(puzzle.difficulty)}',
-                    style: context.bodyMedium.copyWith(
-                      color: context.color.onSurfaceVariant,
-                    ),
-                  ),
+                  ..._header(context, puzzle, author),
                   if (alreadyHad) ...[
                     const SizedBox(height: 12),
                     _Note(text: l10n.createAlreadyReceived),
@@ -75,36 +59,63 @@ class ReceivedLevelScreen extends StatelessWidget {
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-              child: FilledButton.icon(
-                key: const ValueKey('received-play'),
-                onPressed: () => Navigator.of(context).pushReplacement(
-                  CustomPlayIntent(
-                    customLevel: CustomLevelPlay(repository, entry),
-                  ).route(),
-                ),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(54),
-                ),
-                icon: const Icon(LucideIcons.play, size: 18),
-                label: Text(l10n.createPlayNow),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: TextButton(
-                onPressed: () => Navigator.of(context).maybePop(),
-                style: TextButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                ),
-                child: Text(l10n.createLater),
-              ),
-            ),
+            ..._buttons(context, CustomLevelPlay(repository, entry)),
           ],
         ),
       ),
     );
+  }
+
+  List<Widget> _header(
+    BuildContext context,
+    NonogramPuzzle puzzle,
+    String author,
+  ) {
+    final l10n = context.l10n;
+    return [
+      Text(
+        author.isEmpty
+            ? l10n.createReceivedAnon
+            : l10n.createReceivedFrom(author),
+        style: context.labelLarge.copyWith(color: context.color.primary),
+      ),
+      const SizedBox(height: 4),
+      Text(puzzle.title, style: context.headlineSmall),
+      const SizedBox(height: 4),
+      Text(
+        '${puzzle.cols}×${puzzle.rows} · '
+        '${l10n.nonogramDashboardDifficulty(puzzle.difficulty)}',
+        style: context.bodyMedium.copyWith(
+          color: context.color.onSurfaceVariant,
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _buttons(BuildContext context, CustomLevelPlay play) {
+    final l10n = context.l10n;
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        child: FilledButton.icon(
+          key: const ValueKey('received-play'),
+          onPressed: () => Navigator.of(
+            context,
+          ).pushReplacement(CustomPlayIntent(customLevel: play).route()),
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+          icon: const Icon(LucideIcons.play, size: 18),
+          label: Text(l10n.createPlayNow),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: TextButton(
+          onPressed: () => Navigator.of(context).maybePop(),
+          style: TextButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+          child: Text(l10n.createLater),
+        ),
+      ),
+    ];
   }
 }
 

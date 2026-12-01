@@ -24,41 +24,10 @@ class EditorBottomBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-          child: Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  key: const ValueKey('editor-save-draft'),
-                  onPressed: checking ? null : onSaveDraft,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 50),
-                  ),
-                  child: Text(l10n.createSaveDraft),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: FilledButton.icon(
-                  key: const ValueKey('editor-share'),
-                  onPressed: checking ? null : onShare,
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
-                  icon: const Icon(LucideIcons.share2, size: 18),
-                  label: Text(
-                    checking ? l10n.createChecking : l10n.createShareAction,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        _actions(context),
         DecoratedBox(
           decoration: BoxDecoration(
             color: context.color.surfaceContainerLowest,
@@ -77,6 +46,39 @@ class EditorBottomBarWidget extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _actions(BuildContext context) {
+    final l10n = context.l10n;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      child: Row(
+        children: [
+          Expanded(
+            child: OutlinedButton(
+              key: const ValueKey('editor-save-draft'),
+              onPressed: checking ? null : onSaveDraft,
+              style: OutlinedButton.styleFrom(minimumSize: const Size(0, 50)),
+              child: Text(l10n.createSaveDraft),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: FilledButton.icon(
+              key: const ValueKey('editor-share'),
+              onPressed: checking ? null : onShare,
+              style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
+              icon: const Icon(LucideIcons.share2, size: 18),
+              label: Text(
+                checking ? l10n.createChecking : l10n.createShareAction,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -44,24 +44,26 @@ class LevelQrCardWidget extends StatelessWidget {
               },
             ),
             const SizedBox(height: 14),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: context.titleLarge.copyWith(color: _ink),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              meta,
-              textAlign: TextAlign.center,
-              style: context.bodyMedium.copyWith(
-                color: const Color(0xFF5B6274),
-              ),
-            ),
+            ..._caption(context),
           ],
         ),
       ),
     );
   }
+
+  List<Widget> _caption(BuildContext context) => [
+    Text(
+      title,
+      textAlign: TextAlign.center,
+      style: context.titleLarge.copyWith(color: _ink),
+    ),
+    const SizedBox(height: 2),
+    Text(
+      meta,
+      textAlign: TextAlign.center,
+      style: context.bodyMedium.copyWith(color: const Color(0xFF5B6274)),
+    ),
+  ];
 
   Widget _qr(double side) {
     final logo = side * logoRatio;
