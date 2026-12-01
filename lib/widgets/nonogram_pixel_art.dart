@@ -10,6 +10,7 @@ class NonogramPixelArt extends StatelessWidget {
     required this.cells,
     required this.color,
     this.emptyColor,
+    this.seamless = false,
   });
 
   /// Từ ma trận solution (1 = tô).
@@ -18,6 +19,7 @@ class NonogramPixelArt extends StatelessWidget {
     required List<List<int>> solution,
     required this.color,
     this.emptyColor,
+    this.seamless = false,
   }) : cells = [
          for (final row in solution) [for (final cell in row) cell == 1],
        ];
@@ -25,13 +27,15 @@ class NonogramPixelArt extends StatelessWidget {
   /// Bức tranh hoàn chỉnh, dùng đúng màu của bàn chơi (ô tô = màu ô tô
   /// trên lưới, ô trống = nền lưới) ở cả chế độ sáng và tối, để tranh kết quả
   /// trông giống hệt lúc giải. Vẽ cả ô trống, vì có màn mà hình chủ đề chính
-  /// là phần ô trống.
+  /// là phần ô trống. Always drawn seamless so every thumbnail looks the same
+  /// regardless of board size.
   static Widget picture(BuildContext context, List<List<int>> solution) {
     final colors = Theme.of(context).colorScheme;
     return NonogramPixelArt.fromSolution(
       solution: solution,
       color: colors.onSurface,
       emptyColor: colors.surfaceContainerLow,
+      seamless: true,
     );
   }
 
@@ -41,6 +45,10 @@ class NonogramPixelArt extends StatelessWidget {
   /// Màu ô trống; null thì không vẽ ô trống.
   final Color? emptyColor;
 
+  /// Draw cells edge to edge (no gap, no rounding) at any cell size. When
+  /// false, large cells get a gap and rounded corners like a board cell.
+  final bool seamless;
+
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
@@ -48,6 +56,7 @@ class NonogramPixelArt extends StatelessWidget {
         cells: cells,
         color: color,
         emptyColor: emptyColor,
+        seamless: seamless,
       ),
       child: const SizedBox.expand(),
     );
@@ -59,11 +68,13 @@ class _PixelArtPainter extends CustomPainter {
     required this.cells,
     required this.color,
     required this.emptyColor,
+    required this.seamless,
   });
 
   final List<List<bool>> cells;
   final Color color;
   final Color? emptyColor;
+  final bool seamless;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -76,8 +87,9 @@ class _PixelArtPainter extends CustomPainter {
 
     // Ô đủ to thì chừa khe và bo góc cho giống ô nonogram; ô nhỏ vẽ liền để
     // hình không bị lưới làm nhoè.
-    final gap = cell >= 6 ? cell * 0.1 : 0.0;
-    final radius = Radius.circular(cell >= 6 ? cell * 0.2 : 0);
+    final spaced = !seamless && cell >= 6;
+    final gap = spaced ? cell * 0.1 : 0.0;
+    final radius = Radius.circular(spaced ? cell * 0.2 : 0);
     final filled = Paint()..color = color;
     final empty = emptyColor == null ? null : (Paint()..color = emptyColor!);
 
@@ -99,7 +111,10 @@ class _PixelArtPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PixelArtPainter old) =>
-      old.cells != cells || old.color != color || old.emptyColor != emptyColor;
+      old.cells != cells ||
+      old.color != color ||
+      old.emptyColor != emptyColor ||
+      old.seamless != seamless;
 }
 
 /// Bức tranh vẽ đúng kiểu bàn chơi (nền lưới, đường kẻ, ô tô bo góc), tự co
