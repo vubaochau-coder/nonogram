@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:nonogram/core/context_ext.dart';
+import 'package:nonogram/core/app_flavor.dart';
 import 'package:nonogram/tester/tester_solve_button.dart';
 
 import '../coach/nonogram_play_coach.dart';
@@ -160,7 +161,7 @@ class _NonogramLandscapeLeftRailState extends State<NonogramLandscapeLeftRail>
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       // Chỉ bản `dev` (công cụ tester).
-                      const TesterSolveButton(),
+                      if (kTesterToolsCompiled) const TesterSolveButton(),
                       if (RotateScreenAction.isSupported) ...[
                         KeyedSubtree(
                           key: _coachRotateKey(context),
