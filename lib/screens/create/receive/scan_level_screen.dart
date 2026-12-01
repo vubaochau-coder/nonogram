@@ -8,6 +8,7 @@ import 'package:nonogram/data/custom_levels/custom_level_repository.dart';
 import 'package:provider/provider.dart';
 
 import 'receive_level_handler.dart';
+import 'widgets/scan_viewfinder_widget.dart';
 
 /// Scans a level QR code with the camera, or from an image in the photos.
 class ScanLevelScreen extends StatefulWidget {
@@ -71,12 +72,24 @@ class _ScanLevelScreenState extends State<ScanLevelScreen> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
+        // The theme's title style carries a dark color: set white here.
+        titleTextStyle: context.titleLarge.copyWith(
+          color: Colors.white,
+          fontWeight: FontWeight.w800,
+        ),
         title: Text(l10n.createScanTitle),
         actions: [
-          IconButton(
-            tooltip: l10n.createFlash,
-            onPressed: _scanner.toggleTorch,
-            icon: const Icon(LucideIcons.zap),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: IconButton(
+              tooltip: l10n.createFlash,
+              onPressed: _scanner.toggleTorch,
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.white.withValues(alpha: 0.12),
+                foregroundColor: Colors.white,
+              ),
+              icon: const Icon(LucideIcons.zap, size: 20),
+            ),
           ),
         ],
       ),
@@ -92,7 +105,7 @@ class _ScanLevelScreenState extends State<ScanLevelScreen> {
                   errorBuilder: (context, _) =>
                       _CameraUnavailable(text: l10n.createScanNoCamera),
                 ),
-                const IgnorePointer(child: _Viewfinder()),
+                const IgnorePointer(child: ScanViewfinderWidget()),
                 Positioned(
                   left: 32,
                   right: 32,
@@ -100,7 +113,9 @@ class _ScanLevelScreenState extends State<ScanLevelScreen> {
                   child: Text(
                     l10n.createScanHint,
                     textAlign: TextAlign.center,
-                    style: context.bodyMedium.copyWith(color: Colors.white),
+                    style: context.bodyMedium.copyWith(
+                      color: const Color(0xFFC9CEDA),
+                    ),
                   ),
                 ),
               ],
@@ -114,39 +129,29 @@ class _ScanLevelScreenState extends State<ScanLevelScreen> {
 
   Widget _pickButton(BuildContext context) {
     final l10n = context.l10n;
-    return SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: OutlinedButton.icon(
-          key: const ValueKey('scan-pick-image'),
-          onPressed: _pickImage,
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size.fromHeight(52),
-            foregroundColor: Colors.white,
-            side: const BorderSide(color: Colors.white54),
-          ),
-          icon: const Icon(LucideIcons.image, size: 20),
-          label: Text(l10n.createPickImage),
-        ),
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: Color(0xFF171B23),
+        border: Border(top: BorderSide(color: Color(0xFF2E3542))),
       ),
-    );
-  }
-}
-
-/// Square frame showing where to hold the code.
-class _Viewfinder extends StatelessWidget {
-  const _Viewfinder();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 250,
-        height: 250,
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.white, width: 3),
-          borderRadius: BorderRadius.circular(24),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+          child: OutlinedButton.icon(
+            key: const ValueKey('scan-pick-image'),
+            onPressed: _pickImage,
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              foregroundColor: Colors.white,
+              side: const BorderSide(color: Color(0xFF4A5263)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+            ),
+            icon: const Icon(LucideIcons.image, size: 20),
+            label: Text(l10n.createPickImage),
+          ),
         ),
       ),
     );
