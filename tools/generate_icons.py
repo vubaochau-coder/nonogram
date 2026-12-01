@@ -71,7 +71,9 @@ def draw_art(size, art_fraction):
     units = n + clue
     cell = s * art_fraction / units
     gap = cell * 0.12
-    x0 = (s - cell * units) / 2 + cell * clue
+    # Centering the whole block (clue bars + grid) made the solid grid look
+    # off to the right, so nudge it a little to the left.
+    x0 = (s - cell * units) / 2 + cell * clue * 0.8
     y0 = (s - cell * units) / 2 + cell * clue
 
     white = (255, 255, 255, 255)
