@@ -899,4 +899,295 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nonogramFinaleViewCollection => '컬렉션 보기';
+
+  @override
+  String get createTitle => '만들기';
+
+  @override
+  String get createSubtitle => '레벨을 만들고 친구와 공유해 보세요';
+
+  @override
+  String get createNewLevel => '새 레벨';
+
+  @override
+  String get createNewLevelHint => '그림을 그리면 힌트는 자동으로 계산돼요';
+
+  @override
+  String get createScanQr => '친구의 QR 코드 스캔';
+
+  @override
+  String createTabMine(int count) {
+    return '내 레벨 ($count)';
+  }
+
+  @override
+  String createTabReceived(int count) {
+    return '받은 레벨 ($count)';
+  }
+
+  @override
+  String get createStatusDraft => '임시 저장';
+
+  @override
+  String get createStatusChecked => '확인 완료';
+
+  @override
+  String get createStatusNew => '새 레벨';
+
+  @override
+  String get createStatusPlaying => '진행 중';
+
+  @override
+  String get createStatusSolved => '완료';
+
+  @override
+  String createFrom(String name) {
+    return '$name 님이 보냄';
+  }
+
+  @override
+  String get createNoRewardsNote => '직접 만든 레벨은 보상이 없고 레벨 진행도에도 포함되지 않아요.';
+
+  @override
+  String get createReceivedNote => '풀기 전까지 그림은 숨겨져 있어요. 레벨을 길게 누르면 삭제할 수 있어요.';
+
+  @override
+  String get createMineNote => '레벨을 길게 누르면 삭제할 수 있어요.';
+
+  @override
+  String get createEmptyMine => '아직 레벨이 없어요. 새 레벨을 눌러 그려 보세요.';
+
+  @override
+  String get createEmptyReceived => '아직 없어요. 친구의 QR 코드를 스캔해서 친구의 레벨을 플레이해 보세요.';
+
+  @override
+  String createDeleteTitle(String title) {
+    return '\"$title\"을(를) 삭제할까요?';
+  }
+
+  @override
+  String get createDeleteAction => '삭제';
+
+  @override
+  String get createShareAction => '공유';
+
+  @override
+  String get createPlayAction => '플레이';
+
+  @override
+  String get createReplayAction => '다시 플레이';
+
+  @override
+  String get createEditorNewTitle => '새 레벨';
+
+  @override
+  String get createShrinkHint => '저장하면 레벨이 그림 크기에 맞게 줄어들어요.';
+
+  @override
+  String get createHideHint => '팁 숨기기';
+
+  @override
+  String get createDraftSaved => '임시 저장했어요';
+
+  @override
+  String get createSaveDraft => '임시 저장';
+
+  @override
+  String get createToolPen => '그리기';
+
+  @override
+  String get createToolEraser => '지우기';
+
+  @override
+  String get createToolMove => '이동';
+
+  @override
+  String get createUndo => '실행 취소';
+
+  @override
+  String get createRedo => '다시 실행';
+
+  @override
+  String get createTestPlay => '테스트 플레이';
+
+  @override
+  String get createDeleteLevel => '레벨 삭제';
+
+  @override
+  String get createChecking => '레벨 확인 중';
+
+  @override
+  String get createCheckingDetail => '행과 열 추리로 푸는 중';
+
+  @override
+  String get createEmptyCanvas => '먼저 무언가를 그려 주세요.';
+
+  @override
+  String createIssueTooSmall(int min) {
+    return '그림은 가로세로 최소 $min칸이어야 해요.';
+  }
+
+  @override
+  String createIssueTooLarge(int max) {
+    return '그림은 최대 $max × $max칸까지 가능해요.';
+  }
+
+  @override
+  String createGuessCount(int count) {
+    return '추측해야 하는 칸 $count개';
+  }
+
+  @override
+  String get createGuessTitle => '아직 공유할 수 없어요: 친구가 추측해야 해요';
+
+  @override
+  String createGuessBody(int count) {
+    return '노란 테두리 칸은 행과 열 힌트로 알아낼 수 없어요. $count칸을 고정하고 계속 공유하거나, 그 부분의 그림을 고쳐 주세요.';
+  }
+
+  @override
+  String get createGuessLegend => '추측 필요';
+
+  @override
+  String get createPinLegend => '고정될 칸';
+
+  @override
+  String get createPinAndContinue => '고정하고 계속';
+
+  @override
+  String get createEditPicture => '그림 수정';
+
+  @override
+  String createPinLimit(int max) {
+    return '이 레벨은 최대 $max칸까지 고정할 수 있어요.';
+  }
+
+  @override
+  String get createCannotPin => '칸을 고정해도 이 그림은 추측이 필요해요. 더 단순하게 바꿔 보세요.';
+
+  @override
+  String get createLeaveTitle => '저장하지 않고 나갈까요?';
+
+  @override
+  String get createLeaveAction => '나가기';
+
+  @override
+  String get createNameTitle => '레벨 이름 정하기';
+
+  @override
+  String get createNameDescription => '친구가 QR 코드를 스캔하면 이 이름이 보여요.';
+
+  @override
+  String get createNameLevel => '레벨 이름';
+
+  @override
+  String get createNameLevelHint => '예: 우리 집 고양이';
+
+  @override
+  String get createNameRequired => '필수';
+
+  @override
+  String get createNameMissing => '저장하려면 이름을 입력하세요';
+
+  @override
+  String get createNameAuthor => '내 이름';
+
+  @override
+  String get createNameAuthorHint => '선택';
+
+  @override
+  String get createNameAuthorNote => '다음에도 기억해 둘게요';
+
+  @override
+  String get createShareTitle => '레벨 공유';
+
+  @override
+  String get createShareSaved => '확인 후 내 레벨에 저장했어요';
+
+  @override
+  String createBy(String name) {
+    return '만든 사람: $name';
+  }
+
+  @override
+  String get createShareHowTo =>
+      '친구는 Pixel Nonogram › 만들기 › QR 스캔에서 플레이할 수 있어요. 이 화면이나 저장한 이미지를 스캔하면 돼요.';
+
+  @override
+  String get createSaveQrImage => 'QR 이미지 저장';
+
+  @override
+  String get createQrSaved => 'QR 이미지를 사진에 저장했어요';
+
+  @override
+  String get createQrSaveFailed => '이미지를 저장하지 못했어요. 설정에서 사진 접근 권한을 확인하세요.';
+
+  @override
+  String get createDone => '완료';
+
+  @override
+  String get createScanTitle => '레벨 QR 스캔';
+
+  @override
+  String get createScanHint =>
+      '레벨 QR 코드에 카메라를 맞춰 주세요. 다른 휴대폰 화면의 코드도 스캔할 수 있어요.';
+
+  @override
+  String get createPickImage => '사진에서 QR 이미지 선택';
+
+  @override
+  String get createFlash => '플래시';
+
+  @override
+  String get createScanNoCode => '이 이미지에서 QR 코드를 찾지 못했어요.';
+
+  @override
+  String get createScanNotLevel => '이 QR 코드는 Pixel Nonogram 레벨이 아니에요.';
+
+  @override
+  String get createScanUpdate => '이 레벨을 하려면 앱을 최신 버전으로 업데이트해야 해요.';
+
+  @override
+  String get createScanBroken => '코드가 손상됐어요. 친구에게 다시 공유해 달라고 해 주세요.';
+
+  @override
+  String get createScanInvalid => '이 레벨은 규칙에 맞지 않아 플레이할 수 없어요.';
+
+  @override
+  String get createScanOwn => '내가 만든 레벨이에요.';
+
+  @override
+  String get createScanNoCamera =>
+      '카메라를 사용할 수 없어요. 설정에서 카메라 접근을 허용하거나 사진에서 QR 이미지를 선택하세요.';
+
+  @override
+  String createReceivedFrom(String name) {
+    return '$name 님이 레벨을 보냈어요';
+  }
+
+  @override
+  String get createReceivedAnon => '레벨을 받았어요';
+
+  @override
+  String get createAlreadyReceived => '이미 가지고 있는 레벨이에요.';
+
+  @override
+  String get createPlayNow => '지금 플레이';
+
+  @override
+  String get createLater => '나중에 (받은 레벨에 저장됨)';
+
+  @override
+  String get createLevelGeneric => '직접 만든 레벨';
+
+  @override
+  String createLevelBy(String name) {
+    return '만든 사람: $name';
+  }
+
+  @override
+  String get createSolvedMessage => '잘했어요! 직접 만든 레벨을 풀었어요.';
+
+  @override
+  String get createBackToHub => '만들기로 돌아가기';
 }

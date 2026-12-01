@@ -12,6 +12,12 @@ mixin _LevelHandlers on _PlayBlocBase {
     LevelLoadRequested event,
     Emitter emit,
   ) async {
+    final custom = customLevel;
+    if (custom != null) {
+      emit(state.copyWith(isLoading: true, isSolved: false));
+      add(Started(puzzle: custom.puzzle, snapshot: custom.progress));
+      return;
+    }
     final targetLevel = state.level;
 
     try {
@@ -227,71 +233,5 @@ mixin _LevelHandlers on _PlayBlocBase {
         offsetY: event.offsetY,
       ),
     );
-  }
-
-  // --- Internal Handlers ---
-
-  void _onCurrentProgressSaveRequested(
-    CurrentProgressSaveRequested event,
-    Emitter emit,
-  ) async {
-    _lastOffset = Offset(event.offsetX, event.offsetY);
-    final snapshot = NonogramSnapshotMapper.fromState(
-      event.sourceState,
-      viewportOffsetX: event.offsetX,
-      viewportOffsetY: event.offsetY,
-      elapsedMs: clock.elapsed.inMilliseconds,
-    );
-    if (snapshot != null) {
-      await _repository.saveCurrentProgress(snapshot);
-    }
-  }
-
-  void _onSolveCheckRequested(SolveCheckRequested event, Emitter emit) {
-    if (state.isSolved || state.puzzle == null) return;
-
-    if (_engine.isSolved(puzzle: state.puzzle!, gridData: state.gridData)) {
-      add(const PuzzleSolved());
-    }
-  }
-
-  Future<void> _onPuzzleSolved(PuzzleSolved event, Emitter emit) async {
-    final puzzle = state.puzzle!;
-    final now = DateTime.now();
-    clock.finish();
-    final completionMs = clock.elapsed.inMilliseconds;
-
-    // Persist completed progress
-    final existing = await _repository.getCompletedProgress();
-    final levelRecord = existing.cast<NonogramCompletedProgress?>().firstWhere(
-      (e) => e?.level == puzzle.level,
-      orElse: () => null,
-    );
-
-    final bestTime = levelRecord == null
-        ? completionMs
-        : (completionMs < levelRecord.bestCompletionMs
-              ? completionMs
-              : levelRecord.bestCompletionMs);
-
-    await _repository.saveCompletedProgress(
-      NonogramCompletedProgress(
-        puzzleId: puzzle.id,
-        level: puzzle.level,
-        bestCompletionMs: bestTime,
-        completedAt: now,
-        lastPlayedAt: now,
-      ),
-    );
-
-    // Clear current session
-    await _repository.clearCurrentProgress();
-
-    final nextState = state.copyWith(isSolved: true);
-
-    emit(NonogramPlayCompletedState.fromState(nextState));
-
-    // Transition to final solved state
-    emit(nextState);
   }
 }

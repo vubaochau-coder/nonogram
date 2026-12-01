@@ -1,3 +1,4 @@
+import '../custom_puzzle_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -30,7 +31,7 @@ class NonogramPlayAppBarSection extends StatelessWidget
         final title = puzzle?.title ?? 'Nonogram';
         final level = puzzle?.level ?? state.level;
         final subtitle = [
-          context.l10n.nonogramDashboardContinueLevel(level),
+          puzzleLevelLabel(context, puzzle, level),
           if (puzzle != null) '${puzzle.cols} × ${puzzle.rows}',
           if (puzzle != null && puzzle.difficulty.isNotEmpty) puzzle.difficulty,
         ].join('  ·  ');

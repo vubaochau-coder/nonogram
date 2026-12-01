@@ -514,5 +514,177 @@
   },
   "nonogramFinaleComingSoonTitle": "New puzzles are on the way",
   "nonogramFinaleComingSoonDesc": "More puzzles will arrive in upcoming app updates. Update the app when a new version is out to keep playing.",
-  "nonogramFinaleViewCollection": "View collection"
+  "nonogramFinaleViewCollection": "View collection",
+  "createTitle": "Create",
+  "createSubtitle": "Design levels and share them with friends",
+  "createNewLevel": "New level",
+  "createNewLevelHint": "Draw a picture, the clues are worked out for you",
+  "createScanQr": "Scan a friend's QR code",
+  "createTabMine": "Mine ({count})",
+  "@createTabMine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createTabReceived": "Received ({count})",
+  "@createTabReceived": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createStatusDraft": "Draft",
+  "createStatusChecked": "Checked",
+  "createStatusNew": "New",
+  "createStatusPlaying": "In progress",
+  "createStatusSolved": "Solved",
+  "createFrom": "From {name}",
+  "@createFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createNoRewardsNote": "Custom levels earn no rewards and don't count toward level progress.",
+  "createReceivedNote": "Pictures stay hidden until you solve them. Long-press a level to delete it.",
+  "createMineNote": "Long-press a level to delete it.",
+  "createEmptyMine": "No levels yet. Tap New level to draw one.",
+  "createEmptyReceived": "Nothing yet. Scan a friend's QR code to play their level.",
+  "createDeleteTitle": "Delete \"{title}\"?",
+  "@createDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "createDeleteAction": "Delete",
+  "createShareAction": "Share",
+  "createPlayAction": "Play",
+  "createReplayAction": "Play again",
+  "createEditorNewTitle": "New level",
+  "createShrinkHint": "The level shrinks to fit your picture when saved.",
+  "createHideHint": "Hide tip",
+  "createDraftSaved": "Draft saved",
+  "createSaveDraft": "Save draft",
+  "createToolPen": "Draw",
+  "createToolEraser": "Erase",
+  "createToolMove": "Move",
+  "createUndo": "Undo",
+  "createRedo": "Redo",
+  "createTestPlay": "Test play",
+  "createDeleteLevel": "Delete level",
+  "createChecking": "Checking the level",
+  "createCheckingDetail": "Solving with row and column logic",
+  "createEmptyCanvas": "Draw something first.",
+  "createIssueTooSmall": "Make the picture at least {min} cells wide and tall.",
+  "@createIssueTooSmall": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "createIssueTooLarge": "The picture can be at most {max} × {max} cells.",
+  "@createIssueTooLarge": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "createGuessCount": "{count} cells need guessing",
+  "@createGuessCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createGuessTitle": "Not shared yet: friends would have to guess",
+  "createGuessBody": "Cells outlined in yellow can't be worked out from the row and column clues. Pin {count} cells for players and keep sharing, or edit the picture there.",
+  "@createGuessBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "createGuessLegend": "Needs guessing",
+  "createPinLegend": "Will be pinned",
+  "createPinAndContinue": "Pin and continue",
+  "createEditPicture": "Edit picture",
+  "createPinLimit": "Up to {max} pinned cells for this level.",
+  "@createPinLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "createCannotPin": "Even with pinned cells, this picture would need guessing. Try making it simpler.",
+  "createLeaveTitle": "Leave without saving?",
+  "createLeaveAction": "Leave",
+  "createNameTitle": "Name your level",
+  "createNameDescription": "Friends see this name when they scan the QR code.",
+  "createNameLevel": "Level name",
+  "createNameLevelHint": "e.g. My cat",
+  "createNameRequired": "Required",
+  "createNameMissing": "Enter a name to save",
+  "createNameAuthor": "Your name",
+  "createNameAuthorHint": "Optional",
+  "createNameAuthorNote": "Remembered for next time",
+  "createShareTitle": "Share level",
+  "createShareSaved": "Checked and saved to your levels",
+  "createBy": "by {name}",
+  "@createBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createShareHowTo": "Friends open Pixel Nonogram › Create › Scan QR to play. They can scan this screen or a saved image.",
+  "createSaveQrImage": "Save QR image",
+  "createQrSaved": "QR image saved to your photos",
+  "createQrSaveFailed": "Couldn't save the image. Check photo access in Settings.",
+  "createDone": "Done",
+  "createScanTitle": "Scan level QR",
+  "createScanHint": "Point the camera at a level QR code. Codes shown on another phone work too.",
+  "createPickImage": "Choose QR image from photos",
+  "createFlash": "Flash",
+  "createScanNoCode": "No QR code found in this image.",
+  "createScanNotLevel": "This QR code is not a Pixel Nonogram level.",
+  "createScanUpdate": "This level needs a newer version of the app.",
+  "createScanBroken": "This code is damaged. Ask your friend to share it again.",
+  "createScanInvalid": "This level breaks the level rules and can't be played.",
+  "createScanOwn": "That's one of your own levels.",
+  "createScanNoCamera": "Camera unavailable. Allow camera access in Settings, or choose a QR image from your photos.",
+  "createReceivedFrom": "{name} sent you a level",
+  "@createReceivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createReceivedAnon": "You received a level",
+  "createAlreadyReceived": "You already have this level.",
+  "createPlayNow": "Play now",
+  "createLater": "Later (saved in Received)",
+  "createLevelGeneric": "Custom level",
+  "createLevelBy": "By {name}",
+  "@createLevelBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "createSolvedMessage": "Well done! You solved this custom level.",
+  "createBackToHub": "Back to Create"
 }

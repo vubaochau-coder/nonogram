@@ -44,10 +44,11 @@ Hỗ trợ Android, iOS và Web.
 
 Thanh điều hướng dưới có 3 tab (`lib/screens/home/app_home_screen.dart`):
 
-- **Chính** (`NonogramDashboardScreen`): màn tiếp theo kèm nút Chơi, tiến trình,
-  vừa giải xong.
+- **Chính** (`NonogramDashboardScreen`): màn tiếp theo kèm nút Chơi, mục
+  **Sáng tạo** (vẽ màn, chia sẻ bằng QR, xem
+  [docs/custom_levels.md](docs/custom_levels.md)), tiến trình, vừa giải xong.
 - **Điểm danh** (`CheckInScreen`): xem [Điểm danh hằng ngày](#điểm-danh-hằng-ngày).
-- **Tôi** (`MeScreen`): gói không quảng cáo; cài đặt (giao diện: bấm là đổi
+- **Tôi** (`MeScreen`): gói không quảng cáo; mục Sáng tạo; cài đặt (giao diện: bấm là đổi
   Sáng ⇄ Tối, ngôn ngữ, âm thanh); trợ giúp (cách chơi, kỹ thuật giải); quyền
   riêng tư quảng cáo (khi bắt buộc), giấy phép, đổi chế độ chơi (bản `dev`).
 
@@ -178,6 +179,7 @@ lib/
   engine/                    Lõi game, Dart thuần (không import Flutter): puzzle, trạng thái ô, luật, solver
   models/                    Snapshot ván dở, kết quả hoàn thành, kho gợi ý / gậy phép
   screens/
+    create/                  Sáng tạo: vẽ màn, chia sẻ / quét QR (docs/custom_levels.md)
     dashboard/               Màn chính: chơi tiếp / thử thách tiếp theo, thống kê
     play/                    Gameplay (bloc, bố cục bàn chơi trong layout/, UI)
     history/                 Danh sách + chi tiết màn đã hoàn thành

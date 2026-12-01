@@ -90,5 +90,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Pixel Nonogram uses the camera to scan QR codes of levels your friends share.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pixel Nonogram reads a QR code image you pick to open a friend's level.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Pixel Nonogram saves the QR code of your level to your photos so you can share it.</string>
 </dict>
 </plist>

@@ -958,4 +958,309 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nonogramFinaleViewCollection => 'Ver colección';
+
+  @override
+  String get createTitle => 'Crear';
+
+  @override
+  String get createSubtitle => 'Diseña niveles y compártelos con tus amigos';
+
+  @override
+  String get createNewLevel => 'Nuevo nivel';
+
+  @override
+  String get createNewLevelHint =>
+      'Dibuja una imagen y las pistas se calculan solas';
+
+  @override
+  String get createScanQr => 'Escanear el QR de un amigo';
+
+  @override
+  String createTabMine(int count) {
+    return 'Míos ($count)';
+  }
+
+  @override
+  String createTabReceived(int count) {
+    return 'Recibidos ($count)';
+  }
+
+  @override
+  String get createStatusDraft => 'Borrador';
+
+  @override
+  String get createStatusChecked => 'Comprobado';
+
+  @override
+  String get createStatusNew => 'Nuevo';
+
+  @override
+  String get createStatusPlaying => 'En curso';
+
+  @override
+  String get createStatusSolved => 'Resuelto';
+
+  @override
+  String createFrom(String name) {
+    return 'De $name';
+  }
+
+  @override
+  String get createNoRewardsNote =>
+      'Los niveles creados no dan recompensas ni cuentan para el progreso de niveles.';
+
+  @override
+  String get createReceivedNote =>
+      'Las imágenes quedan ocultas hasta que las resuelves. Mantén pulsado un nivel para borrarlo.';
+
+  @override
+  String get createMineNote => 'Mantén pulsado un nivel para borrarlo.';
+
+  @override
+  String get createEmptyMine =>
+      'Aún no hay niveles. Toca Nuevo nivel para dibujar uno.';
+
+  @override
+  String get createEmptyReceived =>
+      'Aún no hay nada. Escanea el QR de un amigo para jugar su nivel.';
+
+  @override
+  String createDeleteTitle(String title) {
+    return '¿Borrar «$title»?';
+  }
+
+  @override
+  String get createDeleteAction => 'Borrar';
+
+  @override
+  String get createShareAction => 'Compartir';
+
+  @override
+  String get createPlayAction => 'Jugar';
+
+  @override
+  String get createReplayAction => 'Jugar de nuevo';
+
+  @override
+  String get createEditorNewTitle => 'Nuevo nivel';
+
+  @override
+  String get createShrinkHint => 'El nivel se ajusta a tu dibujo al guardarlo.';
+
+  @override
+  String get createHideHint => 'Ocultar consejo';
+
+  @override
+  String get createDraftSaved => 'Borrador guardado';
+
+  @override
+  String get createSaveDraft => 'Guardar borrador';
+
+  @override
+  String get createToolPen => 'Dibujar';
+
+  @override
+  String get createToolEraser => 'Borrar';
+
+  @override
+  String get createToolMove => 'Mover';
+
+  @override
+  String get createUndo => 'Deshacer';
+
+  @override
+  String get createRedo => 'Rehacer';
+
+  @override
+  String get createTestPlay => 'Probar';
+
+  @override
+  String get createDeleteLevel => 'Borrar nivel';
+
+  @override
+  String get createChecking => 'Comprobando el nivel';
+
+  @override
+  String get createCheckingDetail =>
+      'Resolviendo con lógica de filas y columnas';
+
+  @override
+  String get createEmptyCanvas => 'Primero dibuja algo.';
+
+  @override
+  String createIssueTooSmall(int min) {
+    return 'La imagen debe tener al menos $min casillas de ancho y de alto.';
+  }
+
+  @override
+  String createIssueTooLarge(int max) {
+    return 'La imagen puede tener como máximo $max × $max casillas.';
+  }
+
+  @override
+  String createGuessCount(int count) {
+    return '$count casillas requieren adivinar';
+  }
+
+  @override
+  String get createGuessTitle =>
+      'Aún no se puede compartir: tus amigos tendrían que adivinar';
+
+  @override
+  String createGuessBody(int count) {
+    return 'Las casillas con borde amarillo no se pueden deducir de las pistas de filas y columnas. Fija $count casillas para los jugadores y sigue compartiendo, o edita esa parte de la imagen.';
+  }
+
+  @override
+  String get createGuessLegend => 'Requiere adivinar';
+
+  @override
+  String get createPinLegend => 'Se fijará';
+
+  @override
+  String get createPinAndContinue => 'Fijar y continuar';
+
+  @override
+  String get createEditPicture => 'Editar imagen';
+
+  @override
+  String createPinLimit(int max) {
+    return 'Hasta $max casillas fijas en este nivel.';
+  }
+
+  @override
+  String get createCannotPin =>
+      'Incluso con casillas fijas, esta imagen requeriría adivinar. Prueba a simplificarla.';
+
+  @override
+  String get createLeaveTitle => '¿Salir sin guardar?';
+
+  @override
+  String get createLeaveAction => 'Salir';
+
+  @override
+  String get createNameTitle => 'Ponle nombre a tu nivel';
+
+  @override
+  String get createNameDescription =>
+      'Tus amigos verán este nombre al escanear el QR.';
+
+  @override
+  String get createNameLevel => 'Nombre del nivel';
+
+  @override
+  String get createNameLevelHint => 'p. ej. Mi gato';
+
+  @override
+  String get createNameRequired => 'Obligatorio';
+
+  @override
+  String get createNameMissing => 'Escribe un nombre para guardar';
+
+  @override
+  String get createNameAuthor => 'Tu nombre';
+
+  @override
+  String get createNameAuthorHint => 'Opcional';
+
+  @override
+  String get createNameAuthorNote => 'Se recordará para la próxima vez';
+
+  @override
+  String get createShareTitle => 'Compartir nivel';
+
+  @override
+  String get createShareSaved => 'Comprobado y guardado en tus niveles';
+
+  @override
+  String createBy(String name) {
+    return 'de $name';
+  }
+
+  @override
+  String get createShareHowTo =>
+      'Tus amigos abren Pixel Nonogram › Crear › Escanear QR para jugar. Pueden escanear esta pantalla o una imagen guardada.';
+
+  @override
+  String get createSaveQrImage => 'Guardar imagen QR';
+
+  @override
+  String get createQrSaved => 'Imagen QR guardada en tus fotos';
+
+  @override
+  String get createQrSaveFailed =>
+      'No se pudo guardar la imagen. Revisa el acceso a fotos en Ajustes.';
+
+  @override
+  String get createDone => 'Listo';
+
+  @override
+  String get createScanTitle => 'Escanear QR de nivel';
+
+  @override
+  String get createScanHint =>
+      'Apunta la cámara a un QR de nivel. También funcionan los códigos que se muestran en otro móvil.';
+
+  @override
+  String get createPickImage => 'Elegir imagen QR de las fotos';
+
+  @override
+  String get createFlash => 'Linterna';
+
+  @override
+  String get createScanNoCode => 'No se encontró ningún QR en esta imagen.';
+
+  @override
+  String get createScanNotLevel => 'Este QR no es un nivel de Pixel Nonogram.';
+
+  @override
+  String get createScanUpdate =>
+      'Este nivel necesita una versión más reciente de la app.';
+
+  @override
+  String get createScanBroken =>
+      'Este código está dañado. Pide a tu amigo que lo comparta de nuevo.';
+
+  @override
+  String get createScanInvalid =>
+      'Este nivel no cumple las reglas y no se puede jugar.';
+
+  @override
+  String get createScanOwn => 'Es uno de tus propios niveles.';
+
+  @override
+  String get createScanNoCamera =>
+      'Cámara no disponible. Permite el acceso a la cámara en Ajustes o elige una imagen QR de tus fotos.';
+
+  @override
+  String createReceivedFrom(String name) {
+    return '$name te envió un nivel';
+  }
+
+  @override
+  String get createReceivedAnon => 'Recibiste un nivel';
+
+  @override
+  String get createAlreadyReceived => 'Ya tienes este nivel.';
+
+  @override
+  String get createPlayNow => 'Jugar ahora';
+
+  @override
+  String get createLater => 'Más tarde (guardado en Recibidos)';
+
+  @override
+  String get createLevelGeneric => 'Nivel creado';
+
+  @override
+  String createLevelBy(String name) {
+    return 'De $name';
+  }
+
+  @override
+  String get createSolvedMessage =>
+      '¡Bien hecho! Resolviste este nivel creado.';
+
+  @override
+  String get createBackToHub => 'Volver a Crear';
 }

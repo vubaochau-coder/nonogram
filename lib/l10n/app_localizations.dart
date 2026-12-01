@@ -1640,6 +1640,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View collection'**
   String get nonogramFinaleViewCollection;
+
+  /// No description provided for @createTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get createTitle;
+
+  /// No description provided for @createSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Design levels and share them with friends'**
+  String get createSubtitle;
+
+  /// No description provided for @createNewLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'New level'**
+  String get createNewLevel;
+
+  /// No description provided for @createNewLevelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a picture, the clues are worked out for you'**
+  String get createNewLevelHint;
+
+  /// No description provided for @createScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a friend\'s QR code'**
+  String get createScanQr;
+
+  /// No description provided for @createTabMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine ({count})'**
+  String createTabMine(int count);
+
+  /// No description provided for @createTabReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received ({count})'**
+  String createTabReceived(int count);
+
+  /// No description provided for @createStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get createStatusDraft;
+
+  /// No description provided for @createStatusChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get createStatusChecked;
+
+  /// No description provided for @createStatusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get createStatusNew;
+
+  /// No description provided for @createStatusPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get createStatusPlaying;
+
+  /// No description provided for @createStatusSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved'**
+  String get createStatusSolved;
+
+  /// No description provided for @createFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String createFrom(String name);
+
+  /// No description provided for @createNoRewardsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom levels earn no rewards and don\'t count toward level progress.'**
+  String get createNoRewardsNote;
+
+  /// No description provided for @createReceivedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures stay hidden until you solve them. Long-press a level to delete it.'**
+  String get createReceivedNote;
+
+  /// No description provided for @createMineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a level to delete it.'**
+  String get createMineNote;
+
+  /// No description provided for @createEmptyMine.
+  ///
+  /// In en, this message translates to:
+  /// **'No levels yet. Tap New level to draw one.'**
+  String get createEmptyMine;
+
+  /// No description provided for @createEmptyReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. Scan a friend\'s QR code to play their level.'**
+  String get createEmptyReceived;
+
+  /// No description provided for @createDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{title}\"?'**
+  String createDeleteTitle(String title);
+
+  /// No description provided for @createDeleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get createDeleteAction;
+
+  /// No description provided for @createShareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get createShareAction;
+
+  /// No description provided for @createPlayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get createPlayAction;
+
+  /// No description provided for @createReplayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get createReplayAction;
+
+  /// No description provided for @createEditorNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New level'**
+  String get createEditorNewTitle;
+
+  /// No description provided for @createShrinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The level shrinks to fit your picture when saved.'**
+  String get createShrinkHint;
+
+  /// No description provided for @createHideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide tip'**
+  String get createHideHint;
+
+  /// No description provided for @createDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get createDraftSaved;
+
+  /// No description provided for @createSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get createSaveDraft;
+
+  /// No description provided for @createToolPen.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get createToolPen;
+
+  /// No description provided for @createToolEraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase'**
+  String get createToolEraser;
+
+  /// No description provided for @createToolMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get createToolMove;
+
+  /// No description provided for @createUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get createUndo;
+
+  /// No description provided for @createRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get createRedo;
+
+  /// No description provided for @createTestPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Test play'**
+  String get createTestPlay;
+
+  /// No description provided for @createDeleteLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete level'**
+  String get createDeleteLevel;
+
+  /// No description provided for @createChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the level'**
+  String get createChecking;
+
+  /// No description provided for @createCheckingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Solving with row and column logic'**
+  String get createCheckingDetail;
+
+  /// No description provided for @createEmptyCanvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw something first.'**
+  String get createEmptyCanvas;
+
+  /// No description provided for @createIssueTooSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the picture at least {min} cells wide and tall.'**
+  String createIssueTooSmall(int min);
+
+  /// No description provided for @createIssueTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The picture can be at most {max} × {max} cells.'**
+  String createIssueTooLarge(int max);
+
+  /// No description provided for @createGuessCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} cells need guessing'**
+  String createGuessCount(int count);
+
+  /// No description provided for @createGuessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared yet: friends would have to guess'**
+  String get createGuessTitle;
+
+  /// No description provided for @createGuessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Cells outlined in yellow can\'t be worked out from the row and column clues. Pin {count} cells for players and keep sharing, or edit the picture there.'**
+  String createGuessBody(int count);
+
+  /// No description provided for @createGuessLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs guessing'**
+  String get createGuessLegend;
+
+  /// No description provided for @createPinLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Will be pinned'**
+  String get createPinLegend;
+
+  /// No description provided for @createPinAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin and continue'**
+  String get createPinAndContinue;
+
+  /// No description provided for @createEditPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit picture'**
+  String get createEditPicture;
+
+  /// No description provided for @createPinLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max} pinned cells for this level.'**
+  String createPinLimit(int max);
+
+  /// No description provided for @createCannotPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Even with pinned cells, this picture would need guessing. Try making it simpler.'**
+  String get createCannotPin;
+
+  /// No description provided for @createLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get createLeaveTitle;
+
+  /// No description provided for @createLeaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get createLeaveAction;
+
+  /// No description provided for @createNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name your level'**
+  String get createNameTitle;
+
+  /// No description provided for @createNameDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends see this name when they scan the QR code.'**
+  String get createNameDescription;
+
+  /// No description provided for @createNameLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level name'**
+  String get createNameLevel;
+
+  /// No description provided for @createNameLevelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. My cat'**
+  String get createNameLevelHint;
+
+  /// No description provided for @createNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get createNameRequired;
+
+  /// No description provided for @createNameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name to save'**
+  String get createNameMissing;
+
+  /// No description provided for @createNameAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get createNameAuthor;
+
+  /// No description provided for @createNameAuthorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get createNameAuthorHint;
+
+  /// No description provided for @createNameAuthorNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered for next time'**
+  String get createNameAuthorNote;
+
+  /// No description provided for @createShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share level'**
+  String get createShareTitle;
+
+  /// No description provided for @createShareSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked and saved to your levels'**
+  String get createShareSaved;
+
+  /// No description provided for @createBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String createBy(String name);
+
+  /// No description provided for @createShareHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends open Pixel Nonogram › Create › Scan QR to play. They can scan this screen or a saved image.'**
+  String get createShareHowTo;
+
+  /// No description provided for @createSaveQrImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save QR image'**
+  String get createSaveQrImage;
+
+  /// No description provided for @createQrSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'QR image saved to your photos'**
+  String get createQrSaved;
+
+  /// No description provided for @createQrSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the image. Check photo access in Settings.'**
+  String get createQrSaveFailed;
+
+  /// No description provided for @createDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get createDone;
+
+  /// No description provided for @createScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan level QR'**
+  String get createScanTitle;
+
+  /// No description provided for @createScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at a level QR code. Codes shown on another phone work too.'**
+  String get createScanHint;
+
+  /// No description provided for @createPickImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose QR image from photos'**
+  String get createPickImage;
+
+  /// No description provided for @createFlash.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get createFlash;
+
+  /// No description provided for @createScanNoCode.
+  ///
+  /// In en, this message translates to:
+  /// **'No QR code found in this image.'**
+  String get createScanNoCode;
+
+  /// No description provided for @createScanNotLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR code is not a Pixel Nonogram level.'**
+  String get createScanNotLevel;
+
+  /// No description provided for @createScanUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'This level needs a newer version of the app.'**
+  String get createScanUpdate;
+
+  /// No description provided for @createScanBroken.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is damaged. Ask your friend to share it again.'**
+  String get createScanBroken;
+
+  /// No description provided for @createScanInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This level breaks the level rules and can\'t be played.'**
+  String get createScanInvalid;
+
+  /// No description provided for @createScanOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s one of your own levels.'**
+  String get createScanOwn;
+
+  /// No description provided for @createScanNoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera unavailable. Allow camera access in Settings, or choose a QR image from your photos.'**
+  String get createScanNoCamera;
+
+  /// No description provided for @createReceivedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a level'**
+  String createReceivedFrom(String name);
+
+  /// No description provided for @createReceivedAnon.
+  ///
+  /// In en, this message translates to:
+  /// **'You received a level'**
+  String get createReceivedAnon;
+
+  /// No description provided for @createAlreadyReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have this level.'**
+  String get createAlreadyReceived;
+
+  /// No description provided for @createPlayNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Play now'**
+  String get createPlayNow;
+
+  /// No description provided for @createLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later (saved in Received)'**
+  String get createLater;
+
+  /// No description provided for @createLevelGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom level'**
+  String get createLevelGeneric;
+
+  /// No description provided for @createLevelBy.
+  ///
+  /// In en, this message translates to:
+  /// **'By {name}'**
+  String createLevelBy(String name);
+
+  /// No description provided for @createSolvedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done! You solved this custom level.'**
+  String get createSolvedMessage;
+
+  /// No description provided for @createBackToHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Create'**
+  String get createBackToHub;
 }
 
 class _AppLocalizationsDelegate

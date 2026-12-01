@@ -871,6 +871,295 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nonogramFinaleViewCollection => '查看收藏';
+
+  @override
+  String get createTitle => '创作';
+
+  @override
+  String get createSubtitle => '设计关卡并分享给好友';
+
+  @override
+  String get createNewLevel => '新关卡';
+
+  @override
+  String get createNewLevelHint => '画出图案，提示数字自动生成';
+
+  @override
+  String get createScanQr => '扫描好友的二维码';
+
+  @override
+  String createTabMine(int count) {
+    return '我的 ($count)';
+  }
+
+  @override
+  String createTabReceived(int count) {
+    return '收到的 ($count)';
+  }
+
+  @override
+  String get createStatusDraft => '草稿';
+
+  @override
+  String get createStatusChecked => '已检查';
+
+  @override
+  String get createStatusNew => '新';
+
+  @override
+  String get createStatusPlaying => '进行中';
+
+  @override
+  String get createStatusSolved => '已解开';
+
+  @override
+  String createFrom(String name) {
+    return '来自 $name';
+  }
+
+  @override
+  String get createNoRewardsNote => '自制关卡没有奖励，也不计入关卡进度。';
+
+  @override
+  String get createReceivedNote => '解开之前图案会一直隐藏。长按关卡可删除。';
+
+  @override
+  String get createMineNote => '长按关卡可删除。';
+
+  @override
+  String get createEmptyMine => '还没有关卡。点击“新关卡”开始绘制。';
+
+  @override
+  String get createEmptyReceived => '还没有关卡。扫描好友的二维码来玩他们的关卡。';
+
+  @override
+  String createDeleteTitle(String title) {
+    return '删除“$title”？';
+  }
+
+  @override
+  String get createDeleteAction => '删除';
+
+  @override
+  String get createShareAction => '分享';
+
+  @override
+  String get createPlayAction => '开始';
+
+  @override
+  String get createReplayAction => '再玩一次';
+
+  @override
+  String get createEditorNewTitle => '新关卡';
+
+  @override
+  String get createShrinkHint => '保存时，关卡会自动缩小到刚好容纳你的图案。';
+
+  @override
+  String get createHideHint => '隐藏提示';
+
+  @override
+  String get createDraftSaved => '草稿已保存';
+
+  @override
+  String get createSaveDraft => '保存草稿';
+
+  @override
+  String get createToolPen => '画笔';
+
+  @override
+  String get createToolEraser => '橡皮';
+
+  @override
+  String get createToolMove => '移动';
+
+  @override
+  String get createUndo => '撤销';
+
+  @override
+  String get createRedo => '重做';
+
+  @override
+  String get createTestPlay => '试玩';
+
+  @override
+  String get createDeleteLevel => '删除关卡';
+
+  @override
+  String get createChecking => '正在检查关卡';
+
+  @override
+  String get createCheckingDetail => '正在用行列推理求解';
+
+  @override
+  String get createEmptyCanvas => '请先画点什么。';
+
+  @override
+  String createIssueTooSmall(int min) {
+    return '图案的宽和高至少需要 $min 格。';
+  }
+
+  @override
+  String createIssueTooLarge(int max) {
+    return '图案最大为 $max × $max 格。';
+  }
+
+  @override
+  String createGuessCount(int count) {
+    return '有 $count 格需要猜';
+  }
+
+  @override
+  String get createGuessTitle => '暂时无法分享：好友需要靠猜';
+
+  @override
+  String createGuessBody(int count) {
+    return '黄色边框的格子无法通过行列提示推出。为玩家固定 $count 格后继续分享，或修改那部分图案。';
+  }
+
+  @override
+  String get createGuessLegend => '需要猜';
+
+  @override
+  String get createPinLegend => '将被固定';
+
+  @override
+  String get createPinAndContinue => '固定并继续';
+
+  @override
+  String get createEditPicture => '修改图案';
+
+  @override
+  String createPinLimit(int max) {
+    return '本关最多可固定 $max 格。';
+  }
+
+  @override
+  String get createCannotPin => '即使固定格子，这个图案仍然需要猜。试着画得简单一些。';
+
+  @override
+  String get createLeaveTitle => '不保存就离开？';
+
+  @override
+  String get createLeaveAction => '离开';
+
+  @override
+  String get createNameTitle => '为关卡命名';
+
+  @override
+  String get createNameDescription => '好友扫描二维码时会看到这个名字。';
+
+  @override
+  String get createNameLevel => '关卡名称';
+
+  @override
+  String get createNameLevelHint => '例如：我家的猫';
+
+  @override
+  String get createNameRequired => '必填';
+
+  @override
+  String get createNameMissing => '请输入名称后保存';
+
+  @override
+  String get createNameAuthor => '你的名字';
+
+  @override
+  String get createNameAuthorHint => '选填';
+
+  @override
+  String get createNameAuthorNote => '下次会自动填写';
+
+  @override
+  String get createShareTitle => '分享关卡';
+
+  @override
+  String get createShareSaved => '已检查并保存到你的关卡';
+
+  @override
+  String createBy(String name) {
+    return '作者：$name';
+  }
+
+  @override
+  String get createShareHowTo =>
+      '好友打开 Pixel Nonogram › 创作 › 扫描二维码即可游玩。可以直接扫描此屏幕或保存的图片。';
+
+  @override
+  String get createSaveQrImage => '保存二维码图片';
+
+  @override
+  String get createQrSaved => '二维码图片已保存到相册';
+
+  @override
+  String get createQrSaveFailed => '无法保存图片。请在设置中检查相册权限。';
+
+  @override
+  String get createDone => '完成';
+
+  @override
+  String get createScanTitle => '扫描关卡二维码';
+
+  @override
+  String get createScanHint => '将相机对准关卡二维码。也能扫描另一部手机上显示的二维码。';
+
+  @override
+  String get createPickImage => '从相册选择二维码图片';
+
+  @override
+  String get createFlash => '闪光灯';
+
+  @override
+  String get createScanNoCode => '这张图片中没有找到二维码。';
+
+  @override
+  String get createScanNotLevel => '这个二维码不是 Pixel Nonogram 关卡。';
+
+  @override
+  String get createScanUpdate => '这个关卡需要更新版本的应用。';
+
+  @override
+  String get createScanBroken => '二维码已损坏。请让好友重新分享。';
+
+  @override
+  String get createScanInvalid => '这个关卡不符合规则，无法游玩。';
+
+  @override
+  String get createScanOwn => '这是你自己的关卡。';
+
+  @override
+  String get createScanNoCamera => '无法使用相机。请在设置中允许相机权限，或从相册选择二维码图片。';
+
+  @override
+  String createReceivedFrom(String name) {
+    return '$name 给你发来了一个关卡';
+  }
+
+  @override
+  String get createReceivedAnon => '你收到了一个关卡';
+
+  @override
+  String get createAlreadyReceived => '你已经有这个关卡了。';
+
+  @override
+  String get createPlayNow => '立即开始';
+
+  @override
+  String get createLater => '稍后再玩（已保存到“收到的”）';
+
+  @override
+  String get createLevelGeneric => '自制关卡';
+
+  @override
+  String createLevelBy(String name) {
+    return '作者：$name';
+  }
+
+  @override
+  String get createSolvedMessage => '太棒了！你解开了这个自制关卡。';
+
+  @override
+  String get createBackToHub => '返回创作';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1742,4 +2031,293 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get nonogramFinaleViewCollection => '查看收藏';
+
+  @override
+  String get createTitle => '創作';
+
+  @override
+  String get createSubtitle => '設計關卡並分享給好友';
+
+  @override
+  String get createNewLevel => '新關卡';
+
+  @override
+  String get createNewLevelHint => '畫出圖案，提示數字自動產生';
+
+  @override
+  String get createScanQr => '掃描好友的 QR 碼';
+
+  @override
+  String createTabMine(int count) {
+    return '我的 ($count)';
+  }
+
+  @override
+  String createTabReceived(int count) {
+    return '收到的 ($count)';
+  }
+
+  @override
+  String get createStatusDraft => '草稿';
+
+  @override
+  String get createStatusChecked => '已檢查';
+
+  @override
+  String get createStatusNew => '新';
+
+  @override
+  String get createStatusPlaying => '進行中';
+
+  @override
+  String get createStatusSolved => '已解開';
+
+  @override
+  String createFrom(String name) {
+    return '來自 $name';
+  }
+
+  @override
+  String get createNoRewardsNote => '自製關卡沒有獎勵，也不計入關卡進度。';
+
+  @override
+  String get createReceivedNote => '解開之前圖案會一直隱藏。長按關卡可刪除。';
+
+  @override
+  String get createMineNote => '長按關卡可刪除。';
+
+  @override
+  String get createEmptyMine => '還沒有關卡。點選「新關卡」開始繪製。';
+
+  @override
+  String get createEmptyReceived => '還沒有關卡。掃描好友的 QR 碼來玩他們的關卡。';
+
+  @override
+  String createDeleteTitle(String title) {
+    return '刪除「$title」？';
+  }
+
+  @override
+  String get createDeleteAction => '刪除';
+
+  @override
+  String get createShareAction => '分享';
+
+  @override
+  String get createPlayAction => '開始';
+
+  @override
+  String get createReplayAction => '再玩一次';
+
+  @override
+  String get createEditorNewTitle => '新關卡';
+
+  @override
+  String get createShrinkHint => '儲存時，關卡會自動縮小到剛好容納你的圖案。';
+
+  @override
+  String get createHideHint => '隱藏提示';
+
+  @override
+  String get createDraftSaved => '草稿已儲存';
+
+  @override
+  String get createSaveDraft => '儲存草稿';
+
+  @override
+  String get createToolPen => '畫筆';
+
+  @override
+  String get createToolEraser => '橡皮擦';
+
+  @override
+  String get createToolMove => '移動';
+
+  @override
+  String get createUndo => '復原';
+
+  @override
+  String get createRedo => '重做';
+
+  @override
+  String get createTestPlay => '試玩';
+
+  @override
+  String get createDeleteLevel => '刪除關卡';
+
+  @override
+  String get createChecking => '正在檢查關卡';
+
+  @override
+  String get createCheckingDetail => '正在用行列推理求解';
+
+  @override
+  String get createEmptyCanvas => '請先畫點什麼。';
+
+  @override
+  String createIssueTooSmall(int min) {
+    return '圖案的寬和高至少需要 $min 格。';
+  }
+
+  @override
+  String createIssueTooLarge(int max) {
+    return '圖案最大為 $max × $max 格。';
+  }
+
+  @override
+  String createGuessCount(int count) {
+    return '有 $count 格需要猜';
+  }
+
+  @override
+  String get createGuessTitle => '暫時無法分享：好友需要靠猜';
+
+  @override
+  String createGuessBody(int count) {
+    return '黃色邊框的格子無法從行列提示推出。為玩家固定 $count 格後繼續分享，或修改那部分圖案。';
+  }
+
+  @override
+  String get createGuessLegend => '需要猜';
+
+  @override
+  String get createPinLegend => '將被固定';
+
+  @override
+  String get createPinAndContinue => '固定並繼續';
+
+  @override
+  String get createEditPicture => '修改圖案';
+
+  @override
+  String createPinLimit(int max) {
+    return '本關最多可固定 $max 格。';
+  }
+
+  @override
+  String get createCannotPin => '即使固定格子，這個圖案仍然需要猜。試著畫得簡單一些。';
+
+  @override
+  String get createLeaveTitle => '不儲存就離開？';
+
+  @override
+  String get createLeaveAction => '離開';
+
+  @override
+  String get createNameTitle => '為關卡命名';
+
+  @override
+  String get createNameDescription => '好友掃描 QR 碼時會看到這個名字。';
+
+  @override
+  String get createNameLevel => '關卡名稱';
+
+  @override
+  String get createNameLevelHint => '例如：我家的貓';
+
+  @override
+  String get createNameRequired => '必填';
+
+  @override
+  String get createNameMissing => '請輸入名稱後儲存';
+
+  @override
+  String get createNameAuthor => '你的名字';
+
+  @override
+  String get createNameAuthorHint => '選填';
+
+  @override
+  String get createNameAuthorNote => '下次會自動填入';
+
+  @override
+  String get createShareTitle => '分享關卡';
+
+  @override
+  String get createShareSaved => '已檢查並儲存到你的關卡';
+
+  @override
+  String createBy(String name) {
+    return '作者：$name';
+  }
+
+  @override
+  String get createShareHowTo =>
+      '好友開啟 Pixel Nonogram › 創作 › 掃描 QR 碼即可遊玩。可以直接掃描此畫面或儲存的圖片。';
+
+  @override
+  String get createSaveQrImage => '儲存 QR 碼圖片';
+
+  @override
+  String get createQrSaved => 'QR 碼圖片已儲存到相簿';
+
+  @override
+  String get createQrSaveFailed => '無法儲存圖片。請在設定中檢查相簿權限。';
+
+  @override
+  String get createDone => '完成';
+
+  @override
+  String get createScanTitle => '掃描關卡 QR 碼';
+
+  @override
+  String get createScanHint => '將相機對準關卡 QR 碼。也能掃描另一支手機上顯示的 QR 碼。';
+
+  @override
+  String get createPickImage => '從相簿選擇 QR 碼圖片';
+
+  @override
+  String get createFlash => '閃光燈';
+
+  @override
+  String get createScanNoCode => '這張圖片中找不到 QR 碼。';
+
+  @override
+  String get createScanNotLevel => '這個 QR 碼不是 Pixel Nonogram 關卡。';
+
+  @override
+  String get createScanUpdate => '這個關卡需要較新版本的 App。';
+
+  @override
+  String get createScanBroken => 'QR 碼已損毀。請好友重新分享。';
+
+  @override
+  String get createScanInvalid => '這個關卡不符合規則，無法遊玩。';
+
+  @override
+  String get createScanOwn => '這是你自己的關卡。';
+
+  @override
+  String get createScanNoCamera => '無法使用相機。請在設定中允許相機權限，或從相簿選擇 QR 碼圖片。';
+
+  @override
+  String createReceivedFrom(String name) {
+    return '$name 傳給你一個關卡';
+  }
+
+  @override
+  String get createReceivedAnon => '你收到了一個關卡';
+
+  @override
+  String get createAlreadyReceived => '你已經有這個關卡了。';
+
+  @override
+  String get createPlayNow => '立即開始';
+
+  @override
+  String get createLater => '稍後再玩（已儲存到「收到的」）';
+
+  @override
+  String get createLevelGeneric => '自製關卡';
+
+  @override
+  String createLevelBy(String name) {
+    return '作者：$name';
+  }
+
+  @override
+  String get createSolvedMessage => '太棒了！你解開了這個自製關卡。';
+
+  @override
+  String get createBackToHub => '返回創作';
 }

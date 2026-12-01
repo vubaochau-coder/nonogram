@@ -6,10 +6,19 @@
          chọn quảng cáo. Thư viện quảng cáo cũng tự khai báo; ghi rõ ở đây để
          không bị mất khi gộp manifest. -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
+    <!-- Quét QR màn tự tạo (mobile_scanner). Máy không có camera vẫn cài được:
+         vẫn quét được từ ảnh trong thư viện. -->
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <!-- Lưu ảnh QR vào thư viện (gal): chỉ cần trên Android 10 trở xuống. -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
     <application
         android:label="Pixel Nonogram"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -10,6 +10,7 @@ import 'package:nonogram/models/nonogram_board_snapshot.dart';
 import 'package:nonogram/engine/model/nonogram_cell_state.dart';
 import 'package:nonogram/models/nonogram_interaction_mode.dart';
 import 'package:nonogram/models/nonogram_completed_progress.dart';
+import 'package:nonogram/data/custom_levels/custom_level_play.dart';
 import 'package:nonogram/data/nonogram_repository.dart';
 import 'package:nonogram/engine/model/nonogram_puzzle.dart';
 import 'package:nonogram/models/power_up_inventory.dart';
@@ -24,9 +25,10 @@ import '../clock/nonogram_play_clock.dart';
 part 'nonogram_play_bloc_cells.dart';
 part 'nonogram_play_bloc_level.dart';
 part 'nonogram_play_bloc_power_ups.dart';
+part 'nonogram_play_bloc_progress.dart';
 
 class NonogramPlayBloc extends _PlayBlocBase
-    with _LevelHandlers, _CellHandlers, _PowerUpHandlers {
+    with _LevelHandlers, _CellHandlers, _PowerUpHandlers, _ProgressHandlers {
   /// Undo keeps at most this many boards.
   static const maxUndoSteps = 100;
 
@@ -36,9 +38,11 @@ class NonogramPlayBloc extends _PlayBlocBase
     Random? random,
     NonogramPlayClock? clock,
     int initialLevel = 1,
+    CustomLevelPlay? customLevel,
   }) : super(
          NonogramPlayState.initial(initialLevel: initialLevel),
          repository: repository,
+         customLevel: customLevel,
          engine: engine,
          random: random,
          clock: clock,
@@ -95,6 +99,7 @@ abstract class _PlayBlocBase
   _PlayBlocBase(
     super.initialState, {
     required NonogramRepository repository,
+    this.customLevel,
     NonogramEngine? engine,
     Random? random,
     NonogramPlayClock? clock,
@@ -105,6 +110,17 @@ abstract class _PlayBlocBase
 
   /// Time played on the current level; the play screen shows and pauses it.
   final NonogramPlayClock clock;
+
+  /// Set when playing a player-made level instead of the campaign.
+  final CustomLevelPlay? customLevel;
+
+  /// Saves the game in progress where its level belongs.
+  Future<void> _saveProgress(NonogramBoardSnapshot snapshot) {
+    final custom = customLevel;
+    return custom != null
+        ? custom.saveProgress(snapshot)
+        : _repository.saveCurrentProgress(snapshot);
+  }
 
   /// Grid position of the last save, reused when the clock stops on its own.
   Offset _lastOffset = Offset.zero;
@@ -197,7 +213,7 @@ abstract class _PlayBlocBase
       elapsedMs: clock.elapsed.inMilliseconds,
     );
     clock.finish();
-    if (snapshot != null) await _repository.saveCurrentProgress(snapshot);
+    if (snapshot != null) await _saveProgress(snapshot);
     return super.close();
   }
 
