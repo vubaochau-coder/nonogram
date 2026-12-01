@@ -569,6 +569,7 @@
   "createEditorNewTitle": "New level",
   "createShrinkHint": "The level shrinks to fit your picture when saved.",
   "createHideHint": "Hide tip",
+  "createDraftSaved": "Draft saved",
   "createSaveDraft": "Save draft",
   "createToolPen": "Draw",
   "createToolEraser": "Erase",

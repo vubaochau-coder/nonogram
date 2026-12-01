@@ -1010,6 +1010,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createHideHint => 'Ẩn gợi ý';
 
   @override
+  String get createDraftSaved => 'Đã lưu nháp';
+
+  @override
   String get createSaveDraft => 'Lưu nháp';
 
   @override

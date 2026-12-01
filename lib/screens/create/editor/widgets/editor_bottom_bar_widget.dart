@@ -1,0 +1,166 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import 'package:nonogram/core/app_theme.dart';
+import 'package:nonogram/core/context_ext.dart';
+
+import '../level_editor_controller.dart';
+
+/// Bottom of the level editor: "Save draft" / "Share" above the drawing
+/// tools. While the level is checked, the buttons are disabled and the
+/// tools give way to a progress line.
+class EditorBottomBarWidget extends StatelessWidget {
+  const EditorBottomBarWidget({
+    super.key,
+    required this.controller,
+    required this.checking,
+    required this.onSaveDraft,
+    required this.onShare,
+  });
+
+  final LevelEditorController controller;
+  final bool checking;
+  final VoidCallback onSaveDraft;
+  final VoidCallback onShare;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          child: Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  key: const ValueKey('editor-save-draft'),
+                  onPressed: checking ? null : onSaveDraft,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 50),
+                  ),
+                  child: Text(l10n.createSaveDraft),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.icon(
+                  key: const ValueKey('editor-share'),
+                  onPressed: checking ? null : onShare,
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
+                  icon: const Icon(LucideIcons.share2, size: 18),
+                  label: Text(
+                    checking ? l10n.createChecking : l10n.createShareAction,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            color: context.color.surfaceContainerLowest,
+            border: Border(
+              top: BorderSide(color: context.gameColors.cardBorder),
+            ),
+          ),
+          child: SafeArea(
+            top: false,
+            child: SizedBox(
+              height: 64,
+              child: checking
+                  ? const _CheckingStatus()
+                  : _Tools(controller: controller),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Tools extends StatelessWidget {
+  const _Tools({required this.controller});
+
+  final LevelEditorController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        Widget tool(EditorTool tool, IconData icon, String label) {
+          final selected = controller.tool == tool;
+          return IconButton(
+            key: ValueKey('editor-tool-${tool.name}'),
+            tooltip: label,
+            isSelected: selected,
+            onPressed: () => controller.tool = tool,
+            style: IconButton.styleFrom(
+              minimumSize: const Size(56, 46),
+              backgroundColor: selected ? context.color.primary : null,
+              foregroundColor: selected ? context.color.onPrimary : null,
+            ),
+            icon: Icon(icon),
+          );
+        }
+
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            tool(EditorTool.pen, LucideIcons.pencil, l10n.createToolPen),
+            tool(EditorTool.eraser, LucideIcons.eraser, l10n.createToolEraser),
+            tool(EditorTool.move, LucideIcons.move, l10n.createToolMove),
+            SizedBox(
+              height: 28,
+              child: VerticalDivider(color: context.color.outlineVariant),
+            ),
+            IconButton(
+              key: const ValueKey('editor-undo'),
+              tooltip: l10n.createUndo,
+              onPressed: controller.canUndo ? controller.undo : null,
+              icon: const Icon(LucideIcons.undo2),
+            ),
+            IconButton(
+              key: const ValueKey('editor-redo'),
+              tooltip: l10n.createRedo,
+              onPressed: controller.canRedo ? controller.redo : null,
+              icon: const Icon(LucideIcons.redo2),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _CheckingStatus extends StatelessWidget {
+  const _CheckingStatus();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.l10n.createCheckingDetail,
+            style: context.labelLarge,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          const SizedBox(height: 8),
+          const ClipRRect(
+            borderRadius: BorderRadius.all(Radius.circular(3)),
+            child: LinearProgressIndicator(minHeight: 6),
+          ),
+        ],
+      ),
+    );
+  }
+}

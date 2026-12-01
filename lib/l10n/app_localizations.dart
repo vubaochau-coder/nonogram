@@ -1797,6 +1797,12 @@ abstract class AppLocalizations {
   /// **'Hide tip'**
   String get createHideHint;
 
+  /// No description provided for @createDraftSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get createDraftSaved;
+
   /// No description provided for @createSaveDraft.
   ///
   /// In en, this message translates to:

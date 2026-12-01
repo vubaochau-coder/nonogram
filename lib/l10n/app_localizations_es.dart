@@ -1051,6 +1051,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get createHideHint => 'Hide tip';
 
   @override
+  String get createDraftSaved => 'Draft saved';
+
+  @override
   String get createSaveDraft => 'Save draft';
 
   @override

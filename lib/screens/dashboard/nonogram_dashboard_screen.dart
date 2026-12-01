@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nonogram/screens/create/widgets/create_entry_card_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nonogram/checkin/check_in_dashboard.dart';
 import 'package:nonogram/core/app_route_intent.dart';
@@ -90,6 +91,8 @@ class _NonogramDashboardViewState extends State<_NonogramDashboardView> {
               sliver: SliverList.list(
                 children: const [
                   NonogramDashboardHeroSection(),
+                  SizedBox(height: 16),
+                  CreateEntryCardWidget(),
                   SizedBox(height: 20),
                   // Tự có lề dưới 20 khi hiện; ẩn thì không chiếm chỗ.
                   DailyUsesReminder(),

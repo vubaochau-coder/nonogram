@@ -4,7 +4,6 @@ import 'package:nonogram/ads/ad_scope.dart';
 import 'package:nonogram/core/app_locale.dart';
 import 'package:nonogram/core/app_route_intent.dart';
 import 'package:nonogram/core/app_sounds.dart';
-import 'package:nonogram/core/app_theme.dart';
 import 'package:nonogram/core/app_theme_mode.dart';
 import 'package:nonogram/core/context_ext.dart';
 import 'package:nonogram/premium/premium_card.dart';
@@ -14,6 +13,8 @@ import 'package:nonogram/core/app_flavor.dart';
 import 'package:nonogram/tester/tester_settings.dart';
 import 'package:nonogram/tester/tester_tools_screen.dart';
 import 'package:nonogram/widgets/app_language_selector.dart';
+import 'package:nonogram/screens/create/widgets/create_entry_card_widget.dart';
+import 'widgets/me_group_widget.dart';
 import 'package:provider/provider.dart';
 
 /// Tab "Tôi": gói không quảng cáo, cài đặt (giao diện, ngôn ngữ, âm thanh),
@@ -58,7 +59,9 @@ class MeScreen extends StatelessWidget {
               const PremiumCard(),
               const SizedBox(height: 20),
             ],
-            _Group(
+            const CreateEntryCardWidget(),
+            const SizedBox(height: 20),
+            MeGroupWidget(
               title: l10n.nonogramSettingsTitle,
               children: [
                 if (themeMode != null)
@@ -112,7 +115,7 @@ class MeScreen extends StatelessWidget {
                   ),
               ],
             ),
-            _Group(
+            MeGroupWidget(
               title: l10n.meHelp,
               children: [
                 _Tile(
@@ -133,7 +136,7 @@ class MeScreen extends StatelessWidget {
             ),
             // Chỉ bản `dev`: chuỗi không dịch (dành cho người test nội bộ).
             if (kTesterToolsCompiled && tester != null)
-              _Group(
+              MeGroupWidget(
                 title: 'Tester',
                 children: [
                   _Tile(
@@ -152,7 +155,7 @@ class MeScreen extends StatelessWidget {
             ValueListenableBuilder<bool>(
               valueListenable: context.ads.privacyOptionsRequired,
               builder: (context, privacyRequired, _) {
-                return _Group(
+                return MeGroupWidget(
                   title: l10n.meMore,
                   children: [
                     // Người dùng ở vùng áp dụng GDPR phải đổi lại được lựa
@@ -182,49 +185,6 @@ class MeScreen extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _Group extends StatelessWidget {
-  const _Group({required this.title, required this.children});
-
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    if (children.isEmpty) return const SizedBox.shrink();
-    final divider = Padding(
-      padding: const EdgeInsets.only(left: 64),
-      child: Divider(height: 1, color: context.gameColors.cardBorder),
-    );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(6, 0, 0, 8),
-            child: Text(
-              title,
-              style: context.labelLarge.copyWith(
-                color: context.color.onSurfaceVariant,
-              ),
-            ),
-          ),
-          Card(
-            child: Column(
-              children: [
-                for (var i = 0; i < children.length; i++) ...[
-                  if (i > 0) divider,
-                  children[i],
-                ],
-              ],
-            ),
-          ),
-        ],
       ),
     );
   }
