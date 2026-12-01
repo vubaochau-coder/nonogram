@@ -100,12 +100,33 @@ Màn có sẵn lấy nhãn 1–10 theo thứ hạng trong bộ màn, màn tự t
 hạng nên dùng khoảng điểm của từng nhãn (`labelBounds`). Bộ màn có sẵn đổi
 thì đo lại các mốc này.
 
+## Lưu trữ
+
+Code: `lib/data/custom_levels/`, `lib/models/custom_level_entry.dart`.
+
+- Box Hive riêng `custom_levels_v1` (không đổi tên), tách khỏi tiến độ màn
+  chính, nên chơi màn tự tạo không chạm vào màn đã giải, ván dở, xu hay chuỗi
+  điểm danh. Khoá: `level:<id>` (màn), `progress:<id>` (ván dở, mỗi màn một
+  ván), `author` (tên người tạo nhập lần trước).
+- Id: màn của tôi `m-…` (thời gian + số ngẫu nhiên); màn nhận được `r-…` lấy
+  từ mã (hai CRC-32 của mã chuẩn hoá), nên quét lại cùng một mã ra cùng một
+  màn.
+- Trạng thái: của tôi *Nháp* / *Đã kiểm tra*; nhận được *Mới* / *Đang chơi* /
+  *Đã giải* (kèm thời gian tốt nhất).
+- **Lưu nháp** (`saveDraft`) không kiểm tra gì. **Chia sẻ** (`saveChecked`):
+  màn hình tạo màn chạy `CustomLevelRules.allIssues` trong isolate trước,
+  kho chỉ kiểm tra lại phần cấu trúc (nhanh). Sửa hình thì bỏ ván chơi thử cũ.
+- Nhận màn (`receive`): giải mã, kiểm tra **toàn bộ** luật (kể cả giải được),
+  rồi phân biệt: màn mới, đã nhận rồi, màn của chính mình, mã không đọc được,
+  màn sai luật.
+- Danh sách *Nhận được*: màn chưa giải lên trước, rồi mới nhận trước.
+
 ## Kế hoạch
 
 | Bước | Nội dung | Trạng thái |
 |---|---|---|
 | 1 | Engine: model, luật, mã QR, kiểm tra giải được, gợi ý ghim, độ khó, co khung | ✅ |
-| 2 | Lưu trữ: Hive box riêng (Của tôi / Nhận được), id = hash của mã, chặn thưởng | ⬜ |
+| 2 | Lưu trữ: Hive box riêng (Của tôi / Nhận được), id lấy từ mã, ván dở từng màn | ✅ |
 | 3 | Màn hình tạo màn: lưới vô cực, công cụ, Lưu nháp / Chia sẻ, popup tên | ⬜ |
 | 4 | Chia sẻ và quét: `qr_flutter`, `mobile_scanner`, `gal`, `image_picker` | ⬜ |
-| 5 | Lối vào (trang chủ, tab Tôi), màn hình Sáng tạo, nhận màn, l10n | ⬜ |
+| 5 | Lối vào (trang chủ, tab Tôi), màn hình Sáng tạo, nhận màn, chơi màn tự tạo không cộng thưởng, l10n | ⬜ |
