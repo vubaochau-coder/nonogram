@@ -147,8 +147,12 @@ trên trang chủ và tab Tôi).
 
 ## Nền tảng
 
-- `mobile_scanner` dùng bản ML Kit tải qua Google Play services
-  (`android/gradle.properties`), app nặng thêm khoảng 600 KB thay vì 3–10 MB.
+- `mobile_scanner` dùng bản ML Kit nhúng trong app (mặc định): app nặng thêm
+  khoảng 3–10 MB, nhưng quét được ngay từ lần đầu, không cần mạng và không
+  cần Google Play services (máy Huawei đời mới, bản cài ngoài CH Play). Muốn
+  đổi sang bản tải qua Google Play services (khoảng 600 KB) thì thêm
+  `dev.steenbakker.mobile_scanner.useUnbundled=true` vào
+  `android/gradle.properties`.
 - Android: quyền `CAMERA` (camera không bắt buộc, vẫn quét từ ảnh được) và
   `WRITE_EXTERNAL_STORAGE` cho Android 10 trở xuống (lưu ảnh QR).
 - iOS: `NSCameraUsageDescription`, `NSPhotoLibraryUsageDescription`,
