@@ -13,6 +13,7 @@ enum GuessSheetChoice { editPicture, pinAndContinue }
 /// number of pins makes the level solvable (only "Edit picture" then).
 Future<GuessSheetChoice?> showEditorGuessSheet(
   BuildContext context, {
+  required bool sharing,
   required int? pinCount,
   required int maxPins,
 }) {
@@ -22,18 +23,25 @@ Future<GuessSheetChoice?> showEditorGuessSheet(
     isScrollControlled: true,
     // Keep the outlined cells visible above the sheet.
     barrierColor: Colors.black.withValues(alpha: 0.12),
-    builder: (_) =>
-        EditorGuessSheetWidget(pinCount: pinCount, maxPins: maxPins),
+    builder: (_) => EditorGuessSheetWidget(
+      sharing: sharing,
+      pinCount: pinCount,
+      maxPins: maxPins,
+    ),
   );
 }
 
 class EditorGuessSheetWidget extends StatelessWidget {
   const EditorGuessSheetWidget({
     super.key,
+    required this.sharing,
     required this.pinCount,
     required this.maxPins,
   });
 
+  /// Opened by "Chia sẻ" (pinning goes on to share) rather than by
+  /// "Kiểm tra" (pinning only marks the cells).
+  final bool sharing;
   final int? pinCount;
   final int maxPins;
 
@@ -51,7 +59,10 @@ class EditorGuessSheetWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.createGuessTitle, style: context.titleMedium),
+            Text(
+              sharing ? l10n.createGuessTitle : l10n.createGuessCheckTitle,
+              style: context.titleMedium,
+            ),
             const SizedBox(height: 8),
             Text(
               count == null
@@ -97,7 +108,10 @@ class EditorGuessSheetWidget extends StatelessWidget {
             key: const ValueKey('editor-guess-pin'),
             onPressed: () => pick(GuessSheetChoice.pinAndContinue),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
-            child: Text(l10n.createPinAndContinue, textAlign: TextAlign.center),
+            child: Text(
+              sharing ? l10n.createPinAndContinue : l10n.createPinCells,
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       ],

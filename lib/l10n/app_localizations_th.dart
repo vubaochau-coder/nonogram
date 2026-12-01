@@ -987,6 +987,9 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody => 'ด่านนี้จะถูกลบออกจากเครื่องและกู้คืนไม่ได้';
+
+  @override
   String get createDeleteAction => 'ลบ';
 
   @override
@@ -1029,10 +1032,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get createRedo => 'ทำซ้ำ';
 
   @override
-  String get createTestPlay => 'ทดลองเล่น';
+  String get createCheckAction => 'ตรวจ';
 
   @override
-  String get createDeleteLevel => 'ลบด่าน';
+  String get createCheckPassed => 'ไขได้ด้วยตรรกะ พร้อมแชร์แล้ว!';
+
+  @override
+  String get createGuessCheckTitle => 'ตรงนี้เพื่อนจะต้องเดา';
+
+  @override
+  String get createPinCells => 'ปักหมุดช่อง';
 
   @override
   String get createChecking => 'กำลังตรวจด่าน';
@@ -1089,6 +1098,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'ออกโดยไม่บันทึกไหม';
+
+  @override
+  String get createLeaveBody => 'การเปลี่ยนแปลงที่ยังไม่บันทึกจะหายไป';
 
   @override
   String get createLeaveAction => 'ออก';

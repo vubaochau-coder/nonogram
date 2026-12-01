@@ -992,6 +992,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody =>
+      'Bölüm bu telefondan silinir ve geri getirilemez.';
+
+  @override
   String get createDeleteAction => 'Sil';
 
   @override
@@ -1034,10 +1038,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get createRedo => 'Yinele';
 
   @override
-  String get createTestPlay => 'Deneme oyunu';
+  String get createCheckAction => 'Kontrol et';
 
   @override
-  String get createDeleteLevel => 'Bölümü sil';
+  String get createCheckPassed => 'Mantıkla çözülebiliyor. Paylaşmaya hazır!';
+
+  @override
+  String get createGuessCheckTitle =>
+      'Burada arkadaşların tahmin etmek zorunda kalır';
+
+  @override
+  String get createPinCells => 'Kareleri sabitle';
 
   @override
   String get createChecking => 'Bölüm kontrol ediliyor';
@@ -1095,6 +1106,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'Kaydetmeden çıkılsın mı?';
+
+  @override
+  String get createLeaveBody => 'Kaydedilmemiş değişikliklerin kaybolacak.';
 
   @override
   String get createLeaveAction => 'Çık';

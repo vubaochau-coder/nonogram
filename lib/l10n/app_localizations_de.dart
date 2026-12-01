@@ -1029,6 +1029,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody =>
+      'Das Level wird von diesem Handy gelöscht und kann nicht wiederhergestellt werden.';
+
+  @override
   String get createDeleteAction => 'Löschen';
 
   @override
@@ -1072,10 +1076,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get createRedo => 'Wiederholen';
 
   @override
-  String get createTestPlay => 'Probespielen';
+  String get createCheckAction => 'Prüfen';
 
   @override
-  String get createDeleteLevel => 'Level löschen';
+  String get createCheckPassed => 'Mit Logik lösbar. Bereit zum Teilen!';
+
+  @override
+  String get createGuessCheckTitle => 'Hier müssten Freunde raten';
+
+  @override
+  String get createPinCells => 'Felder vorgeben';
 
   @override
   String get createChecking => 'Level wird geprüft';
@@ -1132,6 +1142,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'Ohne Speichern verlassen?';
+
+  @override
+  String get createLeaveBody =>
+      'Deine ungespeicherten Änderungen gehen verloren.';
 
   @override
   String get createLeaveAction => 'Verlassen';

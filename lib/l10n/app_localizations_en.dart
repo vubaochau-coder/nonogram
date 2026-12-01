@@ -1022,6 +1022,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody =>
+      'The level is removed from this phone and can\'t be restored.';
+
+  @override
   String get createDeleteAction => 'Delete';
 
   @override
@@ -1065,10 +1069,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createRedo => 'Redo';
 
   @override
-  String get createTestPlay => 'Test play';
+  String get createCheckAction => 'Check';
 
   @override
-  String get createDeleteLevel => 'Delete level';
+  String get createCheckPassed => 'Solvable with logic. Ready to share!';
+
+  @override
+  String get createGuessCheckTitle => 'Friends would have to guess here';
+
+  @override
+  String get createPinCells => 'Pin cells';
 
   @override
   String get createChecking => 'Checking the level';
@@ -1125,6 +1135,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'Leave without saving?';
+
+  @override
+  String get createLeaveBody => 'Your unsaved changes will be lost.';
 
   @override
   String get createLeaveAction => 'Leave';

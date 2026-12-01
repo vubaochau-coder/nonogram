@@ -37,13 +37,24 @@ mixin _EditorFlow on State<LevelEditorScreen> {
     ToastUtils.success(title: l10n.createDraftSaved);
   }
 
+  /// "Kiểm tra": checks the level while drawing, without saving.
+  Future<void> checkNow() async {
+    if (!_sizeIsValid()) return;
+    final result = await _runCheck();
+    if (!mounted || result == null) return;
+    if (result.passes) {
+      return ToastUtils.success(title: context.l10n.createCheckPassed);
+    }
+    await _acceptPins(result, sharing: false);
+  }
+
   /// "Chia sẻ": checks the level, offers pins if needed, then saves it and
   /// opens the share screen.
   Future<void> share() async {
     if (!_sizeIsValid()) return;
     final result = await _runCheck();
     if (!mounted || result == null) return;
-    if (!result.passes && !await _acceptPins(result)) return;
+    if (!result.passes && !await _acceptPins(result, sharing: true)) return;
     if (!await _ensureNames()) return;
     final entry = await repository.saveChecked(_level(), id: entryId);
     if (!mounted) return;
@@ -105,7 +116,10 @@ mixin _EditorFlow on State<LevelEditorScreen> {
   }
 
   /// Shows the cells to guess and asks whether to pin. True when pinned.
-  Future<bool> _acceptPins(LevelCheckResult result) async {
+  Future<bool> _acceptPins(
+    LevelCheckResult result, {
+    required bool sharing,
+  }) async {
     final pins = result.suggestedPins;
     final b = controller.bounds!;
     setState(() {
@@ -115,6 +129,7 @@ mixin _EditorFlow on State<LevelEditorScreen> {
     });
     final choice = await showEditorGuessSheet(
       context,
+      sharing: sharing,
       pinCount: pins == null ? null : pins.length - controller.pinned.length,
       maxPins: CustomLevelRules.maxPinsFor(
         b.bottom - b.top + 1,
@@ -152,56 +167,15 @@ mixin _EditorFlow on State<LevelEditorScreen> {
     return true;
   }
 
-  /// Plays the current drawing without saving anything.
-  void testPlay() {
-    final l10n = context.l10n;
-    if (controller.isEmpty) {
-      return ToastUtils.info(title: l10n.createEmptyCanvas);
-    }
-    final now = DateTime.now();
-    final entry = CustomLevelEntry(
-      id: 'test',
-      origin: CustomLevelOrigin.mine,
-      level: controller.toLevel(
-        title: title.isEmpty ? l10n.createEditorNewTitle : title,
-        author: author,
-      ),
-      createdAt: now,
-      updatedAt: now,
-    );
-    // A throwaway store: the test game is never kept.
-    final scratch = CustomLevelRepository(CustomLevelStore.inMemory());
-    context.navigate(
-      CustomPlayIntent(customLevel: CustomLevelPlay(scratch, entry)),
-    );
-  }
-
-  Future<void> deleteLevel() async {
-    final id = entryId;
-    if (id == null || !await confirmDelete(context, title)) return;
-    await repository.delete(id);
-    if (mounted) Navigator.of(context).pop();
-  }
-
   Future<void> confirmLeave() async {
     final l10n = context.l10n;
-    final leave = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.createLeaveTitle),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.commonCancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.createLeaveAction),
-          ),
-        ],
-      ),
+    final leave = await confirmDestructive(
+      context,
+      title: l10n.createLeaveTitle,
+      message: l10n.createLeaveBody,
+      confirmLabel: l10n.createLeaveAction,
     );
-    if (leave == true && mounted) {
+    if (leave && mounted) {
       controller.markSaved();
       _namesChanged = false;
       Navigator.of(context).pop();

@@ -4,9 +4,7 @@ import 'package:nonogram/core/app_route_intent.dart';
 import 'package:nonogram/core/app_theme.dart';
 import 'package:nonogram/core/context_ext.dart';
 import 'package:nonogram/core/toast_utils.dart';
-import 'package:nonogram/data/custom_levels/custom_level_play.dart';
 import 'package:nonogram/data/custom_levels/custom_level_repository.dart';
-import 'package:nonogram/data/custom_levels/custom_level_store.dart';
 import 'package:nonogram/engine/custom_level/custom_level.dart';
 import 'package:nonogram/engine/custom_level/custom_level_rules.dart';
 import 'package:nonogram/models/custom_level_entry.dart';
@@ -128,17 +126,14 @@ class _LevelEditorScreenState extends State<LevelEditorScreen>
         ),
       ),
       actions: [
-        PopupMenuButton<VoidCallback>(
-          enabled: !checking,
-          onSelected: (action) => action(),
-          itemBuilder: (_) => [
-            PopupMenuItem(value: testPlay, child: Text(l10n.createTestPlay)),
-            if (entryId != null)
-              PopupMenuItem(
-                value: deleteLevel,
-                child: Text(l10n.createDeleteLevel),
-              ),
-          ],
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: TextButton.icon(
+            key: const ValueKey('editor-check'),
+            onPressed: checking ? null : checkNow,
+            icon: const Icon(LucideIcons.checkCircle2, size: 18),
+            label: Text(l10n.createCheckAction),
+          ),
         ),
       ],
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:nonogram/core/context_ext.dart';
 import 'package:nonogram/engine/custom_level/custom_level.dart';
 import 'package:nonogram/engine/custom_level/custom_level_rules.dart';
+import 'package:nonogram/widgets/dialogs/app_dialog.dart';
 
 /// Names chosen in the name dialog.
 typedef LevelNames = ({String title, String author});
@@ -62,9 +63,8 @@ class _EditorNameDialogState extends State<EditorNameDialogWidget> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final empty = _title.text.trim().isEmpty;
-    return AlertDialog(
-      title: Text(l10n.createNameTitle),
-      scrollable: true,
+    return AppDialog(
+      title: Text(l10n.createNameTitle, style: context.titleLarge),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,63 +76,153 @@ class _EditorNameDialogState extends State<EditorNameDialogWidget> {
             ),
           ),
           const SizedBox(height: 16),
-          _field(
-            key: const ValueKey('editor-name-title'),
+          _NameField(
+            fieldKey: const ValueKey('editor-name-title'),
             controller: _title,
-            label: '${l10n.createNameLevel} *',
+            label: l10n.createNameLevel,
+            required: true,
             hint: l10n.createNameLevelHint,
-            helper: empty ? l10n.createNameMissing : l10n.createNameRequired,
+            note: empty ? l10n.createNameMissing : l10n.createNameRequired,
+            noteIsError: empty,
             maxChars: CustomLevelRules.maxTitleChars,
             autofocus: widget.title.isEmpty,
+            onChanged: () => setState(() {}),
+            onSubmitted: _save,
           ),
           const SizedBox(height: 12),
-          _field(
-            key: const ValueKey('editor-name-author'),
+          _NameField(
+            fieldKey: const ValueKey('editor-name-author'),
             controller: _author,
             label: l10n.createNameAuthor,
             hint: l10n.createNameAuthorHint,
-            helper: l10n.createNameAuthorNote,
+            note: l10n.createNameAuthorNote,
             maxChars: CustomLevelRules.maxAuthorChars,
+            onChanged: () => setState(() {}),
+            onSubmitted: _save,
           ),
         ],
       ),
       actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.commonCancel),
+        Expanded(
+          child: TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            style: TextButton.styleFrom(minimumSize: const Size(0, 52)),
+            child: Text(l10n.commonCancel),
+          ),
         ),
-        FilledButton(
-          key: const ValueKey('editor-name-save'),
-          onPressed: _canSave ? _save : null,
-          child: Text(l10n.commonSave),
+        const SizedBox(width: 10),
+        Expanded(
+          child: FilledButton(
+            key: const ValueKey('editor-name-save'),
+            onPressed: _canSave ? _save : null,
+            child: Text(l10n.commonSave),
+          ),
         ),
       ],
     );
   }
+}
 
-  Widget _field({
-    required Key key,
-    required TextEditingController controller,
-    required String label,
-    required String hint,
-    required String helper,
-    required int maxChars,
-    bool autofocus = false,
-  }) {
-    return TextField(
-      key: key,
-      controller: controller,
-      autofocus: autofocus,
-      maxLength: maxChars,
-      textInputAction: TextInputAction.next,
-      onChanged: (_) => setState(() {}),
-      onSubmitted: (_) => _save(),
-      decoration: InputDecoration(
-        labelText: label,
-        hintText: hint,
-        helperText: helper,
-        border: const OutlineInputBorder(),
-      ),
+/// A label above a rounded text field, with a note and a character counter
+/// under it.
+class _NameField extends StatelessWidget {
+  const _NameField({
+    required this.fieldKey,
+    required this.controller,
+    required this.label,
+    required this.hint,
+    required this.note,
+    required this.maxChars,
+    required this.onChanged,
+    required this.onSubmitted,
+    this.required = false,
+    this.noteIsError = false,
+    this.autofocus = false,
+  });
+
+  final Key fieldKey;
+  final TextEditingController controller;
+  final String label;
+  final String hint;
+  final String note;
+  final int maxChars;
+  final VoidCallback onChanged;
+  final VoidCallback onSubmitted;
+  final bool required;
+  final bool noteIsError;
+  final bool autofocus;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = context.color;
+    OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: color, width: width),
+    );
+    final muted = context.bodySmall.copyWith(color: scheme.onSurfaceVariant);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text.rich(
+          TextSpan(
+            text: label,
+            children: [
+              if (required)
+                TextSpan(
+                  text: ' *',
+                  style: TextStyle(color: scheme.error),
+                ),
+            ],
+          ),
+          style: context.labelLarge.copyWith(fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 6),
+        TextField(
+          key: fieldKey,
+          controller: controller,
+          autofocus: autofocus,
+          maxLength: maxChars,
+          textInputAction: TextInputAction.next,
+          onChanged: (_) => onChanged(),
+          onSubmitted: (_) => onSubmitted(),
+          style: context.bodyLarge,
+          decoration: InputDecoration(
+            hintText: hint,
+            counterText: '',
+            isDense: true,
+            filled: true,
+            fillColor: scheme.surfaceContainerLowest,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 14,
+            ),
+            enabledBorder: border(scheme.outline, 1.5),
+            focusedBorder: border(scheme.primary, 2),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                note,
+                style: noteIsError
+                    ? muted.copyWith(
+                        color: scheme.error,
+                        fontWeight: FontWeight.w700,
+                      )
+                    : muted,
+              ),
+            ),
+            Text(
+              '${controller.text.characters.length}/$maxChars',
+              style: muted.copyWith(
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -994,6 +994,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody =>
+      'Level akan dihapus dari ponsel ini dan tidak bisa dipulihkan.';
+
+  @override
   String get createDeleteAction => 'Hapus';
 
   @override
@@ -1037,10 +1041,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get createRedo => 'Ulangi';
 
   @override
-  String get createTestPlay => 'Coba main';
+  String get createCheckAction => 'Cek';
 
   @override
-  String get createDeleteLevel => 'Hapus level';
+  String get createCheckPassed =>
+      'Bisa diselesaikan dengan logika. Siap dibagikan!';
+
+  @override
+  String get createGuessCheckTitle => 'Di sini teman harus menebak';
+
+  @override
+  String get createPinCells => 'Sematkan kotak';
 
   @override
   String get createChecking => 'Mengecek level';
@@ -1098,6 +1109,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'Keluar tanpa menyimpan?';
+
+  @override
+  String get createLeaveBody => 'Perubahan yang belum disimpan akan hilang.';
 
   @override
   String get createLeaveAction => 'Keluar';

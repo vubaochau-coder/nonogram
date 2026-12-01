@@ -1755,6 +1755,12 @@ abstract class AppLocalizations {
   /// **'Delete \"{title}\"?'**
   String createDeleteTitle(String title);
 
+  /// No description provided for @createDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The level is removed from this phone and can\'t be restored.'**
+  String get createDeleteBody;
+
   /// No description provided for @createDeleteAction.
   ///
   /// In en, this message translates to:
@@ -1839,17 +1845,29 @@ abstract class AppLocalizations {
   /// **'Redo'**
   String get createRedo;
 
-  /// No description provided for @createTestPlay.
+  /// No description provided for @createCheckAction.
   ///
   /// In en, this message translates to:
-  /// **'Test play'**
-  String get createTestPlay;
+  /// **'Check'**
+  String get createCheckAction;
 
-  /// No description provided for @createDeleteLevel.
+  /// No description provided for @createCheckPassed.
   ///
   /// In en, this message translates to:
-  /// **'Delete level'**
-  String get createDeleteLevel;
+  /// **'Solvable with logic. Ready to share!'**
+  String get createCheckPassed;
+
+  /// No description provided for @createGuessCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends would have to guess here'**
+  String get createGuessCheckTitle;
+
+  /// No description provided for @createPinCells.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin cells'**
+  String get createPinCells;
 
   /// No description provided for @createChecking.
   ///
@@ -1940,6 +1958,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Leave without saving?'**
   String get createLeaveTitle;
+
+  /// No description provided for @createLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unsaved changes will be lost.'**
+  String get createLeaveBody;
 
   /// No description provided for @createLeaveAction.
   ///

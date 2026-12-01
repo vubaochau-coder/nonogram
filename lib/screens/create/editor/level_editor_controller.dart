@@ -70,10 +70,14 @@ class LevelEditorController extends ChangeNotifier {
     );
   }
 
-  /// Starts a stroke at [cell] with the current tool (pen or eraser).
+  /// Starts a stroke at [cell] with the current tool. With the pen, a
+  /// stroke starting on a filled cell erases instead: tapping a filled cell
+  /// clears it, dragging from one clears the cells it crosses.
   void beginStroke(CellPosition cell) {
     if (_tool == EditorTool.move) return;
-    _stroke = _Stroke();
+    _stroke = _Stroke(
+      erasing: _tool == EditorTool.eraser || _filled.contains(cell),
+    );
     _paint(cell);
   }
 
@@ -149,11 +153,11 @@ class LevelEditorController extends ChangeNotifier {
 
   void _paint(CellPosition cell) {
     final stroke = _stroke!;
-    if (_tool == EditorTool.pen && !_filled.contains(cell)) {
+    if (!stroke.erasing && !_filled.contains(cell)) {
       _add(cell);
       stroke.removed.remove(cell) || stroke.added.add(cell);
       _changed();
-    } else if (_tool == EditorTool.eraser && _filled.contains(cell)) {
+    } else if (stroke.erasing && _filled.contains(cell)) {
       _remove(cell);
       stroke.added.remove(cell) || stroke.removed.add(cell);
       _changed();
@@ -206,6 +210,10 @@ class LevelEditorController extends ChangeNotifier {
 
 /// Cells one drag turned on and off, for undo.
 class _Stroke {
+  _Stroke({required this.erasing});
+
+  /// Clears cells instead of filling them.
+  final bool erasing;
   final Set<CellPosition> added = {};
   final Set<CellPosition> removed = {};
 
