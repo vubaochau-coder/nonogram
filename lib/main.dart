@@ -7,12 +7,8 @@ import 'package:toastification/toastification.dart';
 
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'ads/ad_config.dart';
-import 'ads/ad_entitlements.dart';
-import 'ads/ad_manager.dart';
+import 'ads/create_ad_service.dart';
 import 'ads/ad_service.dart';
-import 'ads/interstitial_policy.dart';
-import 'ads/network/admob/admob_network.dart';
 import 'core/app_flavor.dart';
 import 'core/app_licenses.dart';
 import 'core/app_locale.dart';
@@ -85,35 +81,6 @@ Future<void> main() async {
     onboarding: await OnboardingPreferences.load(),
   );
   await launcher.launch();
-}
-
-/// Quảng cáo AdMob chỉ có trên Android (chưa cấu hình cho iOS). Bản `store`
-/// dùng ID thật, bản `dev` dùng ID thử nghiệm (xem [AdConfig.forFlavor]).
-/// Mua gói không quảng cáo ([premium]) thì tắt quảng cáo xen kẽ.
-/// Công cụ tester ([tester]): bỏ giãn cách quảng cáo xen kẽ, giả lập EEA.
-AdService createAdService(
-  AppFlavor flavor,
-  PremiumController? premium, {
-  TesterSettings? tester,
-}) {
-  final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-  if (!android) return NoAdService();
-  final config = AdConfig.forFlavor(flavor);
-  return AdManager(
-    network: AdMobNetwork(
-      debugEea: !kTesterToolsCompiled || tester == null
-          ? null
-          : () => tester.consentDebugEea,
-    ),
-    config: config,
-    entitlements: premium ?? const NoAdEntitlements(),
-    policy: InterstitialPolicy(
-      config: config.interstitial,
-      ignoreInterval: !kTesterToolsCompiled || tester == null
-          ? null
-          : () => tester.adsNoInterval,
-    ),
-  );
 }
 
 /// Khởi động app: dựng các dịch vụ chạy nền rồi mở màn chính.
