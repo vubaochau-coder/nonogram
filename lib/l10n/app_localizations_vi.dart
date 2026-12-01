@@ -918,4 +918,299 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get nonogramFinaleViewCollection => 'Xem bộ sưu tập';
+
+  @override
+  String get createTitle => 'Sáng tạo';
+
+  @override
+  String get createSubtitle => 'Thiết kế màn chơi và chia sẻ với bạn bè';
+
+  @override
+  String get createNewLevel => 'Tạo màn mới';
+
+  @override
+  String get createNewLevelHint => 'Vẽ hình, app tự tính gợi ý';
+
+  @override
+  String get createScanQr => 'Quét QR màn của bạn bè';
+
+  @override
+  String createTabMine(int count) {
+    return 'Của tôi ($count)';
+  }
+
+  @override
+  String createTabReceived(int count) {
+    return 'Nhận được ($count)';
+  }
+
+  @override
+  String get createStatusDraft => 'Nháp';
+
+  @override
+  String get createStatusChecked => 'Đã kiểm tra';
+
+  @override
+  String get createStatusNew => 'Mới';
+
+  @override
+  String get createStatusPlaying => 'Đang chơi';
+
+  @override
+  String get createStatusSolved => 'Đã giải';
+
+  @override
+  String createFrom(String name) {
+    return 'Từ $name';
+  }
+
+  @override
+  String get createNoRewardsNote =>
+      'Màn tự tạo không nhận thưởng và không tính vào tiến độ màn chính.';
+
+  @override
+  String get createReceivedNote =>
+      'Hình được giấu cho tới khi bạn giải xong. Giữ lâu một màn để xoá.';
+
+  @override
+  String get createMineNote => 'Giữ lâu một màn để xoá.';
+
+  @override
+  String get createEmptyMine => 'Chưa có màn nào. Bấm Tạo màn mới để vẽ.';
+
+  @override
+  String get createEmptyReceived =>
+      'Chưa có màn nào. Quét QR của bạn bè để chơi màn của họ.';
+
+  @override
+  String createDeleteTitle(String title) {
+    return 'Xoá \"$title\"?';
+  }
+
+  @override
+  String get createDeleteAction => 'Xoá';
+
+  @override
+  String get createShareAction => 'Chia sẻ';
+
+  @override
+  String get createPlayAction => 'Chơi';
+
+  @override
+  String get createReplayAction => 'Chơi lại';
+
+  @override
+  String get createEditorNewTitle => 'Màn mới';
+
+  @override
+  String get createShrinkHint =>
+      'Màn chơi sẽ tự co lại vừa với hình của bạn khi lưu.';
+
+  @override
+  String get createHideHint => 'Ẩn gợi ý';
+
+  @override
+  String get createSaveDraft => 'Lưu nháp';
+
+  @override
+  String get createToolPen => 'Bút';
+
+  @override
+  String get createToolEraser => 'Tẩy';
+
+  @override
+  String get createToolMove => 'Di chuyển';
+
+  @override
+  String get createUndo => 'Hoàn tác';
+
+  @override
+  String get createRedo => 'Làm lại';
+
+  @override
+  String get createTestPlay => 'Chơi thử';
+
+  @override
+  String get createDeleteLevel => 'Xoá màn';
+
+  @override
+  String get createChecking => 'Đang kiểm tra màn chơi';
+
+  @override
+  String get createCheckingDetail => 'Thử giải bằng suy luận hàng/cột';
+
+  @override
+  String get createEmptyCanvas => 'Hãy vẽ gì đó trước đã.';
+
+  @override
+  String createIssueTooSmall(int min) {
+    return 'Hình cần rộng và cao ít nhất $min ô.';
+  }
+
+  @override
+  String createIssueTooLarge(int max) {
+    return 'Hình chỉ được tối đa $max × $max ô.';
+  }
+
+  @override
+  String createGuessCount(int count) {
+    return 'Còn $count ô phải đoán';
+  }
+
+  @override
+  String get createGuessTitle => 'Chưa chia sẻ được: bạn bè sẽ phải đoán';
+
+  @override
+  String createGuessBody(int count) {
+    return 'Các ô viền vàng không suy ra được từ gợi ý hàng/cột. Ghim sẵn $count ô cho người chơi rồi chia sẻ tiếp, hoặc quay lại sửa hình.';
+  }
+
+  @override
+  String get createGuessLegend => 'Phải đoán';
+
+  @override
+  String get createPinLegend => 'Ô sẽ ghim';
+
+  @override
+  String get createPinAndContinue => 'Ghim và tiếp tục';
+
+  @override
+  String get createEditPicture => 'Sửa hình';
+
+  @override
+  String createPinLimit(int max) {
+    return 'Màn này ghim tối đa $max ô.';
+  }
+
+  @override
+  String get createCannotPin =>
+      'Kể cả khi ghim ô, hình này vẫn cần đoán. Thử làm hình đơn giản hơn.';
+
+  @override
+  String get createLeaveTitle => 'Thoát mà không lưu?';
+
+  @override
+  String get createLeaveAction => 'Thoát';
+
+  @override
+  String get createNameTitle => 'Đặt tên màn chơi';
+
+  @override
+  String get createNameDescription => 'Bạn bè sẽ thấy tên này khi quét QR.';
+
+  @override
+  String get createNameLevel => 'Tên màn chơi';
+
+  @override
+  String get createNameLevelHint => 'Ví dụ: Mèo nhà mình';
+
+  @override
+  String get createNameRequired => 'Bắt buộc';
+
+  @override
+  String get createNameMissing => 'Cần nhập tên để lưu';
+
+  @override
+  String get createNameAuthor => 'Tên của bạn';
+
+  @override
+  String get createNameAuthorHint => 'Không bắt buộc';
+
+  @override
+  String get createNameAuthorNote => 'Nhớ cho lần sau';
+
+  @override
+  String get createShareTitle => 'Chia sẻ màn';
+
+  @override
+  String get createShareSaved => 'Đã kiểm tra và lưu vào Màn của tôi';
+
+  @override
+  String createBy(String name) {
+    return 'tạo bởi $name';
+  }
+
+  @override
+  String get createShareHowTo =>
+      'Bạn bè mở Pixel Nonogram › Sáng tạo › Quét QR để chơi. Có thể quét thẳng trên màn hình này hoặc từ ảnh đã lưu.';
+
+  @override
+  String get createSaveQrImage => 'Lưu ảnh QR';
+
+  @override
+  String get createQrSaved => 'Đã lưu ảnh QR vào thư viện ảnh';
+
+  @override
+  String get createQrSaveFailed =>
+      'Không lưu được ảnh. Kiểm tra quyền truy cập ảnh trong Cài đặt.';
+
+  @override
+  String get createDone => 'Hoàn tất';
+
+  @override
+  String get createScanTitle => 'Quét QR màn chơi';
+
+  @override
+  String get createScanHint =>
+      'Đưa mã QR màn chơi vào khung. Quét được cả mã đang hiện trên điện thoại khác.';
+
+  @override
+  String get createPickImage => 'Chọn ảnh QR từ thư viện';
+
+  @override
+  String get createFlash => 'Đèn flash';
+
+  @override
+  String get createScanNoCode => 'Không tìm thấy mã QR trong ảnh này.';
+
+  @override
+  String get createScanNotLevel => 'Mã QR này không phải màn Pixel Nonogram.';
+
+  @override
+  String get createScanUpdate => 'Màn này cần bản app mới hơn.';
+
+  @override
+  String get createScanBroken => 'Mã bị hỏng. Nhờ bạn của bạn chia sẻ lại.';
+
+  @override
+  String get createScanInvalid =>
+      'Màn này không đúng luật nên không chơi được.';
+
+  @override
+  String get createScanOwn => 'Đây là màn của chính bạn.';
+
+  @override
+  String get createScanNoCamera =>
+      'Không dùng được camera. Cho phép truy cập camera trong Cài đặt, hoặc chọn ảnh QR từ thư viện.';
+
+  @override
+  String createReceivedFrom(String name) {
+    return '$name gửi bạn một màn';
+  }
+
+  @override
+  String get createReceivedAnon => 'Bạn nhận được một màn';
+
+  @override
+  String get createAlreadyReceived => 'Bạn đã có màn này rồi.';
+
+  @override
+  String get createPlayNow => 'Chơi ngay';
+
+  @override
+  String get createLater => 'Để sau (đã lưu vào Nhận được)';
+
+  @override
+  String get createLevelGeneric => 'Màn tự tạo';
+
+  @override
+  String createLevelBy(String name) {
+    return 'Của $name';
+  }
+
+  @override
+  String get createSolvedMessage => 'Tuyệt! Bạn đã giải xong màn tự tạo này.';
+
+  @override
+  String get createBackToHub => 'Về Sáng tạo';
 }

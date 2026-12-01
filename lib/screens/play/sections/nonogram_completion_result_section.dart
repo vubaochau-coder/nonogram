@@ -7,6 +7,8 @@ import 'package:nonogram/engine/model/nonogram_puzzle.dart';
 import 'package:nonogram/widgets/nonogram_pixel_art.dart';
 
 import '../celebration/solve_celebration.dart';
+import '../custom_puzzle_labels.dart';
+import '../widgets/completion_stat_chip_widget.dart';
 
 /// Màn hình khi giải xong: hình hoàn chỉnh, thời gian, nút chơi tiếp.
 class NonogramCompletionResultSection extends StatelessWidget {
@@ -38,7 +40,11 @@ class NonogramCompletionResultSection extends StatelessWidget {
           child: _Info(puzzle: puzzle, completionDuration: completionDuration),
         );
         final actions = _Reveal(
-          child: _Actions(onNextLevel: onNextLevel, onDashboard: onDashboard),
+          child: _Actions(
+            onNextLevel: onNextLevel,
+            onDashboard: onDashboard,
+            nextLabel: puzzleNextLabel(context, puzzle),
+          ),
         );
 
         if (isLandscape) {
@@ -123,8 +129,7 @@ class _SolvedBadge extends StatelessWidget {
   }
 }
 
-/// Hiện dần + trượt nhẹ lên theo hiệu ứng giải xong; không có hiệu ứng thì
-/// hiện luôn.
+/// Fades and slides in with the solve effect; shows at once without it.
 class _Reveal extends StatelessWidget {
   const _Reveal({required this.child});
 
@@ -219,7 +224,6 @@ class _Info extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return Column(
       children: [
         Text(
@@ -229,7 +233,7 @@ class _Info extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          l10n.nonogramPlayCompletionMessage(puzzle.level),
+          puzzleCompletionMessage(context, puzzle),
           style: context.bodyMedium.copyWith(
             color: context.color.onSurfaceVariant,
           ),
@@ -241,18 +245,18 @@ class _Info extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            _StatChip(
+            CompletionStatChip(
               icon: LucideIcons.timer,
               color: context.color.primary,
               label: context.formatPlayTime(completionDuration.inMilliseconds),
             ),
             if (puzzle.difficulty.isNotEmpty)
-              _StatChip(
+              CompletionStatChip(
                 icon: LucideIcons.gauge,
                 color: context.gameColors.reward,
                 label: puzzle.difficulty,
               ),
-            _StatChip(
+            CompletionStatChip(
               icon: LucideIcons.grid,
               color: context.gameColors.success,
               label: '${puzzle.cols} × ${puzzle.rows}',
@@ -264,43 +268,16 @@ class _Info extends StatelessWidget {
   }
 }
 
-class _StatChip extends StatelessWidget {
-  const _StatChip({
-    required this.icon,
-    required this.color,
-    required this.label,
-  });
-
-  final IconData icon;
-  final Color color;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: context.color.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(color: context.gameColors.cardBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: color),
-          const SizedBox(width: 6),
-          Text(label, style: context.labelLarge),
-        ],
-      ),
-    );
-  }
-}
-
 class _Actions extends StatelessWidget {
-  const _Actions({required this.onNextLevel, this.onDashboard});
+  const _Actions({
+    required this.onNextLevel,
+    this.onDashboard,
+    required this.nextLabel,
+  });
 
   final VoidCallback onNextLevel;
   final VoidCallback? onDashboard;
+  final String nextLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -321,7 +298,7 @@ class _Actions extends StatelessWidget {
             onPressed: onNextLevel,
             icon: const Icon(LucideIcons.arrowRight),
             iconAlignment: IconAlignment.end,
-            label: Text(l10n.nonogramPlayActionNextLevelFixed),
+            label: Text(nextLabel),
           ),
         ),
       ],

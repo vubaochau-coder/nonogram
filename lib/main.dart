@@ -28,6 +28,8 @@ import 'tester/tester_settings.dart';
 import 'checkin/check_in_service.dart';
 import 'checkin/game_clock.dart';
 import 'checkin/trusted_clock.dart';
+import 'data/custom_levels/custom_level_repository.dart';
+import 'data/custom_levels/custom_level_store.dart';
 import 'rating/app_rating.dart';
 import 'screens/home/app_home_screen.dart';
 
@@ -137,10 +139,12 @@ class AppLauncher {
       localService,
       today: () => clock.today,
     );
+    final customLevels = CustomLevelRepository(await CustomLevelStore.load());
 
     runApp(
       NonogramApp(
         repository: repository,
+        customLevels: customLevels,
         themeMode: themeMode,
         sounds: sounds,
         locale: locale,
@@ -208,6 +212,7 @@ class NonogramApp extends StatelessWidget {
   const NonogramApp({
     super.key,
     required this.repository,
+    this.customLevels,
     required this.themeMode,
     required this.locale,
     this.sounds,
@@ -222,6 +227,9 @@ class NonogramApp extends StatelessWidget {
   });
 
   final NonogramRepository repository;
+
+  /// Null in tests: an empty in-memory store.
+  final CustomLevelRepository? customLevels;
   final AppThemeModeController themeMode;
   final AppLocaleController locale;
 
@@ -253,6 +261,11 @@ class NonogramApp extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider.value(value: repository),
+        RepositoryProvider(
+          create: (_) =>
+              customLevels ??
+              CustomLevelRepository(CustomLevelStore.inMemory()),
+        ),
         // ValueNotifier: phải dùng ChangeNotifierProvider, Provider thường
         // báo lỗi (assert) ngay khi khởi động ở bản debug.
         ChangeNotifierProvider.value(value: themeMode),

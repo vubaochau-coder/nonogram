@@ -6,6 +6,8 @@ import 'bloc/nonogram_play_bloc.dart';
 import 'bloc/nonogram_play_event.dart';
 import 'bloc/nonogram_play_state.dart';
 import 'completion_navigation.dart';
+import 'custom_puzzle_labels.dart';
+import 'package:nonogram/data/custom_levels/custom_level_play.dart';
 import 'layout/nonogram_board_layout.dart';
 import 'nonogram_transformation_controller_provider.dart';
 import 'widgets/board_viewport_reporter.dart';
@@ -23,7 +25,14 @@ import 'package:nonogram/core/app_sounds.dart';
 class NonogramPlayScreen extends StatefulWidget {
   final int initialLevel;
 
-  const NonogramPlayScreen({super.key, this.initialLevel = 1});
+  /// Plays a player-made level instead of the campaign.
+  final CustomLevelPlay? customLevel;
+
+  const NonogramPlayScreen({
+    super.key,
+    this.initialLevel = 1,
+    this.customLevel,
+  });
 
   @override
   State<NonogramPlayScreen> createState() => _NonogramPlayScreenState();
@@ -57,6 +66,7 @@ class _NonogramPlayScreenState extends State<NonogramPlayScreen> {
             return NonogramPlayBloc(
               repository: context.read(),
               initialLevel: widget.initialLevel,
+              customLevel: widget.customLevel,
             )..add(const InitialRequested());
           },
         ),
@@ -274,8 +284,12 @@ class _NonogramCompletionView extends StatelessWidget {
         child: NonogramCompletionResultSection(
           puzzle: puzzle,
           completionDuration: duration,
-          onNextLevel: () => leaveCompletionToNextLevel(context),
-          onDashboard: () => leaveCompletionToDashboard(context),
+          onNextLevel: puzzle.isCustom
+              ? () => Navigator.of(context).maybePop()
+              : () => leaveCompletionToNextLevel(context),
+          onDashboard: puzzle.isCustom
+              ? () => Navigator.of(context).popUntil((r) => r.isFirst)
+              : () => leaveCompletionToDashboard(context),
         ),
       ),
     );

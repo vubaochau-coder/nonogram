@@ -1,3 +1,4 @@
+import '../custom_puzzle_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -77,7 +78,7 @@ class NonogramLandscapeInfoPanel extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          l10n.nonogramDashboardContinueLevel(level),
+                          puzzleLevelLabel(context, puzzle, level),
                           maxLines: 1,
                           style: context.labelLarge.copyWith(
                             color: colors.primary,
