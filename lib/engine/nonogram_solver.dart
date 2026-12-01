@@ -39,6 +39,37 @@ final class NonogramSolver {
     return countSolutions(rowClues: rowClues, colClues: colClues) == 1;
   }
 
+  /// Solves by row/column deduction only, never guessing.
+  ///
+  /// Returns the grid after deduction stops (`-1` = unknown, `0` = empty,
+  /// `1` = filled), or `null` when the clues contradict each other.
+  /// A grid with no `-1` left means the puzzle is solvable by logic alone,
+  /// which also implies it has exactly one solution.
+  List<List<int>>? solveByLogic({
+    required List<List<int>> rowClues,
+    required List<List<int>> colClues,
+    Map<({int row, int col}), int> fixedCells = const {},
+  }) {
+    final grid = List.generate(
+      rowClues.length,
+      (_) => List.filled(colClues.length, _unknown),
+    );
+    fixedCells.forEach((cell, value) {
+      grid[cell.row][cell.col] = value == 1 ? _filled : _empty;
+    });
+    return continueByLogic(grid, rowClues: rowClues, colClues: colClues);
+  }
+
+  /// Like [solveByLogic], but starts from (and updates) a partly known
+  /// [grid]. Returns [grid] itself, or `null` on contradiction.
+  List<List<int>>? continueByLogic(
+    List<List<int>> grid, {
+    required List<List<int>> rowClues,
+    required List<List<int>> colClues,
+  }) {
+    return _propagate(grid, rowClues, colClues) ? grid : null;
+  }
+
   int _search(
     List<List<int>> grid,
     List<List<int>> rowClues,

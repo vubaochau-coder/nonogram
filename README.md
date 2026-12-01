@@ -195,6 +195,7 @@ tools/
   generate_icons.py          Vẽ launcher icon / splash / favicon
 docs/
   level_format.md            Định dạng dữ liệu màn chơi
+  custom_levels.md           Màn tự tạo: luật, mã QR, kế hoạch
   credits.md                 Ghi công + giấy phép hình dùng làm màn chơi
   gameplay_rules.md          Quy tắc campaign, snapshot, hint
   conventions.md             Quy ước code và quy trình Git
