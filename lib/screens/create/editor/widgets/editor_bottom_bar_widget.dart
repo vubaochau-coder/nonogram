@@ -27,21 +27,21 @@ class EditorBottomBarWidget extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        SizedBox(
+          height: 64,
+          child: checking
+              ? const _CheckingStatus()
+              : _Tools(controller: controller),
+        ),
         DecoratedBox(
           decoration: BoxDecoration(
             color: context.color.surfaceContainerLowest,
             border: Border(
-              bottom: BorderSide(color: context.gameColors.cardBorder),
+              top: BorderSide(color: context.gameColors.cardBorder),
             ),
           ),
-          child: SizedBox(
-            height: 64,
-            child: checking
-                ? const _CheckingStatus()
-                : _Tools(controller: controller),
-          ),
+          child: SafeArea(top: false, child: _actions(context)),
         ),
-        SafeArea(top: false, child: _actions(context)),
       ],
     );
   }

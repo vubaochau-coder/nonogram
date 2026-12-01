@@ -964,6 +964,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody => 'このレベルはこの端末から削除され、元に戻せません。';
+
+  @override
   String get createDeleteAction => '削除';
 
   @override
@@ -1006,7 +1009,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get createRedo => 'やり直す';
 
   @override
-  String get createDeleteLevel => 'レベルを削除';
+  String get createCheckAction => 'チェック';
+
+  @override
+  String get createCheckPassed => '推理だけで解けます。シェアできます！';
+
+  @override
+  String get createGuessCheckTitle => 'ここは友だちが推測する必要があります';
+
+  @override
+  String get createPinCells => 'マスを固定';
 
   @override
   String get createChecking => 'レベルをチェック中';
@@ -1062,6 +1074,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get createLeaveTitle => '保存せずに戻りますか？';
+
+  @override
+  String get createLeaveBody => '保存していない変更は失われます。';
 
   @override
   String get createLeaveAction => '戻る';

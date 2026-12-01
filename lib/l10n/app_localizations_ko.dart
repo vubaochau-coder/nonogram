@@ -966,6 +966,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody => '이 레벨은 휴대폰에서 삭제되며 복구할 수 없어요.';
+
+  @override
   String get createDeleteAction => '삭제';
 
   @override
@@ -1008,7 +1011,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get createRedo => '다시 실행';
 
   @override
-  String get createDeleteLevel => '레벨 삭제';
+  String get createCheckAction => '확인';
+
+  @override
+  String get createCheckPassed => '추리로 풀 수 있어요. 공유할 준비가 됐어요!';
+
+  @override
+  String get createGuessCheckTitle => '여기서는 친구가 추측해야 해요';
+
+  @override
+  String get createPinCells => '칸 고정';
 
   @override
   String get createChecking => '레벨 확인 중';
@@ -1064,6 +1076,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get createLeaveTitle => '저장하지 않고 나갈까요?';
+
+  @override
+  String get createLeaveBody => '저장하지 않은 변경 사항은 사라져요.';
 
   @override
   String get createLeaveAction => '나가기';

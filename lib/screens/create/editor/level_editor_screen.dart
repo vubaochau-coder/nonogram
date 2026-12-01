@@ -126,17 +126,15 @@ class _LevelEditorScreenState extends State<LevelEditorScreen>
         ),
       ),
       actions: [
-        if (entryId != null)
-          PopupMenuButton<VoidCallback>(
-            enabled: !checking,
-            onSelected: (action) => action(),
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: deleteLevel,
-                child: Text(l10n.createDeleteLevel),
-              ),
-            ],
+        Padding(
+          padding: const EdgeInsets.only(right: 8),
+          child: TextButton.icon(
+            key: const ValueKey('editor-check'),
+            onPressed: checking ? null : checkNow,
+            icon: const Icon(LucideIcons.checkCircle2, size: 18),
+            label: Text(l10n.createCheckAction),
           ),
+        ),
       ],
     );
   }

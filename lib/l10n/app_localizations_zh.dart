@@ -938,6 +938,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody => '关卡将从本机删除，且无法恢复。';
+
+  @override
   String get createDeleteAction => '删除';
 
   @override
@@ -980,7 +983,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createRedo => '重做';
 
   @override
-  String get createDeleteLevel => '删除关卡';
+  String get createCheckAction => '检查';
+
+  @override
+  String get createCheckPassed => '可以用推理解开，可以分享了！';
+
+  @override
+  String get createGuessCheckTitle => '这里好友需要靠猜';
+
+  @override
+  String get createPinCells => '固定格子';
 
   @override
   String get createChecking => '正在检查关卡';
@@ -1036,6 +1048,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get createLeaveTitle => '不保存就离开？';
+
+  @override
+  String get createLeaveBody => '未保存的更改将会丢失。';
 
   @override
   String get createLeaveAction => '离开';
@@ -2095,6 +2110,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get createDeleteBody => '關卡將從本機刪除，且無法復原。';
+
+  @override
   String get createDeleteAction => '刪除';
 
   @override
@@ -2137,7 +2155,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get createRedo => '重做';
 
   @override
-  String get createDeleteLevel => '刪除關卡';
+  String get createCheckAction => '檢查';
+
+  @override
+  String get createCheckPassed => '可以用推理解開，可以分享了！';
+
+  @override
+  String get createGuessCheckTitle => '這裡好友需要靠猜';
+
+  @override
+  String get createPinCells => '固定格子';
 
   @override
   String get createChecking => '正在檢查關卡';
@@ -2193,6 +2220,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get createLeaveTitle => '不儲存就離開？';
+
+  @override
+  String get createLeaveBody => '未儲存的變更將會遺失。';
 
   @override
   String get createLeaveAction => '離開';

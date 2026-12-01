@@ -18,6 +18,7 @@ import 'package:nonogram/screens/create/editor/widgets/editor_guess_sheet_widget
 import 'package:nonogram/screens/create/editor/widgets/editor_name_dialog_widget.dart';
 import 'package:nonogram/screens/create/receive/received_level_screen.dart';
 import 'package:nonogram/screens/create/share/share_level_screen.dart';
+import 'package:nonogram/screens/create/widgets/confirm_delete_dialog_widget.dart';
 import 'package:provider/provider.dart';
 
 import '../engine/custom_level/custom_level_fixtures.dart';
@@ -99,7 +100,31 @@ void main() {
         expect(tester.takeException(), isNull);
         Navigator.of(context).pop();
         await tester.pumpAndSettle();
-        showEditorGuessSheet(context, pinCount: 2, maxPins: 4);
+        showEditorGuessSheet(context, sharing: true, pinCount: 2, maxPins: 4);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        Navigator.of(context).pop();
+        await tester.pumpAndSettle();
+        showEditorGuessSheet(context, sharing: false, pinCount: 2, maxPins: 4);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('delete and leave dialogs', (tester) async {
+        await pump(tester, locale, const CreateHubScreen());
+        final context = tester.element(find.byType(CreateHubScreen));
+        final l10n = AppLocalizations.of(context)!;
+        confirmDelete(context, 'A rather long level name');
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        Navigator.of(context).pop();
+        await tester.pumpAndSettle();
+        confirmDestructive(
+          context,
+          title: l10n.createLeaveTitle,
+          message: l10n.createLeaveBody,
+          confirmLabel: l10n.createLeaveAction,
+        );
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
       });

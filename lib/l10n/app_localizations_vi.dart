@@ -988,6 +988,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody =>
+      'Màn sẽ bị xoá khỏi máy và không khôi phục được.';
+
+  @override
   String get createDeleteAction => 'Xoá';
 
   @override
@@ -1031,7 +1035,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createRedo => 'Làm lại';
 
   @override
-  String get createDeleteLevel => 'Xoá màn';
+  String get createCheckAction => 'Kiểm tra';
+
+  @override
+  String get createCheckPassed => 'Giải được bằng suy luận. Sẵn sàng chia sẻ!';
+
+  @override
+  String get createGuessCheckTitle => 'Bạn bè sẽ phải đoán ở đây';
+
+  @override
+  String get createPinCells => 'Ghim ô';
 
   @override
   String get createChecking => 'Đang kiểm tra màn chơi';
@@ -1088,6 +1101,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'Thoát mà không lưu?';
+
+  @override
+  String get createLeaveBody => 'Những thay đổi chưa lưu sẽ bị mất.';
 
   @override
   String get createLeaveAction => 'Thoát';

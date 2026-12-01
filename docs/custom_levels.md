@@ -15,7 +15,9 @@ chủ repo).
    khít hình (bỏ hàng/cột trống ở mép).
 3. **Lưu nháp**: không kiểm tra luật. **Chia sẻ**: kiểm tra luật (sóng nổi ô
    chạy qua lưới, nút bị khoá), chưa giải được bằng suy luận thì gợi ý ghim
-   ô, đạt thì lưu rồi sang màn chia sẻ.
+   ô, đạt thì lưu rồi sang màn chia sẻ. Nút **Kiểm tra** trên thanh tiêu đề
+   chạy cùng bước kiểm tra bất cứ lúc nào khi đang vẽ (không lưu, không
+   chia sẻ), để biết sớm chỗ nào bạn bè sẽ phải đoán.
 4. Lần lưu đầu hiện popup đặt tên: tên màn (bắt buộc) và tên người tạo (không
    bắt buộc, nhớ cho lần sau).
 5. Màn chia sẻ: QR có logo app ở giữa, nút **Lưu ảnh QR** và **Hoàn tất**.
@@ -145,7 +147,8 @@ trên trang chủ và tab Tôi).
   `CustomLevelPlay`). Ván dở và lần giải lưu vào kho màn tự tạo; không ghi
   tiến độ màn chính, không hỏi đánh giá app, không hiện quảng cáo xen kẽ khi
   rời màn kết quả. Màn kết quả có nút *Về Sáng tạo* thay cho *Màn tiếp*.
-  Màn hình tạo màn không có *Chơi thử*: người tạo đã biết lời giải.
+  Màn hình tạo màn không có *Chơi thử*: người tạo đã biết lời giải. Xoá màn
+  làm ở màn hình Sáng tạo (giữ lâu một màn).
 
 ## Nền tảng
 

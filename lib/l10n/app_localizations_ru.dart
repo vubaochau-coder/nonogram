@@ -1030,6 +1030,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody =>
+      'Уровень будет удалён с телефона без возможности восстановления.';
+
+  @override
   String get createDeleteAction => 'Удалить';
 
   @override
@@ -1073,7 +1077,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createRedo => 'Повторить';
 
   @override
-  String get createDeleteLevel => 'Удалить уровень';
+  String get createCheckAction => 'Проверить';
+
+  @override
+  String get createCheckPassed => 'Решается логикой. Можно делиться!';
+
+  @override
+  String get createGuessCheckTitle => 'Здесь друзьям пришлось бы угадывать';
+
+  @override
+  String get createPinCells => 'Закрепить клетки';
 
   @override
   String get createChecking => 'Проверка уровня';
@@ -1131,6 +1144,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'Выйти без сохранения?';
+
+  @override
+  String get createLeaveBody => 'Несохранённые изменения будут потеряны.';
 
   @override
   String get createLeaveAction => 'Выйти';

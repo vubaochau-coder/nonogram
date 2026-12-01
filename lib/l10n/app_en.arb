@@ -562,6 +562,7 @@
       }
     }
   },
+  "createDeleteBody": "The level is removed from this phone and can't be restored.",
   "createDeleteAction": "Delete",
   "createShareAction": "Share",
   "createPlayAction": "Play",
@@ -576,7 +577,10 @@
   "createToolMove": "Move",
   "createUndo": "Undo",
   "createRedo": "Redo",
-  "createDeleteLevel": "Delete level",
+  "createCheckAction": "Check",
+  "createCheckPassed": "Solvable with logic. Ready to share!",
+  "createGuessCheckTitle": "Friends would have to guess here",
+  "createPinCells": "Pin cells",
   "createChecking": "Checking the level",
   "createCheckingDetail": "Solving with row and column logic",
   "createEmptyCanvas": "Draw something first.",
@@ -627,6 +631,7 @@
   },
   "createCannotPin": "Even with pinned cells, this picture would need guessing. Try making it simpler.",
   "createLeaveTitle": "Leave without saving?",
+  "createLeaveBody": "Your unsaved changes will be lost.",
   "createLeaveAction": "Leave",
   "createNameTitle": "Name your level",
   "createNameDescription": "Friends see this name when they scan the QR code.",

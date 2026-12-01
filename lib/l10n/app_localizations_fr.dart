@@ -1030,6 +1030,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get createDeleteBody =>
+      'Le niveau sera supprimé de ce téléphone et ne pourra pas être récupéré.';
+
+  @override
   String get createDeleteAction => 'Supprimer';
 
   @override
@@ -1073,7 +1077,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createRedo => 'Rétablir';
 
   @override
-  String get createDeleteLevel => 'Supprimer le niveau';
+  String get createCheckAction => 'Vérifier';
+
+  @override
+  String get createCheckPassed => 'Résoluble par logique. Prêt à partager !';
+
+  @override
+  String get createGuessCheckTitle => 'Ici, tes amis devraient deviner';
+
+  @override
+  String get createPinCells => 'Fixer des cases';
 
   @override
   String get createChecking => 'Vérification du niveau';
@@ -1132,6 +1145,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get createLeaveTitle => 'Quitter sans enregistrer ?';
+
+  @override
+  String get createLeaveBody =>
+      'Tes modifications non enregistrées seront perdues.';
 
   @override
   String get createLeaveAction => 'Quitter';
