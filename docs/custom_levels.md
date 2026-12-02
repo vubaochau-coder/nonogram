@@ -154,6 +154,30 @@ trên trang chủ và tab Tôi).
   Màn hình tạo màn không có *Chơi thử*: người tạo đã biết lời giải. Xoá màn
   làm ở màn hình Sáng tạo (giữ lâu một màn).
 
+## Đồng bộ với Pixel Akari
+
+Chốt 2026-12-02: Sáng tạo của hai game dùng **một chuẩn chung**. Bố cục màn
+Sáng tạo và ô màn theo Akari (gọn hơn); hộp thoại, thông báo, màn quét QR,
+màn xem trước khi nhận và chữ theo Nonogram. Phần do luật mỗi game giữ
+riêng: Nonogram có sóng nổi ô và sheet ghim ô khi kiểm tra; Akari tự đặt /
+tỉa số và khoanh ô phải đoán trên lưới. Cùng bảng nằm ở `docs/roadmap.md`
+của Akari (mục "Giao diện đồng bộ với Pixel Nonogram"); đổi chuẩn thì sửa cả
+hai.
+
+| Thành phần | Chuẩn chung | Pixel Nonogram cần đổi | Pixel Akari cần đổi |
+|---|---|---|---|
+| Thẻ Sáng tạo ở trang chủ / tab Tôi | Tiêu đề "Sáng tạo" + mô tả **một dòng ngắn** "Tự vẽ màn và chia sẻ cho bạn bè"; icon riêng của mỗi game | Rút gọn mô tả (`createSubtitle`) | Không |
+| Màn Sáng tạo | Bố cục của Akari: thanh tiêu đề có nút chữ **Quét QR**, tab ngay dưới thanh tiêu đề, nút nổi **Tạo màn mới**. Tab có số: **Của tôi (n)** / **Nhận được (n)**. Danh sách không có dòng ghi chú; trạng thái trống là icon + một câu + câu "Màn tự tạo không nhận thưởng và không tính vào tiến độ màn chính". Có màn mới nhận thì mở sẵn tab Nhận được | Bỏ thẻ lớn Tạo màn mới, hàng Quét QR và các dòng ghi chú; dùng bố cục trên | Thêm số vào tab, câu "không nhận thưởng" ở trạng thái trống, mở sẵn tab Nhận được |
+| Ô màn trong danh sách | Kiểu Akari: hình thu nhỏ, tên, dòng "cỡ · độ khó · tên người tạo", chip trạng thái dòng dưới. Màn của tôi đã kiểm tra có **nút icon QR** ở cuối; màn nhận được không có nút, chạm cả ô để chơi. Giữ lâu để xoá | Đổi nút Chia sẻ tròn thành nút icon QR, bỏ nút Chơi / Chơi lại, thêm độ khó và tên người tạo. Màn nhận được chưa giải **vẫn giấu hình** (ô "?") vì hình là lời giải | Không |
+| Hàng công cụ màn vẽ | **Vẽ / Di chuyển / Xoá hết \| Hoàn tác / Làm lại** | Không | Gộp Ô đen và Đèn thành một nút **Vẽ**: chạm ô trống → ô đen → đèn → xoá; kéo một ngón vẽ liền ô đen, bắt đầu kéo trên ô đen thì xoá; đèn chỉ đặt bằng chạm. Lời nhắc trên lưới viết lại theo cách này |
+| Đang kiểm tra | Khoá Kiểm tra, Lưu nháp, Chia sẻ; hàng công cụ đổi thành thanh tiến trình kèm một dòng mô tả; chạy **ít nhất 0,9 giây**. Chữ trên các nút **giữ nguyên** | Không đổi chữ nút Chia sẻ thành "Đang kiểm tra" (đang bị cắt chữ) | Khoá nút, thanh tiến trình, thời gian tối thiểu |
+| Hộp thoại (đặt tên, xoá, thoát khi chưa lưu) | Chuẩn Nonogram: tiêu đề lớn, câu mô tả, nhãn trên ô, dấu `*` bắt buộc, ô nhập có viền, báo lỗi khi trống, nút Lưu khoá khi chưa có tên, "Nhớ cho lần sau"; xoá có tên màn trong tiêu đề, nút đỏ | Không | Theo chuẩn |
+| Thông báo ngắn | Toast của Nonogram (`toastification`, `ToastUtils`: thẻ có icon và nút đóng), cả app | Không | Thay `SnackBar` bằng toast |
+| Chia sẻ | Hỏi tên **một lần** (lần lưu đầu); sau đó dùng lại, đổi tên bằng chạm tiêu đề màn vẽ. Màn QR giữ như hiện tại | Không | Bỏ việc hỏi tên lại mỗi lần Chia sẻ |
+| Màn quét QR | Chuẩn Nonogram: tiêu đề "Quét QR màn chơi", câu hướng dẫn dài, nút rộng "Chọn ảnh QR từ thư viện", báo không dùng được camera ngay trong khung | Sửa lỗi quét lặp: nhận được màn rồi thì không đọc mã nữa (đang báo "Bạn đã có màn này rồi" ngay lần đầu và mở lại màn xem trước nhiều lần) | Theo chuẩn |
+| Nhận màn | **Màn xem trước** của Nonogram: "<tên> gửi bạn một màn", tên, cỡ, độ khó, bàn chưa lộ lời giải, **Chơi ngay** / **Để sau (đã lưu vào Nhận được)**, ghi chú khi đã có màn này | Không | Thêm màn xem trước thay cho thông báo + chuyển tab |
+| Chữ | Theo Nonogram ("Hoàn tất", "Quét QR màn chơi", "Thoát mà không lưu?"…), mọi ngôn ngữ | Không | Đổi các khoá Sáng tạo trong `lib/l10n/*.arb` |
+
 ## Nền tảng
 
 - `mobile_scanner` dùng bản ML Kit nhúng trong app (mặc định): app nặng thêm
@@ -179,3 +203,5 @@ trên trang chủ và tab Tôi).
 | 4 | Chia sẻ và quét: `qr_flutter`, `mobile_scanner`, `gal`, `image_picker` | ✅ |
 | 5 | Lối vào (trang chủ, tab Tôi), màn hình Sáng tạo, nhận màn, chơi màn tự tạo không cộng thưởng, l10n | ✅ |
 | 6 | Thử trên máy thật (Android, iOS): quét QR có logo, lưu ảnh, quyền | ⬜ |
+| 7 | Sửa lỗi quét lặp (nhận được rồi vẫn đọc mã, màn xem trước báo "đã có" và mở lại nhiều lần); khi kiểm tra không đổi chữ nút Chia sẻ | ⬜ |
+| 8 | Theo [chuẩn chung với Akari](#đồng-bộ-với-pixel-akari): mô tả thẻ trang chủ một dòng, màn Sáng tạo bố cục Akari (nút nổi, Quét QR trên thanh tiêu đề, bỏ ghi chú), ô màn có nút icon QR, độ khó và tên người tạo | ⬜ |
