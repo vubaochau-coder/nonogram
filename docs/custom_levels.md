@@ -203,5 +203,5 @@ hai.
 | 4 | Chia sẻ và quét: `qr_flutter`, `mobile_scanner`, `gal`, `image_picker` | ✅ |
 | 5 | Lối vào (trang chủ, tab Tôi), màn hình Sáng tạo, nhận màn, chơi màn tự tạo không cộng thưởng, l10n | ✅ |
 | 6 | Thử trên máy thật (Android, iOS): quét QR có logo, lưu ảnh, quyền | ⬜ |
-| 7 | Sửa lỗi quét lặp (nhận được rồi vẫn đọc mã, màn xem trước báo "đã có" và mở lại nhiều lần); khi kiểm tra không đổi chữ nút Chia sẻ | ⬜ |
+| 7 | Sửa lỗi quét lặp (nhận được rồi vẫn đọc mã, màn xem trước báo "đã có" và mở lại nhiều lần); khi kiểm tra không đổi chữ nút Chia sẻ | ✅ |
 | 8 | Theo [chuẩn chung với Akari](#đồng-bộ-với-pixel-akari): mô tả thẻ trang chủ một dòng, màn Sáng tạo bố cục Akari (nút nổi, Quét QR trên thanh tiêu đề, bỏ ghi chú), ô màn có nút icon QR, độ khó và tên người tạo | ⬜ |

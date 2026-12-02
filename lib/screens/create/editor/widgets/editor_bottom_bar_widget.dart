@@ -67,8 +67,10 @@ class EditorBottomBarWidget extends StatelessWidget {
               onPressed: checking ? null : onShare,
               style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
               icon: const Icon(LucideIcons.share2, size: 18),
+              // The label stays put while checking: the progress line
+              // above says what is going on, and a longer label gets cut.
               label: Text(
-                checking ? l10n.createChecking : l10n.createShareAction,
+                l10n.createShareAction,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),

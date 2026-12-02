@@ -8,7 +8,10 @@ import 'package:nonogram/engine/custom_level/codec/custom_level_codec.dart';
 
 /// Saves a scanned [code] and opens its preview, or tells the player why
 /// it cannot be played. The scan screen stays open on failure.
-Future<void> receiveLevelCode(
+///
+/// Returns whether the preview opened: the scan screen is then on its way
+/// out and must stop reading codes.
+Future<bool> receiveLevelCode(
   BuildContext context,
   CustomLevelRepository repository,
   String code,
@@ -16,14 +19,18 @@ Future<void> receiveLevelCode(
   final l10n = context.l10n;
   final navigator = Navigator.of(context);
   final result = await repository.receive(code);
-  void open(String id, {bool alreadyHad = false}) => navigator.pushReplacement(
-    ReceivedLevelIntent(entryId: id, alreadyHad: alreadyHad).route(),
-  );
+  bool open(String id, {bool alreadyHad = false}) {
+    navigator.pushReplacement(
+      ReceivedLevelIntent(entryId: id, alreadyHad: alreadyHad).route(),
+    );
+    return true;
+  }
+
   switch (result) {
     case CustomLevelReceived(:final entry):
-      open(entry.id);
+      return open(entry.id);
     case CustomLevelAlreadyReceived(:final entry):
-      open(entry.id, alreadyHad: true);
+      return open(entry.id, alreadyHad: true);
     case CustomLevelIsOwn():
       ToastUtils.info(title: l10n.createScanOwn);
     case CustomLevelInvalid():
@@ -37,4 +44,5 @@ Future<void> receiveLevelCode(
         },
       );
   }
+  return false;
 }

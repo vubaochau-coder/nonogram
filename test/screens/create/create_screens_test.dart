@@ -12,6 +12,7 @@ import 'package:nonogram/l10n/app_localizations.dart';
 import 'package:nonogram/models/custom_level_entry.dart';
 import 'package:nonogram/screens/create/create_hub_screen.dart';
 import 'package:nonogram/screens/create/editor/level_editor_screen.dart';
+import 'package:nonogram/screens/create/receive/receive_level_handler.dart';
 import 'package:nonogram/screens/create/receive/received_level_screen.dart';
 import 'package:nonogram/screens/create/share/share_level_screen.dart';
 import 'package:provider/provider.dart';
@@ -153,5 +154,50 @@ void main() {
     expect(find.text('An gửi bạn một màn'), findsOneWidget);
     expect(find.text('Bạn đã có màn này rồi.'), findsOneWidget);
     expect(find.text('Chơi ngay'), findsOneWidget);
+  });
+  testWidgets('the share button keeps its label while checking', (
+    tester,
+  ) async {
+    await pump(tester, const LevelEditorScreen());
+    final center = tester.getCenter(
+      find.byKey(const ValueKey('editor-canvas')),
+    );
+    for (var r = 0; r < 5; r++) {
+      for (var c = 0; c < 5; c++) {
+        await tester.tapAt(center + Offset(c * 26.0, r * 26.0));
+      }
+    }
+    await tester.pump();
+
+    await tester.tap(find.byKey(const ValueKey('editor-share')));
+    await tester.pump(const Duration(milliseconds: 100));
+    final share = find.byKey(const ValueKey('editor-share'));
+    expect(tester.widget<ButtonStyleButton>(share).onPressed, isNull);
+    expect(
+      find.descendant(of: share, matching: find.text('Chia sẻ')),
+      findsOneWidget,
+    );
+    await tester.pump(const Duration(seconds: 2));
+  });
+
+  testWidgets('a scanned code says whether its preview opened', (tester) async {
+    await pump(tester, const SizedBox());
+    // The navigator outlives the routes the handler replaces.
+    final context = AppNavigator.navigatorKey.currentContext!;
+    final code = CustomLevelCodec.encode(
+      level(catRows, title: 'Mèo của An', author: 'An'),
+    );
+
+    // A new level and one already received both open the preview, so the
+    // scan screen stops reading codes.
+    expect(await receiveLevelCode(context, repository, code), isTrue);
+    await tester.pumpAndSettle();
+    expect(await receiveLevelCode(context, repository, code), isTrue);
+    await tester.pumpAndSettle();
+    expect(find.byType(ReceivedLevelScreen), findsOneWidget);
+
+    // Anything else keeps the scan screen reading.
+    expect(await receiveLevelCode(context, repository, 'hello'), isFalse);
+    await tester.pump(const Duration(seconds: 5));
   });
 }
