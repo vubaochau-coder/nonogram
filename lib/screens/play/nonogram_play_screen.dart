@@ -285,10 +285,10 @@ class _NonogramCompletionView extends StatelessWidget {
           puzzle: puzzle,
           completionDuration: duration,
           onNextLevel: puzzle.isCustom
-              ? () => Navigator.of(context).maybePop()
+              ? () => leaveCustomCompletion(context)
               : () => leaveCompletionToNextLevel(context),
           onDashboard: puzzle.isCustom
-              ? () => Navigator.of(context).popUntil((r) => r.isFirst)
+              ? () => leaveCustomCompletion(context, toHome: true)
               : () => leaveCompletionToDashboard(context),
         ),
       ),

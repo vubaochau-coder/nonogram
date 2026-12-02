@@ -146,8 +146,11 @@ trên trang chủ và tab Tôi).
   lặp lại, nút bị khoá, thanh công cụ thay bằng dòng tiến trình.
 - **Chơi màn tự tạo**: dùng lại màn chơi (`NonogramPlayScreen` với
   `CustomLevelPlay`). Ván dở và lần giải lưu vào kho màn tự tạo; không ghi
-  tiến độ màn chính, không hỏi đánh giá app, không hiện quảng cáo xen kẽ khi
-  rời màn kết quả. Màn kết quả có nút *Về Sáng tạo* thay cho *Màn tiếp*.
+  tiến độ màn chính, không hỏi đánh giá app (lời mời đánh giá chỉ tính màn
+  chính). Rời màn kết quả có thể hiện quảng cáo xen kẽ, dùng chung giới hạn
+  tần suất với màn chính (`leaveCustomCompletion`); người mua gói không quảng
+  cáo thì không hiện. Chia sẻ không gắn quảng cáo để không cản việc lan truyền.
+  Màn kết quả có nút *Về Sáng tạo* thay cho *Màn tiếp*.
   Màn hình tạo màn không có *Chơi thử*: người tạo đã biết lời giải. Xoá màn
   làm ở màn hình Sáng tạo (giữ lâu một màn).
 
