@@ -95,7 +95,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nonogramGuideRuleTitle => 'Regola base: cosa significano i numeri';
 
   @override
-  String get nonogramGuideTitle => 'Come risolvere';
+  String get nonogramGuideTitle => 'Tecniche per risolvere i nonogrammi';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -243,7 +243,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'Ricomincia';
 
   @override
-  String get nonogramTutorialTitle => 'Come si gioca';
+  String get nonogramTutorialTitle => 'Guida per principianti';
 
   @override
   String get nonogramTutorialSkip => 'Salta';

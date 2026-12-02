@@ -94,7 +94,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get nonogramGuideRuleTitle => 'Aturan inti: arti angka-angka';
 
   @override
-  String get nonogramGuideTitle => 'Cara Menyelesaikan';
+  String get nonogramGuideTitle => 'Teknik menyelesaikan Nonogram';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -239,7 +239,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'Ulangi';
 
   @override
-  String get nonogramTutorialTitle => 'Cara bermain';
+  String get nonogramTutorialTitle => 'Panduan pemula';
 
   @override
   String get nonogramTutorialSkip => 'Lewati';

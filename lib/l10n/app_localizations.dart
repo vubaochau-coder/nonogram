@@ -270,7 +270,7 @@ abstract class AppLocalizations {
   /// No description provided for @nonogramGuideTitle.
   ///
   /// In en, this message translates to:
-  /// **'How to Solve'**
+  /// **'Nonogram solving techniques'**
   String get nonogramGuideTitle;
 
   /// No description provided for @nonogramHistoryCompletedOn.
@@ -516,7 +516,7 @@ abstract class AppLocalizations {
   /// No description provided for @nonogramTutorialTitle.
   ///
   /// In en, this message translates to:
-  /// **'How to play'**
+  /// **'Beginner\'s guide'**
   String get nonogramTutorialTitle;
 
   /// No description provided for @nonogramTutorialSkip.

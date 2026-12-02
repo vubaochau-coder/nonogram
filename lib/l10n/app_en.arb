@@ -34,7 +34,7 @@
   "nonogramGuideMethodWallPushingTitle": "2. Pushing off from the walls",
   "nonogramGuideRuleDesc": "Each number represents one continuous block of filled cells in that row or column. If there are multiple numbers, they represent separate blocks, and each block must be separated from the next by at least one empty cell. For example, 3 1 means a block of 3 filled cells, then at least 1 empty cell, then a block of 1 filled cell.",
   "nonogramGuideRuleTitle": "Core rule: what the numbers mean",
-  "nonogramGuideTitle": "How to Solve",
+  "nonogramGuideTitle": "Nonogram solving techniques",
   "nonogramHistoryCompletedOn": "Completed on {date}",
   "@nonogramHistoryCompletedOn": {
     "placeholders": {
@@ -154,7 +154,7 @@
   "nonogramSettingsRestartConfirmMessage": "All cells you have filled or marked will be cleared. Cells with a star (opened by hints or the wand) are kept.",
   "commonClose": "Close",
   "nonogramSettingsRestartConfirm": "Restart",
-  "nonogramTutorialTitle": "How to play",
+  "nonogramTutorialTitle": "Beginner's guide",
   "nonogramTutorialSkip": "Skip",
   "nonogramTutorialWelcomeTitle": "Welcome to Pixel Nonogram!",
   "nonogramTutorialWelcome": "Let's learn the basic rules with a small 5×5 puzzle.",

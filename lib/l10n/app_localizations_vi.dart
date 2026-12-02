@@ -95,7 +95,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Quy luật cốt lõi: ý nghĩa của các con số';
 
   @override
-  String get nonogramGuideTitle => 'Cách Giải Nonogram';
+  String get nonogramGuideTitle => 'Các kỹ thuật giải Nonogram';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -241,7 +241,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'Chơi lại';
 
   @override
-  String get nonogramTutorialTitle => 'Cách chơi';
+  String get nonogramTutorialTitle => 'Hướng dẫn cho người mới';
 
   @override
   String get nonogramTutorialSkip => 'Bỏ qua';

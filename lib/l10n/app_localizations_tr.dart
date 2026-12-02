@@ -95,7 +95,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nonogramGuideRuleTitle => 'Temel kural: sayılar ne anlama gelir';
 
   @override
-  String get nonogramGuideTitle => 'Nasıl çözülür';
+  String get nonogramGuideTitle => 'Nonogram çözme teknikleri';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -241,7 +241,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'Yeniden başlat';
 
   @override
-  String get nonogramTutorialTitle => 'Nasıl oynanır';
+  String get nonogramTutorialTitle => 'Yeni başlayanlar için rehber';
 
   @override
   String get nonogramTutorialSkip => 'Atla';

@@ -92,7 +92,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nonogramGuideRuleTitle => '기본 규칙: 숫자의 의미';
 
   @override
-  String get nonogramGuideTitle => '푸는 방법';
+  String get nonogramGuideTitle => '노노그램 풀이 기법';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -236,7 +236,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => '다시 시작';
 
   @override
-  String get nonogramTutorialTitle => '게임 방법';
+  String get nonogramTutorialTitle => '초보자 가이드';
 
   @override
   String get nonogramTutorialSkip => '건너뛰기';
