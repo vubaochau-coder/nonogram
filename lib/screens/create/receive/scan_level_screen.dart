@@ -36,12 +36,15 @@ class _ScanLevelScreenState extends State<ScanLevelScreen> {
   Future<void> _handle(String? code) async {
     if (_busy || code == null || code.isEmpty) return;
     _busy = true;
-    await receiveLevelCode(
+    final opened = await receiveLevelCode(
       context,
       context.read<CustomLevelRepository>(),
       code,
     );
-    _busy = false;
+    // Once the preview opens, the camera may still see the code while this
+    // screen animates out: reading it again would replace the preview with
+    // an "already received" one, over and over. Stay busy until disposed.
+    if (!opened) _busy = false;
   }
 
   void _onDetect(BarcodeCapture capture) {
