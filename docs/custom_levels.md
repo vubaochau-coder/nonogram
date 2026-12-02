@@ -128,10 +128,14 @@ Code: `lib/data/custom_levels/`, `lib/models/custom_level_entry.dart`.
 Code: `lib/screens/create/` (lối vào: `widgets/create_entry_card_widget.dart`
 trên trang chủ và tab Tôi).
 
-- **Màn hình Sáng tạo** (`create_hub_screen.dart`): nút *Tạo màn mới*, *Quét QR*,
-  hai tab *Của tôi* / *Nhận được*. Có màn mới nhận thì mở sẵn tab *Nhận
-  được*. Bấm màn của tôi để sửa, bấm màn nhận được để chơi; giữ lâu để xoá.
-  Màn nhận được chưa giải hiện ô "?" thay cho hình.
+- **Màn hình Sáng tạo** (`create_hub_screen.dart`, bố cục như Pixel Akari):
+  nút chữ *Quét QR* trên thanh tiêu đề, tab *Của tôi (n)* / *Nhận được (n)*
+  ngay dưới, nút nổi *Tạo màn mới*. Tab trống có icon, câu hướng dẫn và câu
+  "không nhận thưởng"; danh sách không có ghi chú. Có màn mới nhận thì mở
+  sẵn tab *Nhận được*. Mỗi ô màn: hình, tên, dòng "cỡ · độ khó · tên người
+  tạo" (nháp không có độ khó), chip trạng thái; màn của tôi đã kiểm tra có
+  nút icon QR. Bấm màn của tôi để sửa, bấm màn nhận được để chơi; giữ lâu để
+  xoá. Màn nhận được chưa giải hiện ô "?" thay cho hình.
 - **Màn hình tạo màn** (`editor/`): `LevelEditorController` chỉ lưu các ô tô
   (tập hợp toạ độ, kể cả toạ độ âm) và đếm ô theo hàng/cột để biết khung
   hình; `EditorCanvasPainter` chỉ vẽ phần lưới đang hiện trên màn hình. Một
@@ -204,4 +208,4 @@ hai.
 | 5 | Lối vào (trang chủ, tab Tôi), màn hình Sáng tạo, nhận màn, chơi màn tự tạo không cộng thưởng, l10n | ✅ |
 | 6 | Thử trên máy thật (Android, iOS): quét QR có logo, lưu ảnh, quyền | ⬜ |
 | 7 | Sửa lỗi quét lặp (nhận được rồi vẫn đọc mã, màn xem trước báo "đã có" và mở lại nhiều lần); khi kiểm tra không đổi chữ nút Chia sẻ | ✅ |
-| 8 | Theo [chuẩn chung với Akari](#đồng-bộ-với-pixel-akari): mô tả thẻ trang chủ một dòng, màn Sáng tạo bố cục Akari (nút nổi, Quét QR trên thanh tiêu đề, bỏ ghi chú), ô màn có nút icon QR, độ khó và tên người tạo | ⬜ |
+| 8 | Theo [chuẩn chung với Akari](#đồng-bộ-với-pixel-akari): mô tả thẻ trang chủ một dòng, màn Sáng tạo bố cục Akari (nút nổi, Quét QR trên thanh tiêu đề, bỏ ghi chú), ô màn có nút icon QR, độ khó và tên người tạo | ✅ |

@@ -931,11 +931,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get createNewLevel => 'Yeni bölüm';
 
   @override
-  String get createNewLevelHint =>
-      'Bir resim çiz, ipuçları senin için hesaplanır';
-
-  @override
-  String get createScanQr => 'Arkadaşının QR kodunu tara';
+  String get createScanQr => 'QR tara';
 
   @override
   String createTabMine(int count) {
@@ -963,20 +959,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get createStatusSolved => 'Çözüldü';
 
   @override
-  String createFrom(String name) {
-    return '$name gönderdi';
-  }
-
-  @override
   String get createNoRewardsNote =>
       'Oluşturulan bölümler ödül vermez ve bölüm ilerlemesine sayılmaz.';
-
-  @override
-  String get createReceivedNote =>
-      'Resimler sen çözene kadar gizli kalır. Silmek için bir bölüme uzun bas.';
-
-  @override
-  String get createMineNote => 'Silmek için bir bölüme uzun bas.';
 
   @override
   String get createEmptyMine =>
@@ -1000,12 +984,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get createShareAction => 'Paylaş';
-
-  @override
-  String get createPlayAction => 'Oyna';
-
-  @override
-  String get createReplayAction => 'Tekrar oyna';
 
   @override
   String get createEditorNewTitle => 'Yeni bölüm';

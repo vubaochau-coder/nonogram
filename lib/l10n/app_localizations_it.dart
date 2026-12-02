@@ -968,11 +968,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get createNewLevel => 'Nuovo livello';
 
   @override
-  String get createNewLevelHint =>
-      'Disegna un\'immagine, gli indizi vengono calcolati per te';
-
-  @override
-  String get createScanQr => 'Scansiona il QR di un amico';
+  String get createScanQr => 'Scansiona QR';
 
   @override
   String createTabMine(int count) {
@@ -1000,20 +996,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get createStatusSolved => 'Risolto';
 
   @override
-  String createFrom(String name) {
-    return 'Da $name';
-  }
-
-  @override
   String get createNoRewardsNote =>
       'I livelli creati non danno ricompense e non contano per i progressi dei livelli.';
-
-  @override
-  String get createReceivedNote =>
-      'Le immagini restano nascoste finché non le risolvi. Tieni premuto un livello per eliminarlo.';
-
-  @override
-  String get createMineNote => 'Tieni premuto un livello per eliminarlo.';
 
   @override
   String get createEmptyMine =>
@@ -1037,12 +1021,6 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get createShareAction => 'Condividi';
-
-  @override
-  String get createPlayAction => 'Gioca';
-
-  @override
-  String get createReplayAction => 'Rigioca';
 
   @override
   String get createEditorNewTitle => 'Nuovo livello';

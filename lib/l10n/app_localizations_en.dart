@@ -956,17 +956,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTitle => 'Create';
 
   @override
-  String get createSubtitle => 'Design levels and share them with friends';
+  String get createSubtitle =>
+      'Draw your own levels and share them with friends';
 
   @override
   String get createNewLevel => 'New level';
 
   @override
-  String get createNewLevelHint =>
-      'Draw a picture, the clues are worked out for you';
-
-  @override
-  String get createScanQr => 'Scan a friend\'s QR code';
+  String get createScanQr => 'Scan QR';
 
   @override
   String createTabMine(int count) {
@@ -994,20 +991,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createStatusSolved => 'Solved';
 
   @override
-  String createFrom(String name) {
-    return 'From $name';
-  }
-
-  @override
   String get createNoRewardsNote =>
       'Custom levels earn no rewards and don\'t count toward level progress.';
-
-  @override
-  String get createReceivedNote =>
-      'Pictures stay hidden until you solve them. Long-press a level to delete it.';
-
-  @override
-  String get createMineNote => 'Long-press a level to delete it.';
 
   @override
   String get createEmptyMine => 'No levels yet. Tap New level to draw one.';
@@ -1030,12 +1015,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createShareAction => 'Share';
-
-  @override
-  String get createPlayAction => 'Play';
-
-  @override
-  String get createReplayAction => 'Play again';
 
   @override
   String get createEditorNewTitle => 'New level';

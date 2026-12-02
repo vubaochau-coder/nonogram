@@ -1650,7 +1650,7 @@ abstract class AppLocalizations {
   /// No description provided for @createSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Design levels and share them with friends'**
+  /// **'Draw your own levels and share them with friends'**
   String get createSubtitle;
 
   /// No description provided for @createNewLevel.
@@ -1659,16 +1659,10 @@ abstract class AppLocalizations {
   /// **'New level'**
   String get createNewLevel;
 
-  /// No description provided for @createNewLevelHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw a picture, the clues are worked out for you'**
-  String get createNewLevelHint;
-
   /// No description provided for @createScanQr.
   ///
   /// In en, this message translates to:
-  /// **'Scan a friend\'s QR code'**
+  /// **'Scan QR'**
   String get createScanQr;
 
   /// No description provided for @createTabMine.
@@ -1713,29 +1707,11 @@ abstract class AppLocalizations {
   /// **'Solved'**
   String get createStatusSolved;
 
-  /// No description provided for @createFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'From {name}'**
-  String createFrom(String name);
-
   /// No description provided for @createNoRewardsNote.
   ///
   /// In en, this message translates to:
   /// **'Custom levels earn no rewards and don\'t count toward level progress.'**
   String get createNoRewardsNote;
-
-  /// No description provided for @createReceivedNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Pictures stay hidden until you solve them. Long-press a level to delete it.'**
-  String get createReceivedNote;
-
-  /// No description provided for @createMineNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Long-press a level to delete it.'**
-  String get createMineNote;
 
   /// No description provided for @createEmptyMine.
   ///
@@ -1772,18 +1748,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share'**
   String get createShareAction;
-
-  /// No description provided for @createPlayAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Play'**
-  String get createPlayAction;
-
-  /// No description provided for @createReplayAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Play again'**
-  String get createReplayAction;
 
   /// No description provided for @createEditorNewTitle.
   ///

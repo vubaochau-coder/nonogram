@@ -933,11 +933,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get createNewLevel => 'Level baru';
 
   @override
-  String get createNewLevelHint =>
-      'Gambar sebuah gambar, petunjuk dihitung otomatis';
-
-  @override
-  String get createScanQr => 'Pindai kode QR teman';
+  String get createScanQr => 'Pindai QR';
 
   @override
   String createTabMine(int count) {
@@ -965,20 +961,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get createStatusSolved => 'Selesai';
 
   @override
-  String createFrom(String name) {
-    return 'Dari $name';
-  }
-
-  @override
   String get createNoRewardsNote =>
       'Level buatan tidak memberi hadiah dan tidak dihitung dalam progres level.';
-
-  @override
-  String get createReceivedNote =>
-      'Gambar tetap tersembunyi sampai kamu menyelesaikannya. Tekan lama sebuah level untuk menghapusnya.';
-
-  @override
-  String get createMineNote => 'Tekan lama sebuah level untuk menghapusnya.';
 
   @override
   String get createEmptyMine =>
@@ -1002,12 +986,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get createShareAction => 'Bagikan';
-
-  @override
-  String get createPlayAction => 'Main';
-
-  @override
-  String get createReplayAction => 'Main lagi';
 
   @override
   String get createEditorNewTitle => 'Level baru';

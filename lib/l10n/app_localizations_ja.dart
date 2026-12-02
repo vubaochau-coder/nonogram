@@ -908,10 +908,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get createNewLevel => '新しいレベル';
 
   @override
-  String get createNewLevelHint => '絵を描くとヒントは自動で計算されます';
-
-  @override
-  String get createScanQr => '友だちのQRコードを読み取る';
+  String get createScanQr => 'QRを読み取る';
 
   @override
   String createTabMine(int count) {
@@ -939,18 +936,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get createStatusSolved => 'クリア';
 
   @override
-  String createFrom(String name) {
-    return '$nameから';
-  }
-
-  @override
   String get createNoRewardsNote => '作ったレベルでは報酬はもらえず、レベルの進行にも数えられません。';
-
-  @override
-  String get createReceivedNote => 'クリアするまで絵は隠れています。レベルを長押しすると削除できます。';
-
-  @override
-  String get createMineNote => 'レベルを長押しすると削除できます。';
 
   @override
   String get createEmptyMine => 'まだレベルがありません。「新しいレベル」をタップして描いてみよう。';
@@ -971,12 +957,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get createShareAction => 'シェア';
-
-  @override
-  String get createPlayAction => 'プレイ';
-
-  @override
-  String get createReplayAction => 'もう一度プレイ';
 
   @override
   String get createEditorNewTitle => '新しいレベル';

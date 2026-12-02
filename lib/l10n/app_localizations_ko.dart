@@ -910,10 +910,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get createNewLevel => '새 레벨';
 
   @override
-  String get createNewLevelHint => '그림을 그리면 힌트는 자동으로 계산돼요';
-
-  @override
-  String get createScanQr => '친구의 QR 코드 스캔';
+  String get createScanQr => 'QR 스캔';
 
   @override
   String createTabMine(int count) {
@@ -941,18 +938,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get createStatusSolved => '완료';
 
   @override
-  String createFrom(String name) {
-    return '$name 님이 보냄';
-  }
-
-  @override
   String get createNoRewardsNote => '직접 만든 레벨은 보상이 없고 레벨 진행도에도 포함되지 않아요.';
-
-  @override
-  String get createReceivedNote => '풀기 전까지 그림은 숨겨져 있어요. 레벨을 길게 누르면 삭제할 수 있어요.';
-
-  @override
-  String get createMineNote => '레벨을 길게 누르면 삭제할 수 있어요.';
 
   @override
   String get createEmptyMine => '아직 레벨이 없어요. 새 레벨을 눌러 그려 보세요.';
@@ -973,12 +959,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get createShareAction => '공유';
-
-  @override
-  String get createPlayAction => '플레이';
-
-  @override
-  String get createReplayAction => '다시 플레이';
 
   @override
   String get createEditorNewTitle => '새 레벨';

@@ -7,24 +7,30 @@ import 'package:nonogram/widgets/nonogram_pixel_art.dart';
 
 import '../create_colors.dart';
 
-/// One custom level in the Create lists.
+/// One custom level in the Create lists, as Pixel Akari's tiles: the
+/// picture, the name, a details line and the status, with a QR button on a
+/// level of mine that can be shared.
 ///
 /// The picture of a received level stays hidden ("?") until it is solved.
 class CreateLevelTileWidget extends StatelessWidget {
   const CreateLevelTileWidget({
     super.key,
     required this.entry,
-    required this.subtitle,
+    required this.details,
     required this.onTap,
     required this.onLongPress,
-    this.trailing,
+    this.onShare,
   });
 
   final CustomLevelEntry entry;
-  final String subtitle;
+
+  /// "size · difficulty · author".
+  final String details;
   final VoidCallback onTap;
   final VoidCallback onLongPress;
-  final Widget? trailing;
+
+  /// Opens the QR code; no button when null.
+  final VoidCallback? onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +51,13 @@ class CreateLevelTileWidget extends StatelessWidget {
               _Thumbnail(entry: entry),
               const SizedBox(width: 12),
               Expanded(child: _texts(context)),
-              ?trailing,
+              if (onShare != null)
+                IconButton(
+                  key: ValueKey('create-share-${entry.id}'),
+                  tooltip: context.l10n.createShareAction,
+                  onPressed: onShare,
+                  icon: const Icon(LucideIcons.qrCode),
+                ),
             ],
           ),
         ),
@@ -63,21 +75,17 @@ class CreateLevelTileWidget extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: context.titleSmall.copyWith(fontWeight: FontWeight.w800),
         ),
-        const SizedBox(height: 4),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            _StatusChip(status: entry.status),
-            Text(
-              subtitle,
-              style: context.bodySmall.copyWith(
-                color: context.color.onSurfaceVariant,
-              ),
-            ),
-          ],
+        const SizedBox(height: 2),
+        Text(
+          details,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: context.bodySmall.copyWith(
+            color: context.color.onSurfaceVariant,
+          ),
         ),
+        const SizedBox(height: 6),
+        _StatusChip(status: entry.status),
       ],
     );
   }
@@ -198,35 +206,6 @@ class _StatusChip extends StatelessWidget {
           fontWeight: FontWeight.w800,
         ),
       ),
-    );
-  }
-}
-
-/// Round play button at the end of a received level.
-class CreatePlayButton extends StatelessWidget {
-  const CreatePlayButton({
-    super.key,
-    required this.onPressed,
-    this.replay = false,
-  });
-
-  final VoidCallback onPressed;
-  final bool replay;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    if (replay) {
-      return IconButton(
-        tooltip: l10n.createReplayAction,
-        onPressed: onPressed,
-        icon: const Icon(LucideIcons.rotateCcw),
-      );
-    }
-    return IconButton.filled(
-      tooltip: l10n.createPlayAction,
-      onPressed: onPressed,
-      icon: const Icon(LucideIcons.play, size: 18),
     );
   }
 }
