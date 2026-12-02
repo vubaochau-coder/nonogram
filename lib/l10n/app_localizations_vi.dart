@@ -923,16 +923,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createTitle => 'Sáng tạo';
 
   @override
-  String get createSubtitle => 'Thiết kế màn chơi và chia sẻ với bạn bè';
+  String get createSubtitle => 'Tự vẽ màn và chia sẻ cho bạn bè';
 
   @override
   String get createNewLevel => 'Tạo màn mới';
 
   @override
-  String get createNewLevelHint => 'Vẽ hình, app tự tính gợi ý';
-
-  @override
-  String get createScanQr => 'Quét QR màn của bạn bè';
+  String get createScanQr => 'Quét QR';
 
   @override
   String createTabMine(int count) {
@@ -960,20 +957,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createStatusSolved => 'Đã giải';
 
   @override
-  String createFrom(String name) {
-    return 'Từ $name';
-  }
-
-  @override
   String get createNoRewardsNote =>
       'Màn tự tạo không nhận thưởng và không tính vào tiến độ màn chính.';
-
-  @override
-  String get createReceivedNote =>
-      'Hình được giấu cho tới khi bạn giải xong. Giữ lâu một màn để xoá.';
-
-  @override
-  String get createMineNote => 'Giữ lâu một màn để xoá.';
 
   @override
   String get createEmptyMine => 'Chưa có màn nào. Bấm Tạo màn mới để vẽ.';
@@ -996,12 +981,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get createShareAction => 'Chia sẻ';
-
-  @override
-  String get createPlayAction => 'Chơi';
-
-  @override
-  String get createReplayAction => 'Chơi lại';
 
   @override
   String get createEditorNewTitle => 'Màn mới';

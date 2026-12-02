@@ -969,11 +969,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createNewLevel => 'Новый уровень';
 
   @override
-  String get createNewLevelHint =>
-      'Нарисуйте картинку, подсказки посчитаются сами';
-
-  @override
-  String get createScanQr => 'Сканировать QR-код друга';
+  String get createScanQr => 'Сканировать QR';
 
   @override
   String createTabMine(int count) {
@@ -1001,20 +997,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createStatusSolved => 'Решён';
 
   @override
-  String createFrom(String name) {
-    return 'От $name';
-  }
-
-  @override
   String get createNoRewardsNote =>
       'Созданные уровни не дают наград и не учитываются в прогрессе уровней.';
-
-  @override
-  String get createReceivedNote =>
-      'Картинка скрыта, пока вы не решите уровень. Удерживайте уровень, чтобы удалить его.';
-
-  @override
-  String get createMineNote => 'Удерживайте уровень, чтобы удалить его.';
 
   @override
   String get createEmptyMine =>
@@ -1038,12 +1022,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get createShareAction => 'Поделиться';
-
-  @override
-  String get createPlayAction => 'Играть';
-
-  @override
-  String get createReplayAction => 'Сыграть снова';
 
   @override
   String get createEditorNewTitle => 'Новый уровень';

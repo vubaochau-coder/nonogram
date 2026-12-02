@@ -928,10 +928,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get createNewLevel => 'ด่านใหม่';
 
   @override
-  String get createNewLevelHint => 'วาดภาพ แล้วตัวเลขคำใบ้จะคำนวณให้เอง';
-
-  @override
-  String get createScanQr => 'สแกน QR ของเพื่อน';
+  String get createScanQr => 'สแกน QR';
 
   @override
   String createTabMine(int count) {
@@ -959,20 +956,8 @@ class AppLocalizationsTh extends AppLocalizations {
   String get createStatusSolved => 'ไขแล้ว';
 
   @override
-  String createFrom(String name) {
-    return 'จาก $name';
-  }
-
-  @override
   String get createNoRewardsNote =>
       'ด่านที่สร้างเองไม่ได้รับรางวัลและไม่นับรวมในความคืบหน้าของด่าน';
-
-  @override
-  String get createReceivedNote =>
-      'ภาพจะถูกซ่อนไว้จนกว่าคุณจะไขสำเร็จ กดค้างที่ด่านเพื่อลบ';
-
-  @override
-  String get createMineNote => 'กดค้างที่ด่านเพื่อลบ';
 
   @override
   String get createEmptyMine => 'ยังไม่มีด่าน แตะด่านใหม่เพื่อเริ่มวาด';
@@ -994,12 +979,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get createShareAction => 'แชร์';
-
-  @override
-  String get createPlayAction => 'เล่น';
-
-  @override
-  String get createReplayAction => 'เล่นอีกครั้ง';
 
   @override
   String get createEditorNewTitle => 'ด่านใหม่';

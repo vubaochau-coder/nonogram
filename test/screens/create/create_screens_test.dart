@@ -74,7 +74,8 @@ void main() {
     // Something new arrived: the hub opens on "Nhận được".
     expect(find.text('Mèo của An'), findsOneWidget);
     expect(find.text('Mới'), findsOneWidget);
-    expect(find.textContaining('Từ An'), findsOneWidget);
+    // Size, difficulty and the sender, as on Pixel Akari's tiles.
+    expect(find.textContaining(RegExp(r'Độ khó \d+/10 · An$')), findsOneWidget);
 
     await tester.tap(find.text('Của tôi (2)'));
     await tester.pumpAndSettle();
@@ -84,6 +85,21 @@ void main() {
     // Only the checked level can be shared.
     expect(find.byTooltip('Chia sẻ'), findsOneWidget);
     expect(received.status, CustomLevelStatus.unplayed);
+  });
+
+  testWidgets('an empty hub says what to do and that there are no rewards', (
+    tester,
+  ) async {
+    await pump(tester, const CreateHubScreen());
+    expect(find.text('Của tôi (0)'), findsOneWidget);
+    expect(find.text('Nhận được (0)'), findsOneWidget);
+    expect(
+      find.text('Chưa có màn nào. Bấm Tạo màn mới để vẽ.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('không nhận thưởng'), findsOneWidget);
+    expect(find.byKey(const ValueKey('create-new-level')), findsOneWidget);
+    expect(find.byKey(const ValueKey('create-scan')), findsOneWidget);
   });
 
   testWidgets('editor saves a drawing as a named draft', (tester) async {

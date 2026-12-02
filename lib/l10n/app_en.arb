@@ -516,10 +516,9 @@
   "nonogramFinaleComingSoonDesc": "More puzzles will arrive in upcoming app updates. Update the app when a new version is out to keep playing.",
   "nonogramFinaleViewCollection": "View collection",
   "createTitle": "Create",
-  "createSubtitle": "Design levels and share them with friends",
+  "createSubtitle": "Draw your own levels and share them with friends",
   "createNewLevel": "New level",
-  "createNewLevelHint": "Draw a picture, the clues are worked out for you",
-  "createScanQr": "Scan a friend's QR code",
+  "createScanQr": "Scan QR",
   "createTabMine": "Mine ({count})",
   "@createTabMine": {
     "placeholders": {
@@ -541,17 +540,7 @@
   "createStatusNew": "New",
   "createStatusPlaying": "In progress",
   "createStatusSolved": "Solved",
-  "createFrom": "From {name}",
-  "@createFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "createNoRewardsNote": "Custom levels earn no rewards and don't count toward level progress.",
-  "createReceivedNote": "Pictures stay hidden until you solve them. Long-press a level to delete it.",
-  "createMineNote": "Long-press a level to delete it.",
   "createEmptyMine": "No levels yet. Tap New level to draw one.",
   "createEmptyReceived": "Nothing yet. Scan a friend's QR code to play their level.",
   "createDeleteTitle": "Delete \"{title}\"?",
@@ -565,8 +554,6 @@
   "createDeleteBody": "The level is removed from this phone and can't be restored.",
   "createDeleteAction": "Delete",
   "createShareAction": "Share",
-  "createPlayAction": "Play",
-  "createReplayAction": "Play again",
   "createEditorNewTitle": "New level",
   "createShrinkHint": "The level shrinks to fit your picture when saved.",
   "createHideHint": "Hide tip",

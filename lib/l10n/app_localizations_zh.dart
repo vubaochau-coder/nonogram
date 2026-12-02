@@ -882,10 +882,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createNewLevel => '新关卡';
 
   @override
-  String get createNewLevelHint => '画出图案，提示数字自动生成';
-
-  @override
-  String get createScanQr => '扫描好友的二维码';
+  String get createScanQr => '扫描二维码';
 
   @override
   String createTabMine(int count) {
@@ -913,18 +910,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createStatusSolved => '已解开';
 
   @override
-  String createFrom(String name) {
-    return '来自 $name';
-  }
-
-  @override
   String get createNoRewardsNote => '自制关卡没有奖励，也不计入关卡进度。';
-
-  @override
-  String get createReceivedNote => '解开之前图案会一直隐藏。长按关卡可删除。';
-
-  @override
-  String get createMineNote => '长按关卡可删除。';
 
   @override
   String get createEmptyMine => '还没有关卡。点击“新关卡”开始绘制。';
@@ -945,12 +931,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get createShareAction => '分享';
-
-  @override
-  String get createPlayAction => '开始';
-
-  @override
-  String get createReplayAction => '再玩一次';
 
   @override
   String get createEditorNewTitle => '新关卡';
@@ -2054,10 +2034,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get createNewLevel => '新關卡';
 
   @override
-  String get createNewLevelHint => '畫出圖案，提示數字自動產生';
-
-  @override
-  String get createScanQr => '掃描好友的 QR 碼';
+  String get createScanQr => '掃描 QR 碼';
 
   @override
   String createTabMine(int count) {
@@ -2085,18 +2062,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get createStatusSolved => '已解開';
 
   @override
-  String createFrom(String name) {
-    return '來自 $name';
-  }
-
-  @override
   String get createNoRewardsNote => '自製關卡沒有獎勵，也不計入關卡進度。';
-
-  @override
-  String get createReceivedNote => '解開之前圖案會一直隱藏。長按關卡可刪除。';
-
-  @override
-  String get createMineNote => '長按關卡可刪除。';
 
   @override
   String get createEmptyMine => '還沒有關卡。點選「新關卡」開始繪製。';
@@ -2117,12 +2083,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get createShareAction => '分享';
-
-  @override
-  String get createPlayAction => '開始';
-
-  @override
-  String get createReplayAction => '再玩一次';
 
   @override
   String get createEditorNewTitle => '新關卡';
