@@ -1064,7 +1064,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get createToolPen => 'Zeichnen';
 
   @override
-  String get createToolEraser => 'Radieren';
+  String get createClearAll => 'Alles löschen';
 
   @override
   String get createToolMove => 'Verschieben';

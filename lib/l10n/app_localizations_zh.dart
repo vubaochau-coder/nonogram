@@ -971,7 +971,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createToolPen => '画笔';
 
   @override
-  String get createToolEraser => '橡皮';
+  String get createClearAll => '全部清除';
 
   @override
   String get createToolMove => '移动';
@@ -2143,7 +2143,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get createToolPen => '畫筆';
 
   @override
-  String get createToolEraser => '橡皮擦';
+  String get createClearAll => '全部清除';
 
   @override
   String get createToolMove => '移動';

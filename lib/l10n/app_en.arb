@@ -573,7 +573,7 @@
   "createDraftSaved": "Draft saved",
   "createSaveDraft": "Save draft",
   "createToolPen": "Draw",
-  "createToolEraser": "Erase",
+  "createClearAll": "Clear all",
   "createToolMove": "Move",
   "createUndo": "Undo",
   "createRedo": "Redo",

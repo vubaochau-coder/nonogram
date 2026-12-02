@@ -283,7 +283,7 @@
   "createDraftSaved": "Brouillon enregistré",
   "createSaveDraft": "Enregistrer le brouillon",
   "createToolPen": "Dessiner",
-  "createToolEraser": "Effacer",
+  "createClearAll": "Tout effacer",
   "createToolMove": "Déplacer",
   "createUndo": "Annuler",
   "createRedo": "Rétablir",

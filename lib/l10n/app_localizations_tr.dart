@@ -1026,7 +1026,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get createToolPen => 'Çiz';
 
   @override
-  String get createToolEraser => 'Sil';
+  String get createClearAll => 'Tümünü sil';
 
   @override
   String get createToolMove => 'Taşı';

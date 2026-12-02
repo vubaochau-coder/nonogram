@@ -283,7 +283,7 @@
   "createDraftSaved": "下書きを保存しました",
   "createSaveDraft": "下書き保存",
   "createToolPen": "描く",
-  "createToolEraser": "消す",
+  "createClearAll": "すべて消す",
   "createToolMove": "移動",
   "createUndo": "元に戻す",
   "createRedo": "やり直す",

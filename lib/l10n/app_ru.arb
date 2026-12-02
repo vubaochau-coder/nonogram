@@ -283,7 +283,7 @@
   "createDraftSaved": "Черновик сохранён",
   "createSaveDraft": "Сохранить черновик",
   "createToolPen": "Рисовать",
-  "createToolEraser": "Стирать",
+  "createClearAll": "Стереть всё",
   "createToolMove": "Двигать",
   "createUndo": "Отменить",
   "createRedo": "Повторить",

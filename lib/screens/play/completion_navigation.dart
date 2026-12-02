@@ -34,6 +34,19 @@ Future<void> _onLeaveCompletion(BuildContext context) async {
   await ads.onLevelCompleteExit();
 }
 
+/// Leaves the completion screen of a custom level, back to Create (or to
+/// the home screen with [toHome]). An interstitial may show first, with the
+/// same frequency cap as campaign levels; no rating prompt, which counts
+/// campaign levels only.
+Future<void> leaveCustomCompletion(
+  BuildContext context, {
+  bool toHome = false,
+}) async {
+  final navigator = Navigator.of(context);
+  await context.ads.onLevelCompleteExit();
+  toHome ? navigator.popUntil((r) => r.isFirst) : navigator.maybePop();
+}
+
 /// Back to the dashboard from the completion screen.
 Future<void> leaveCompletionToDashboard(BuildContext context) async {
   final navigator = Navigator.of(context);

@@ -328,7 +328,7 @@
   "createDraftSaved": "Đã lưu nháp",
   "createSaveDraft": "Lưu nháp",
   "createToolPen": "Bút",
-  "createToolEraser": "Tẩy",
+  "createClearAll": "Xoá hết",
   "createToolMove": "Di chuyển",
   "createUndo": "Hoàn tác",
   "createRedo": "Làm lại",

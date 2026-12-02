@@ -999,7 +999,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get createToolPen => '그리기';
 
   @override
-  String get createToolEraser => '지우기';
+  String get createClearAll => '모두 지우기';
 
   @override
   String get createToolMove => '이동';

@@ -283,7 +283,7 @@
   "createDraftSaved": "Rascunho salvo",
   "createSaveDraft": "Salvar rascunho",
   "createToolPen": "Desenhar",
-  "createToolEraser": "Apagar",
+  "createClearAll": "Apagar tudo",
   "createToolMove": "Mover",
   "createUndo": "Desfazer",
   "createRedo": "Refazer",

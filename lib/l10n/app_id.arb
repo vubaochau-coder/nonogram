@@ -283,7 +283,7 @@
   "createDraftSaved": "Draf tersimpan",
   "createSaveDraft": "Simpan draf",
   "createToolPen": "Gambar",
-  "createToolEraser": "Hapus",
+  "createClearAll": "Hapus semua",
   "createToolMove": "Geser",
   "createUndo": "Urungkan",
   "createRedo": "Ulangi",

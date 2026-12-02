@@ -1821,11 +1821,11 @@ abstract class AppLocalizations {
   /// **'Draw'**
   String get createToolPen;
 
-  /// No description provided for @createToolEraser.
+  /// No description provided for @createClearAll.
   ///
   /// In en, this message translates to:
-  /// **'Erase'**
-  String get createToolEraser;
+  /// **'Clear all'**
+  String get createClearAll;
 
   /// No description provided for @createToolMove.
   ///

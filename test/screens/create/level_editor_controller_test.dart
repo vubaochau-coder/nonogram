@@ -33,7 +33,6 @@ void main() {
 
   test('erasing shrinks the bounds', () {
     stroke([(row: 0, col: 0), (row: 0, col: 9)]);
-    controller.tool = EditorTool.eraser;
     stroke([(row: 0, col: 9), (row: 0, col: 5)]);
     expect(controller.bounds, (top: 0, left: 0, bottom: 0, right: 4));
     stroke([(row: 0, col: 0), (row: 0, col: 4)]);
@@ -68,7 +67,6 @@ void main() {
 
   test('undo and redo work stroke by stroke', () {
     stroke([(row: 0, col: 0), (row: 0, col: 2)]);
-    controller.tool = EditorTool.eraser;
     stroke([(row: 0, col: 1)]);
     expect(controller.filled, hasLength(2));
 
@@ -106,12 +104,35 @@ void main() {
     expect(controller.toCanvas((row: 2, col: 0)), (row: 12, col: 20));
   });
 
-  test('erasing a pinned cell removes the pin', () {
+  test('erasing a pinned cell removes the pin, undo brings it back', () {
     stroke([(row: 0, col: 0), (row: 0, col: 1)]);
     controller.setPins([(row: 0, col: 1)]);
-    controller.tool = EditorTool.eraser;
     stroke([(row: 0, col: 1)]);
     expect(controller.pinned, isEmpty);
+    controller.undo();
+    expect(controller.pinned, {(row: 0, col: 1)});
+  });
+
+  test('clearAll clears everything as one undoable step', () {
+    stroke([(row: 0, col: 0), (row: 0, col: 3)]);
+    stroke([(row: 2, col: 0), (row: 2, col: 2)]);
+    controller.setPins([(row: 2, col: 1)]);
+    controller.clearAll();
+    expect(controller.isEmpty, isTrue);
+    expect(controller.bounds, isNull);
+    expect(controller.pinned, isEmpty);
+
+    controller.undo();
+    expect(controller.filled, hasLength(7));
+    expect(controller.pinned, {(row: 2, col: 1)});
+    controller.redo();
+    expect(controller.isEmpty, isTrue);
+  });
+
+  test('clearAll on an empty drawing records nothing', () {
+    controller.clearAll();
+    expect(controller.canUndo, isFalse);
+    expect(controller.isDirty, isFalse);
   });
 
   test('starts from a saved level, unchanged until edited', () {

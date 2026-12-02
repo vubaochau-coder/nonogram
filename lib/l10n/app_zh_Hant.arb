@@ -283,7 +283,7 @@
   "createDraftSaved": "草稿已儲存",
   "createSaveDraft": "儲存草稿",
   "createToolPen": "畫筆",
-  "createToolEraser": "橡皮擦",
+  "createClearAll": "全部清除",
   "createToolMove": "移動",
   "createUndo": "復原",
   "createRedo": "重做",

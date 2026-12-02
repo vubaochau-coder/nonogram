@@ -1063,7 +1063,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get createToolPen => 'Desenhar';
 
   @override
-  String get createToolEraser => 'Apagar';
+  String get createClearAll => 'Apagar tudo';
 
   @override
   String get createToolMove => 'Mover';
