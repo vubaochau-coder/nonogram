@@ -92,7 +92,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nonogramGuideRuleTitle => '基本规则：数字的含义';
 
   @override
-  String get nonogramGuideTitle => '解题技巧';
+  String get nonogramGuideTitle => '数织解题技巧';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -236,7 +236,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => '重新开始';
 
   @override
-  String get nonogramTutorialTitle => '玩法说明';
+  String get nonogramTutorialTitle => '新手指南';
 
   @override
   String get nonogramTutorialSkip => '跳过';
@@ -1262,7 +1262,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nonogramGuideRuleTitle => '基本規則：數字的含義';
 
   @override
-  String get nonogramGuideTitle => '解題技巧';
+  String get nonogramGuideTitle => '數織解題技巧';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -1406,7 +1406,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get nonogramSettingsRestartConfirm => '重新開始';
 
   @override
-  String get nonogramTutorialTitle => '玩法說明';
+  String get nonogramTutorialTitle => '新手指南';
 
   @override
   String get nonogramTutorialSkip => '略過';

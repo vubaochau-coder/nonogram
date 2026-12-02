@@ -96,7 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nonogramGuideRuleTitle => 'Core rule: what the numbers mean';
 
   @override
-  String get nonogramGuideTitle => 'How to Solve';
+  String get nonogramGuideTitle => 'Nonogram solving techniques';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -241,7 +241,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'Restart';
 
   @override
-  String get nonogramTutorialTitle => 'How to play';
+  String get nonogramTutorialTitle => 'Beginner\'s guide';
 
   @override
   String get nonogramTutorialSkip => 'Skip';

@@ -95,7 +95,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get nonogramGuideRuleTitle => 'กติกาหลัก: ตัวเลขหมายถึงอะไร';
 
   @override
-  String get nonogramGuideTitle => 'วิธีแก้ปริศนา';
+  String get nonogramGuideTitle => 'เทคนิคการไขโนโนแกรม';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -240,7 +240,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'เริ่มใหม่';
 
   @override
-  String get nonogramTutorialTitle => 'วิธีเล่น';
+  String get nonogramTutorialTitle => 'คู่มือสำหรับมือใหม่';
 
   @override
   String get nonogramTutorialSkip => 'ข้าม';

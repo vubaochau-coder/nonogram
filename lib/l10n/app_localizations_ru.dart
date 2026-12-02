@@ -95,7 +95,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nonogramGuideRuleTitle => 'Главное правило: что значат числа';
 
   @override
-  String get nonogramGuideTitle => 'Как решать';
+  String get nonogramGuideTitle => 'Приёмы решения нонограмм';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -240,7 +240,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'Заново';
 
   @override
-  String get nonogramTutorialTitle => 'Как играть';
+  String get nonogramTutorialTitle => 'Руководство для новичков';
 
   @override
   String get nonogramTutorialSkip => 'Пропустить';

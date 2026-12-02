@@ -92,7 +92,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nonogramGuideRuleTitle => '基本ルール：数字の意味';
 
   @override
-  String get nonogramGuideTitle => '解き方';
+  String get nonogramGuideTitle => 'ノノグラムの解き方テクニック';
 
   @override
   String nonogramHistoryCompletedOn(String date) {
@@ -236,7 +236,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nonogramSettingsRestartConfirm => 'やり直す';
 
   @override
-  String get nonogramTutorialTitle => '遊び方';
+  String get nonogramTutorialTitle => '初心者ガイド';
 
   @override
   String get nonogramTutorialSkip => 'スキップ';
