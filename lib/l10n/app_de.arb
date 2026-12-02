@@ -283,7 +283,7 @@
   "createDraftSaved": "Entwurf gespeichert",
   "createSaveDraft": "Entwurf speichern",
   "createToolPen": "Zeichnen",
-  "createToolEraser": "Radieren",
+  "createClearAll": "Alles löschen",
   "createToolMove": "Verschieben",
   "createUndo": "Rückgängig",
   "createRedo": "Wiederholen",

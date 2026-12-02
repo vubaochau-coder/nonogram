@@ -283,7 +283,7 @@
   "createDraftSaved": "Taslak kaydedildi",
   "createSaveDraft": "Taslağı kaydet",
   "createToolPen": "Çiz",
-  "createToolEraser": "Sil",
+  "createClearAll": "Tümünü sil",
   "createToolMove": "Taşı",
   "createUndo": "Geri al",
   "createRedo": "Yinele",

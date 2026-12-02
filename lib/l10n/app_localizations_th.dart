@@ -1020,7 +1020,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get createToolPen => 'วาด';
 
   @override
-  String get createToolEraser => 'ลบ';
+  String get createClearAll => 'ลบทั้งหมด';
 
   @override
   String get createToolMove => 'เลื่อน';

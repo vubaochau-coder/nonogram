@@ -283,7 +283,7 @@
   "createDraftSaved": "บันทึกฉบับร่างแล้ว",
   "createSaveDraft": "บันทึกฉบับร่าง",
   "createToolPen": "วาด",
-  "createToolEraser": "ลบ",
+  "createClearAll": "ลบทั้งหมด",
   "createToolMove": "เลื่อน",
   "createUndo": "เลิกทำ",
   "createRedo": "ทำซ้ำ",

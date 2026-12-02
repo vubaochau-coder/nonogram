@@ -1023,7 +1023,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createToolPen => 'Bút';
 
   @override
-  String get createToolEraser => 'Tẩy';
+  String get createClearAll => 'Xoá hết';
 
   @override
   String get createToolMove => 'Di chuyển';

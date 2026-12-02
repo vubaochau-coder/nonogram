@@ -283,7 +283,7 @@
   "createDraftSaved": "임시 저장했어요",
   "createSaveDraft": "임시 저장",
   "createToolPen": "그리기",
-  "createToolEraser": "지우기",
+  "createClearAll": "모두 지우기",
   "createToolMove": "이동",
   "createUndo": "실행 취소",
   "createRedo": "다시 실행",

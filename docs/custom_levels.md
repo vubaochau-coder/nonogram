@@ -135,9 +135,10 @@ trên trang chủ và tab Tôi).
 - **Màn hình tạo màn** (`editor/`): `LevelEditorController` chỉ lưu các ô tô
   (tập hợp toạ độ, kể cả toạ độ âm) và đếm ô theo hàng/cột để biết khung
   hình; `EditorCanvasPainter` chỉ vẽ phần lưới đang hiện trên màn hình. Một
-  ngón: vẽ / tẩy / kéo (bàn tay) theo công cụ; với bút, nét bắt đầu từ ô
-  đã tô sẽ xoá (chạm ô đã tô là xoá ô đó); hai ngón: luôn kéo và phóng to.
-  Hoàn tác theo từng nét (tối đa 200). Thanh công cụ ở trên, *Lưu nháp* /
+  ngón: vẽ hoặc kéo (bàn tay) theo công cụ; với bút, nét bắt đầu từ ô đã
+  tô sẽ xoá (chạm ô đã tô là xoá ô đó); hai ngón: luôn kéo và phóng to.
+  Nút cục tẩy là **Xoá hết**: xoá cả hình trong một bước, Hoàn tác một lần
+  là lấy lại (kể cả ô ghim). Hoàn tác theo từng nét (tối đa 200). Thanh công cụ ở trên, *Lưu nháp* /
   *Chia sẻ* ở dưới cùng.
 - **Kiểm tra khi Chia sẻ**: chạy `checkLevelForSharing` trong isolate
   (`compute`), hiện ít nhất 0,9 giây. Trong lúc đó: sóng nổi ô giống hiệu ứng

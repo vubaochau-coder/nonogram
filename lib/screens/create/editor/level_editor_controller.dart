@@ -4,8 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:nonogram/engine/custom_level/custom_level.dart';
 import 'package:nonogram/engine/custom_level/custom_level_crop.dart';
 
-/// What a one-finger drag does on the editor canvas.
-enum EditorTool { pen, eraser, move }
+/// What a one-finger drag does on the editor canvas. Erasing needs no tool
+/// of its own: a pen stroke that starts on a filled cell erases, and
+/// [LevelEditorController.clearAll] clears everything.
+enum EditorTool { pen, move }
 
 /// Bounding box of the drawing, in canvas cells (inclusive).
 typedef CanvasBounds = ({int top, int left, int bottom, int right});
@@ -75,9 +77,7 @@ class LevelEditorController extends ChangeNotifier {
   /// clears it, dragging from one clears the cells it crosses.
   void beginStroke(CellPosition cell) {
     if (_tool == EditorTool.move) return;
-    _stroke = _Stroke(
-      erasing: _tool == EditorTool.eraser || _filled.contains(cell),
-    );
+    _stroke = _Stroke(erasing: _filled.contains(cell));
     _paint(cell);
   }
 
@@ -104,6 +104,7 @@ class LevelEditorController extends ChangeNotifier {
     final stroke = _undo.removeLast();
     stroke.added.forEach(_remove);
     stroke.removed.forEach(_add);
+    _pinned.addAll(stroke.removedPins);
     _redo.add(stroke);
     _changed();
   }
@@ -115,6 +116,17 @@ class LevelEditorController extends ChangeNotifier {
     stroke.added.forEach(_add);
     _undo.add(stroke);
     _changed();
+  }
+
+  /// Clears the whole drawing as one step, so a single undo brings it back
+  /// (pins included).
+  void clearAll() {
+    if (_filled.isEmpty) return;
+    _stroke = _Stroke(erasing: true);
+    for (final cell in _filled.toList()) {
+      _paint(cell);
+    }
+    endStroke();
   }
 
   /// Replaces the pins (canvas coordinates), e.g. with suggested ones.
@@ -158,6 +170,7 @@ class LevelEditorController extends ChangeNotifier {
       stroke.removed.remove(cell) || stroke.added.add(cell);
       _changed();
     } else if (stroke.erasing && _filled.contains(cell)) {
+      if (_pinned.contains(cell)) stroke.removedPins.add(cell);
       _remove(cell);
       stroke.added.remove(cell) || stroke.removed.add(cell);
       _changed();
@@ -216,6 +229,9 @@ class _Stroke {
   final bool erasing;
   final Set<CellPosition> added = {};
   final Set<CellPosition> removed = {};
+
+  /// Pins lost with the [removed] cells, restored by undo.
+  final Set<CellPosition> removedPins = {};
 
   bool get isEmpty => added.isEmpty && removed.isEmpty;
 }

@@ -111,8 +111,13 @@ class _Tools extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             tool(EditorTool.pen, LucideIcons.pencil, l10n.createToolPen),
-            tool(EditorTool.eraser, LucideIcons.eraser, l10n.createToolEraser),
             tool(EditorTool.move, LucideIcons.hand, l10n.createToolMove),
+            IconButton(
+              key: const ValueKey('editor-clear'),
+              tooltip: l10n.createClearAll,
+              onPressed: controller.isEmpty ? null : controller.clearAll,
+              icon: const Icon(LucideIcons.eraser),
+            ),
             SizedBox(
               height: 28,
               child: VerticalDivider(color: context.color.outlineVariant),

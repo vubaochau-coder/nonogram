@@ -1065,7 +1065,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createToolPen => 'Рисовать';
 
   @override
-  String get createToolEraser => 'Стирать';
+  String get createClearAll => 'Стереть всё';
 
   @override
   String get createToolMove => 'Двигать';

@@ -1029,7 +1029,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get createToolPen => 'Gambar';
 
   @override
-  String get createToolEraser => 'Hapus';
+  String get createClearAll => 'Hapus semua';
 
   @override
   String get createToolMove => 'Geser';

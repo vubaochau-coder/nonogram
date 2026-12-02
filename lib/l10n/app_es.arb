@@ -283,7 +283,7 @@
   "createDraftSaved": "Borrador guardado",
   "createSaveDraft": "Guardar borrador",
   "createToolPen": "Dibujar",
-  "createToolEraser": "Borrar",
+  "createClearAll": "Borrar todo",
   "createToolMove": "Mover",
   "createUndo": "Deshacer",
   "createRedo": "Rehacer",

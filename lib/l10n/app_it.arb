@@ -283,7 +283,7 @@
   "createDraftSaved": "Bozza salvata",
   "createSaveDraft": "Salva bozza",
   "createToolPen": "Disegna",
-  "createToolEraser": "Cancella",
+  "createClearAll": "Cancella tutto",
   "createToolMove": "Sposta",
   "createUndo": "Annulla",
   "createRedo": "Ripeti",

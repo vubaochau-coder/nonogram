@@ -997,7 +997,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get createToolPen => '描く';
 
   @override
-  String get createToolEraser => '消す';
+  String get createClearAll => 'すべて消す';
 
   @override
   String get createToolMove => '移動';
