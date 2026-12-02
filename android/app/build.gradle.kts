@@ -85,6 +85,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            // Bundle native debug symbols into the AAB so Play Console
+            // (Android vitals) can symbolicate native crash and ANR stack traces.
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
         }
     }
 }
