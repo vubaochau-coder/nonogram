@@ -531,6 +531,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLicenses => '许可';
 
   @override
+  String get meMoreGames => 'chauvb.dev 的更多游戏';
+
+  @override
   String get licensesTitle => '许可';
 
   @override
@@ -1680,6 +1683,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsLicenses => '授權';
+
+  @override
+  String get meMoreGames => 'chauvb.dev 的更多遊戲';
 
   @override
   String get licensesTitle => '授權';

@@ -260,6 +260,7 @@
   "nonogramPlayHintNothingToFill": "Every square that should be filled already is. Check for extra filled squares.",
   "settingsSound": "Sound",
   "settingsLicenses": "Licenses",
+  "meMoreGames": "More games by chauvb.dev",
   "licensesTitle": "Licenses",
   "licensesLevelArtHeading": "Puzzles",
   "licensesLevelArtIntro": "The puzzles come from these sources. Icon sets were scaled down, converted to black and white and edited so every puzzle can be solved; the nonogram collections are used as they are.",

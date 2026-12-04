@@ -6,6 +6,7 @@ import 'package:nonogram/core/app_route_intent.dart';
 import 'package:nonogram/core/app_sounds.dart';
 import 'package:nonogram/core/app_theme_mode.dart';
 import 'package:nonogram/core/context_ext.dart';
+import 'package:nonogram/core/link_opener.dart';
 import 'package:nonogram/premium/premium_card.dart';
 import 'package:nonogram/premium/premium_controller.dart';
 import 'package:nonogram/screens/licenses/app_licenses_screen.dart';
@@ -19,7 +20,8 @@ import 'package:provider/provider.dart';
 
 /// Tab "Tôi": gói không quảng cáo, cài đặt (giao diện, ngôn ngữ, âm thanh),
 /// trợ giúp (cách chơi, kỹ thuật giải) và các mục khác (quyền riêng tư quảng
-/// cáo, giấy phép; công cụ tester ở bản dev).
+/// cáo, game khác của chauvb.dev trên Google Play, giấy phép; công cụ tester
+/// ở bản dev).
 class MeScreen extends StatelessWidget {
   const MeScreen({super.key});
 
@@ -168,6 +170,17 @@ class MeScreen extends StatelessWidget {
                         label: l10n.settingsAdPrivacy,
                         onTap: () => context.ads.showPrivacyOptions(),
                       ),
+                    _Tile(
+                      key: const ValueKey('me-more-games'),
+                      icon: LucideIcons.gamepad2,
+                      color: const Color(0xFF5B5BD6),
+                      label: l10n.meMoreGames,
+                      trailing: const Icon(LucideIcons.externalLink, size: 18),
+                      onTap: () =>
+                          (_maybe<LinkOpener>(context) ?? openExternalLink)(
+                            moreGamesUri,
+                          ),
+                    ),
                     _Tile(
                       key: const ValueKey('me-licenses'),
                       icon: LucideIcons.scale,

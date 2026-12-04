@@ -549,6 +549,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLicenses => '라이선스';
 
   @override
+  String get meMoreGames => 'chauvb.dev의 다른 게임';
+
+  @override
   String get licensesTitle => '라이선스';
 
   @override
