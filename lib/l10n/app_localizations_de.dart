@@ -1060,6 +1060,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String get createCheckAction => 'Prüfen';
 
   @override
+  String get createGuideAction => 'Anleitung';
+
+  @override
+  String get createGuidePenTitle => 'Zeichnen';
+
+  @override
+  String get createGuidePenBody =>
+      'Tippe oder ziehe, um Felder zu füllen. Beginnst du auf einem gefüllten Feld, löschst du die überstrichenen Felder.';
+
+  @override
+  String get createGuideMoveTitle => 'Verschieben';
+
+  @override
+  String get createGuideMoveBody =>
+      'Wähle die Hand und ziehe mit einem Finger, um die Fläche zu verschieben. Mit zwei Fingern geht das immer; zum Zoomen zusammenziehen.';
+
+  @override
+  String get createGuideEditTitle => 'Löschen und Rückgängig';
+
+  @override
+  String get createGuideEditBody =>
+      'Der Radierer löscht das ganze Bild in einem Schritt. Rückgängig holt Striche einzeln zurück, auch nach dem Löschen; Wiederholen geht wieder vor.';
+
+  @override
+  String get createGuideNameTitle => 'Levelname';
+
+  @override
+  String get createGuideNameBody =>
+      'Tippe auf den Namen, um den Levelnamen und deinen Namen festzulegen oder zu ändern.';
+
+  @override
+  String get createGuideCheckTitle => 'Prüfen';
+
+  @override
+  String get createGuideCheckBody =>
+      'Löst das Level mit Zeilen- und Spaltenlogik. Felder, die geraten werden müssten, bekommen einen gelben Rahmen: gib einige vor oder ändere das Bild.';
+
+  @override
+  String get createGuideSaveTitle => 'Speichern und teilen';
+
+  @override
+  String get createGuideSaveBody =>
+      'Speichere einen Entwurf, um später weiterzuzeichnen. Teilen prüft und speichert das Level und erstellt einen QR-Code für Freunde. Das Level schrumpft beim Speichern auf dein Bild.';
+
+  @override
   String get createCheckPassed => 'Mit Logik lösbar. Bereit zum Teilen!';
 
   @override

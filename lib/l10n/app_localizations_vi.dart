@@ -1020,6 +1020,51 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createCheckAction => 'Kiểm tra';
 
   @override
+  String get createGuideAction => 'Hướng dẫn';
+
+  @override
+  String get createGuidePenTitle => 'Bút';
+
+  @override
+  String get createGuidePenBody =>
+      'Chạm hoặc kéo để tô ô. Bắt đầu kéo từ một ô đã tô thì các ô đi qua sẽ được xoá.';
+
+  @override
+  String get createGuideMoveTitle => 'Di chuyển';
+
+  @override
+  String get createGuideMoveBody =>
+      'Chọn bàn tay rồi kéo một ngón để dời lưới vẽ. Lúc nào cũng có thể kéo bằng hai ngón; chụm hoặc mở hai ngón để thu phóng.';
+
+  @override
+  String get createGuideEditTitle => 'Xoá hết, hoàn tác';
+
+  @override
+  String get createGuideEditBody =>
+      'Cục tẩy xoá cả hình trong một bước. Hoàn tác lấy lại từng nét, kể cả sau khi xoá hết; Làm lại để đi tiếp.';
+
+  @override
+  String get createGuideNameTitle => 'Tên màn';
+
+  @override
+  String get createGuideNameBody =>
+      'Chạm vào tên để đặt hoặc đổi tên màn và tên của bạn.';
+
+  @override
+  String get createGuideCheckTitle => 'Kiểm tra';
+
+  @override
+  String get createGuideCheckBody =>
+      'Thử giải màn bằng suy luận hàng/cột. Ô nào bạn bè phải đoán sẽ có viền vàng: ghim sẵn vài ô hoặc sửa lại hình.';
+
+  @override
+  String get createGuideSaveTitle => 'Lưu và chia sẻ';
+
+  @override
+  String get createGuideSaveBody =>
+      'Lưu nháp để vẽ tiếp lúc khác. Chia sẻ sẽ kiểm tra, lưu rồi tạo mã QR cho bạn bè quét. Màn tự co vừa hình khi lưu.';
+
+  @override
   String get createCheckPassed => 'Giải được bằng suy luận. Sẵn sàng chia sẻ!';
 
   @override

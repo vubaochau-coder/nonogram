@@ -3,6 +3,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:nonogram/core/app_theme.dart';
 import 'package:nonogram/core/context_ext.dart';
 
+import '../editor_guide.dart';
 import '../level_editor_controller.dart';
 
 /// Bottom of the level editor: the drawing tools above "Save draft" /
@@ -13,12 +14,16 @@ class EditorBottomBarWidget extends StatelessWidget {
     super.key,
     required this.controller,
     required this.checking,
+    required this.guide,
     required this.onSaveDraft,
     required this.onShare,
   });
 
   final LevelEditorController controller;
   final bool checking;
+
+  /// Keys the editor guide points at.
+  final EditorGuide guide;
   final VoidCallback onSaveDraft;
   final VoidCallback onShare;
 
@@ -31,7 +36,7 @@ class EditorBottomBarWidget extends StatelessWidget {
           height: 64,
           child: checking
               ? const _CheckingStatus()
-              : _Tools(controller: controller),
+              : _Tools(controller: controller, guide: guide),
         ),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -53,6 +58,7 @@ class EditorBottomBarWidget extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
+            key: guide.saveDraft,
             child: OutlinedButton(
               key: const ValueKey('editor-save-draft'),
               onPressed: checking ? null : onSaveDraft,
@@ -62,6 +68,7 @@ class EditorBottomBarWidget extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
+            key: guide.share,
             child: FilledButton.icon(
               key: const ValueKey('editor-share'),
               onPressed: checking ? null : onShare,
@@ -83,9 +90,10 @@ class EditorBottomBarWidget extends StatelessWidget {
 }
 
 class _Tools extends StatelessWidget {
-  const _Tools({required this.controller});
+  const _Tools({required this.controller, required this.guide});
 
   final LevelEditorController controller;
+  final EditorGuide guide;
 
   @override
   Widget build(BuildContext context) {
@@ -95,17 +103,23 @@ class _Tools extends StatelessWidget {
       builder: (context, _) {
         Widget tool(EditorTool tool, IconData icon, String label) {
           final selected = controller.tool == tool;
-          return IconButton(
-            key: ValueKey('editor-tool-${tool.name}'),
-            tooltip: label,
-            isSelected: selected,
-            onPressed: () => controller.tool = tool,
-            style: IconButton.styleFrom(
-              minimumSize: const Size(56, 46),
-              backgroundColor: selected ? context.color.primary : null,
-              foregroundColor: selected ? context.color.onPrimary : null,
+          return KeyedSubtree(
+            key: switch (tool) {
+              EditorTool.pen => guide.pen,
+              EditorTool.move => guide.move,
+            },
+            child: IconButton(
+              key: ValueKey('editor-tool-${tool.name}'),
+              tooltip: label,
+              isSelected: selected,
+              onPressed: () => controller.tool = tool,
+              style: IconButton.styleFrom(
+                minimumSize: const Size(56, 46),
+                backgroundColor: selected ? context.color.primary : null,
+                foregroundColor: selected ? context.color.onPrimary : null,
+              ),
+              icon: Icon(icon),
             ),
-            icon: Icon(icon),
           );
         }
 
@@ -115,7 +129,7 @@ class _Tools extends StatelessWidget {
             tool(EditorTool.pen, LucideIcons.pencil, l10n.createToolPen),
             tool(EditorTool.move, LucideIcons.hand, l10n.createToolMove),
             IconButton(
-              key: const ValueKey('editor-clear'),
+              key: guide.clear,
               tooltip: l10n.createClearAll,
               onPressed: controller.isEmpty ? null : controller.clearAll,
               icon: const Icon(LucideIcons.eraser),
@@ -125,13 +139,13 @@ class _Tools extends StatelessWidget {
               child: VerticalDivider(color: context.color.outlineVariant),
             ),
             IconButton(
-              key: const ValueKey('editor-undo'),
+              key: guide.undo,
               tooltip: l10n.createUndo,
               onPressed: controller.canUndo ? controller.undo : null,
               icon: const Icon(LucideIcons.undo2),
             ),
             IconButton(
-              key: const ValueKey('editor-redo'),
+              key: guide.redo,
               tooltip: l10n.createRedo,
               onPressed: controller.canRedo ? controller.redo : null,
               icon: const Icon(LucideIcons.redo2),

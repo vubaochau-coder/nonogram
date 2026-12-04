@@ -17,7 +17,7 @@ import 'package:nonogram/models/nonogram_interaction_mode.dart';
 import 'package:nonogram/engine/model/nonogram_puzzle.dart';
 import 'package:nonogram/screens/play/bloc/nonogram_play_bloc.dart';
 import 'package:nonogram/screens/play/bloc/nonogram_play_event.dart';
-import 'package:nonogram/screens/play/coach/nonogram_play_coach.dart';
+import 'package:nonogram/screens/coach/coach_tour_overlay.dart';
 import 'package:nonogram/screens/play/layout/nonogram_board_layout.dart';
 import 'package:nonogram/screens/play/nonogram_play_screen.dart';
 import 'package:nonogram/screens/play/nonogram_transformation_controller_provider.dart';
@@ -333,7 +333,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nonogram-controls-guide')));
     await tester.pumpAndSettle();
 
-    final card = find.byKey(const ValueKey('nonogram-coach-card'));
+    final card = find.byKey(const ValueKey('coach-card'));
     void expectBeside(Finder target) {
       final c = tester.getRect(card);
       final t = tester.getRect(target);
@@ -351,7 +351,7 @@ void main() {
       expect(tester.takeException(), isNull);
       final target = buttons[step];
       if (target != null) expectBeside(target.first);
-      await tester.tap(find.byKey(const ValueKey('nonogram-coach-next')));
+      await tester.tap(find.byKey(const ValueKey('coach-next')));
       await tester.pumpAndSettle();
     }
     expect(card, findsNothing);
@@ -606,21 +606,21 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.byType(NonogramPlayCoachOverlay), findsOneWidget);
+    expect(find.byType(CoachTourOverlay), findsOneWidget);
     expect(find.text('Hint'), findsOneWidget);
     expect(find.text('1/7'), findsOneWidget);
     expect(prefs.playCoachSeen, isTrue);
     expect(prefs.scrollTipSeen, isTrue);
 
     // Lớp phủ chặn thao tác bên dưới: chạm = sang bước tiếp.
-    await tester.tap(find.byKey(const ValueKey('nonogram-coach-next')));
+    await tester.tap(find.byKey(const ValueKey('coach-next')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('2/7'), findsOneWidget);
     expect(find.text('Magic wand'), findsWidgets);
 
-    await tester.tap(find.byKey(const ValueKey('nonogram-coach-skip')));
+    await tester.tap(find.byKey(const ValueKey('coach-skip')));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byType(NonogramPlayCoachOverlay), findsNothing);
+    expect(find.byType(CoachTourOverlay), findsNothing);
     expect(_filledCount(tester), 0);
   });
 
@@ -631,7 +631,7 @@ void main() {
     );
     await _pumpPlay(tester, phone, onboarding: prefs);
     await tester.pump(const Duration(seconds: 1));
-    expect(find.byType(NonogramPlayCoachOverlay), findsNothing);
+    expect(find.byType(CoachTourOverlay), findsNothing);
   });
 
   testWidgets('settings can replay the controls guide', (tester) async {
@@ -645,12 +645,12 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nonogram-controls-guide')));
     await tester.pumpAndSettle();
 
-    expect(find.byType(NonogramPlayCoachOverlay), findsOneWidget);
+    expect(find.byType(CoachTourOverlay), findsOneWidget);
     for (var i = 0; i < 7; i++) {
-      await tester.tap(find.byKey(const ValueKey('nonogram-coach-next')));
+      await tester.tap(find.byKey(const ValueKey('coach-next')));
       await tester.pump(const Duration(milliseconds: 300));
     }
-    expect(find.byType(NonogramPlayCoachOverlay), findsNothing);
+    expect(find.byType(CoachTourOverlay), findsNothing);
   });
 
   group('drag tip', () {
@@ -832,7 +832,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nonogram-controls-guide')));
     await tester.pumpAndSettle();
     for (var i = 0; i < 3; i++) {
-      await tester.tap(find.byKey(const ValueKey('nonogram-coach-next')));
+      await tester.tap(find.byKey(const ValueKey('coach-next')));
       await tester.pump(const Duration(milliseconds: 300));
     }
     expect(find.text('4/7'), findsOneWidget);

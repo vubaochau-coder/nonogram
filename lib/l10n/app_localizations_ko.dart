@@ -997,6 +997,50 @@ class AppLocalizationsKo extends AppLocalizations {
   String get createCheckAction => '확인';
 
   @override
+  String get createGuideAction => '도움말';
+
+  @override
+  String get createGuidePenTitle => '그리기';
+
+  @override
+  String get createGuidePenBody =>
+      '탭하거나 드래그해서 칸을 칠해요. 칠한 칸에서 드래그를 시작하면 지나간 칸이 지워져요.';
+
+  @override
+  String get createGuideMoveTitle => '이동';
+
+  @override
+  String get createGuideMoveBody =>
+      '손 아이콘을 고르고 한 손가락으로 드래그하면 캔버스가 움직여요. 두 손가락으로는 언제든 움직일 수 있고, 오므리거나 벌려 확대·축소해요.';
+
+  @override
+  String get createGuideEditTitle => '지우기와 실행 취소';
+
+  @override
+  String get createGuideEditBody =>
+      '지우개는 그림 전체를 한 번에 지워요. 실행 취소로 한 획씩 되돌릴 수 있어요(모두 지운 뒤에도). 다시 실행으로 앞으로 가요.';
+
+  @override
+  String get createGuideNameTitle => '레벨 이름';
+
+  @override
+  String get createGuideNameBody => '이름을 탭해서 레벨 이름과 내 이름을 정하거나 바꿔요.';
+
+  @override
+  String get createGuideCheckTitle => '확인';
+
+  @override
+  String get createGuideCheckBody =>
+      '행과 열 추리로 레벨을 풀어 봐요. 친구가 추측해야 하는 칸은 노란 테두리로 표시돼요. 몇 칸을 고정하거나 그림을 고쳐요.';
+
+  @override
+  String get createGuideSaveTitle => '저장과 공유';
+
+  @override
+  String get createGuideSaveBody =>
+      '임시 저장하면 나중에 이어서 그릴 수 있어요. 공유는 확인하고 저장한 뒤 친구가 스캔할 QR 코드를 만들어요. 저장하면 레벨이 그림 크기에 맞게 줄어요.';
+
+  @override
   String get createCheckPassed => '추리로 풀 수 있어요. 공유할 준비가 됐어요!';
 
   @override

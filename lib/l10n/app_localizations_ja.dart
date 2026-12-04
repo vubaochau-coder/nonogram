@@ -995,6 +995,50 @@ class AppLocalizationsJa extends AppLocalizations {
   String get createCheckAction => 'チェック';
 
   @override
+  String get createGuideAction => 'ガイド';
+
+  @override
+  String get createGuidePenTitle => '描く';
+
+  @override
+  String get createGuidePenBody =>
+      'タップまたはドラッグでマスを塗ります。塗ったマスからドラッグを始めると、なぞったマスを消します。';
+
+  @override
+  String get createGuideMoveTitle => '移動';
+
+  @override
+  String get createGuideMoveBody =>
+      '手のアイコンを選んで1本指でドラッグするとキャンバスが動きます。2本指ならいつでも移動でき、ピンチで拡大・縮小します。';
+
+  @override
+  String get createGuideEditTitle => '消す・元に戻す';
+
+  @override
+  String get createGuideEditBody =>
+      '消しゴムで絵をまとめて消せます。元に戻すで1画ずつ戻せます（すべて消した後も）。やり直すで進めます。';
+
+  @override
+  String get createGuideNameTitle => 'レベル名';
+
+  @override
+  String get createGuideNameBody => '名前をタップすると、レベル名とあなたの名前を設定・変更できます。';
+
+  @override
+  String get createGuideCheckTitle => 'チェック';
+
+  @override
+  String get createGuideCheckBody =>
+      '行と列の推理でレベルを解きます。友だちが推測しないといけないマスは黄色の枠で表示されます。いくつか固定するか、絵を直しましょう。';
+
+  @override
+  String get createGuideSaveTitle => '保存とシェア';
+
+  @override
+  String get createGuideSaveBody =>
+      '下書き保存で後から続きを描けます。シェアはチェックして保存し、友だちが読み取るQRコードを作ります。保存するとレベルは絵に合わせて小さくなります。';
+
+  @override
   String get createCheckPassed => '推理だけで解けます。シェアできます！';
 
   @override

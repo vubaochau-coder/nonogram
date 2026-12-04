@@ -1022,6 +1022,51 @@ class AppLocalizationsTr extends AppLocalizations {
   String get createCheckAction => 'Kontrol et';
 
   @override
+  String get createGuideAction => 'Rehber';
+
+  @override
+  String get createGuidePenTitle => 'Çiz';
+
+  @override
+  String get createGuidePenBody =>
+      'Kareleri doldurmak için dokun ya da sürükle. Dolu bir kareden sürüklemeye başlarsan geçtiğin kareler silinir.';
+
+  @override
+  String get createGuideMoveTitle => 'Taşı';
+
+  @override
+  String get createGuideMoveBody =>
+      'Eli seç ve tuvali taşımak için tek parmakla sürükle. İki parmakla her zaman taşıyabilirsin; yakınlaştırmak için parmaklarını aç ya da kapat.';
+
+  @override
+  String get createGuideEditTitle => 'Sil ve geri al';
+
+  @override
+  String get createGuideEditBody =>
+      'Silgi tüm çizimi tek adımda siler. Geri al, çizgileri tek tek geri getirir, tümünü sildikten sonra bile; Yinele yeniden ileri gider.';
+
+  @override
+  String get createGuideNameTitle => 'Bölüm adı';
+
+  @override
+  String get createGuideNameBody =>
+      'Bölüm adını ve kendi adını belirlemek ya da değiştirmek için ada dokun.';
+
+  @override
+  String get createGuideCheckTitle => 'Kontrol et';
+
+  @override
+  String get createGuideCheckBody =>
+      'Bölümü satır ve sütun mantığıyla çözer. Arkadaşlarının tahmin etmesi gereken kareler sarı çerçeveyle gösterilir: birkaçını sabitle ya da çizimi değiştir.';
+
+  @override
+  String get createGuideSaveTitle => 'Kaydet ve paylaş';
+
+  @override
+  String get createGuideSaveBody =>
+      'Sonra devam etmek için taslağı kaydet. Paylaş, bölümü kontrol edip kaydeder ve arkadaşların için bir QR kod oluşturur. Kaydederken bölüm çizimine göre küçülür.';
+
+  @override
   String get createCheckPassed => 'Mantıkla çözülebiliyor. Paylaşmaya hazır!';
 
   @override

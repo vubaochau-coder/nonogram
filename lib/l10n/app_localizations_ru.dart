@@ -1061,6 +1061,51 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createCheckAction => 'Проверить';
 
   @override
+  String get createGuideAction => 'Подсказки';
+
+  @override
+  String get createGuidePenTitle => 'Рисовать';
+
+  @override
+  String get createGuidePenBody =>
+      'Нажмите или проведите, чтобы закрасить клетки. Если начать с закрашенной клетки, пройденные клетки сотрутся.';
+
+  @override
+  String get createGuideMoveTitle => 'Двигать';
+
+  @override
+  String get createGuideMoveBody =>
+      'Выберите руку и ведите одним пальцем, чтобы сдвинуть холст. Двумя пальцами двигать можно всегда; сведите их, чтобы изменить масштаб.';
+
+  @override
+  String get createGuideEditTitle => 'Стереть и отменить';
+
+  @override
+  String get createGuideEditBody =>
+      'Ластик стирает весь рисунок за один шаг. «Отменить» возвращает штрихи по одному, даже после стирания; «Повторить» идёт вперёд.';
+
+  @override
+  String get createGuideNameTitle => 'Название уровня';
+
+  @override
+  String get createGuideNameBody =>
+      'Нажмите на название, чтобы задать или изменить название уровня и своё имя.';
+
+  @override
+  String get createGuideCheckTitle => 'Проверить';
+
+  @override
+  String get createGuideCheckBody =>
+      'Решает уровень логикой строк и столбцов. Клетки, которые друзьям пришлось бы угадывать, обводятся жёлтым: закрепите несколько или измените рисунок.';
+
+  @override
+  String get createGuideSaveTitle => 'Сохранить и поделиться';
+
+  @override
+  String get createGuideSaveBody =>
+      'Сохраните черновик, чтобы дорисовать позже. «Поделиться» проверит и сохранит уровень и создаст QR-код для друзей. При сохранении уровень сожмётся до рисунка.';
+
+  @override
   String get createCheckPassed => 'Решается логикой. Можно делиться!';
 
   @override

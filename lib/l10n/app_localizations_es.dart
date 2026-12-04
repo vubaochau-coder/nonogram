@@ -1060,6 +1060,51 @@ class AppLocalizationsEs extends AppLocalizations {
   String get createCheckAction => 'Comprobar';
 
   @override
+  String get createGuideAction => 'Guía';
+
+  @override
+  String get createGuidePenTitle => 'Dibujar';
+
+  @override
+  String get createGuidePenBody =>
+      'Toca o arrastra para rellenar casillas. Si empiezas a arrastrar sobre una casilla rellena, borras las que recorres.';
+
+  @override
+  String get createGuideMoveTitle => 'Mover';
+
+  @override
+  String get createGuideMoveBody =>
+      'Elige la mano y arrastra con un dedo para mover el lienzo. Con dos dedos siempre se mueve; pellizca para hacer zoom.';
+
+  @override
+  String get createGuideEditTitle => 'Borrar y deshacer';
+
+  @override
+  String get createGuideEditBody =>
+      'La goma borra todo el dibujo de una vez. Deshacer recupera los trazos uno a uno, incluso después de borrar todo; Rehacer vuelve a avanzar.';
+
+  @override
+  String get createGuideNameTitle => 'Nombre del nivel';
+
+  @override
+  String get createGuideNameBody =>
+      'Toca el nombre para poner o cambiar el nombre del nivel y el tuyo.';
+
+  @override
+  String get createGuideCheckTitle => 'Comprobar';
+
+  @override
+  String get createGuideCheckBody =>
+      'Resuelve el nivel con lógica de filas y columnas. Las casillas que tus amigos tendrían que adivinar se marcan en amarillo: fija algunas o cambia el dibujo.';
+
+  @override
+  String get createGuideSaveTitle => 'Guardar y compartir';
+
+  @override
+  String get createGuideSaveBody =>
+      'Guarda un borrador para seguir dibujando luego. Compartir comprueba el nivel, lo guarda y crea un código QR para tus amigos. El nivel se ajusta a tu dibujo al guardarlo.';
+
+  @override
   String get createCheckPassed =>
       'Se resuelve con lógica. ¡Listo para compartir!';
 

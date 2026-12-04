@@ -1059,6 +1059,51 @@ class AppLocalizationsPt extends AppLocalizations {
   String get createCheckAction => 'Verificar';
 
   @override
+  String get createGuideAction => 'Guia';
+
+  @override
+  String get createGuidePenTitle => 'Desenhar';
+
+  @override
+  String get createGuidePenBody =>
+      'Toque ou arraste para preencher casas. Se começar a arrastar numa casa preenchida, apaga as casas por onde passar.';
+
+  @override
+  String get createGuideMoveTitle => 'Mover';
+
+  @override
+  String get createGuideMoveBody =>
+      'Escolha a mão e arraste com um dedo para mover a tela. Com dois dedos sempre dá para mover; pince para dar zoom.';
+
+  @override
+  String get createGuideEditTitle => 'Apagar e desfazer';
+
+  @override
+  String get createGuideEditBody =>
+      'A borracha apaga o desenho inteiro de uma vez. Desfazer traz os traços de volta um a um, mesmo depois de apagar tudo; Refazer avança de novo.';
+
+  @override
+  String get createGuideNameTitle => 'Nome do nível';
+
+  @override
+  String get createGuideNameBody =>
+      'Toque no nome para definir ou mudar o nome do nível e o seu.';
+
+  @override
+  String get createGuideCheckTitle => 'Verificar';
+
+  @override
+  String get createGuideCheckBody =>
+      'Resolve o nível com lógica de linhas e colunas. As casas que seus amigos teriam de chutar ganham contorno amarelo: fixe algumas ou mude o desenho.';
+
+  @override
+  String get createGuideSaveTitle => 'Salvar e compartilhar';
+
+  @override
+  String get createGuideSaveBody =>
+      'Salve um rascunho para continuar depois. Compartilhar verifica o nível, salva e cria um código QR para seus amigos. Ao salvar, o nível se ajusta ao desenho.';
+
+  @override
   String get createCheckPassed =>
       'Dá para resolver com lógica. Pronto para compartilhar!';
 

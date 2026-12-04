@@ -1054,6 +1054,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createCheckAction => 'Check';
 
   @override
+  String get createGuideAction => 'Guide';
+
+  @override
+  String get createGuidePenTitle => 'Draw';
+
+  @override
+  String get createGuidePenBody =>
+      'Tap or drag to fill cells. Start a drag on a filled cell to erase the cells you pass over.';
+
+  @override
+  String get createGuideMoveTitle => 'Move';
+
+  @override
+  String get createGuideMoveBody =>
+      'Pick the hand, then drag with one finger to move the canvas. Two fingers always move it; pinch to zoom.';
+
+  @override
+  String get createGuideEditTitle => 'Clear, undo, redo';
+
+  @override
+  String get createGuideEditBody =>
+      'The eraser clears the whole picture in one step. Undo brings strokes back one at a time, even after clearing; Redo goes forward again.';
+
+  @override
+  String get createGuideNameTitle => 'Level name';
+
+  @override
+  String get createGuideNameBody =>
+      'Tap the name to set or change the level name and your name.';
+
+  @override
+  String get createGuideCheckTitle => 'Check';
+
+  @override
+  String get createGuideCheckBody =>
+      'Solves the level with row and column logic. Cells friends would have to guess get a yellow outline: pin a few of them or change the picture.';
+
+  @override
+  String get createGuideSaveTitle => 'Save and share';
+
+  @override
+  String get createGuideSaveBody =>
+      'Save draft to keep drawing later. Share checks the level, saves it and makes a QR code for friends to scan. The level shrinks to fit your picture when saved.';
+
+  @override
   String get createCheckPassed => 'Solvable with logic. Ready to share!';
 
   @override

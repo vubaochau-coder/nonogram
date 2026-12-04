@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:nonogram/core/app_route_intent.dart';
 import 'package:nonogram/core/app_theme.dart';
+import 'package:nonogram/core/onboarding_preferences.dart';
 import 'package:nonogram/core/context_ext.dart';
 import 'package:nonogram/core/toast_utils.dart';
 import 'package:nonogram/data/custom_levels/custom_level_repository.dart';
@@ -10,6 +11,7 @@ import 'package:nonogram/engine/custom_level/custom_level_rules.dart';
 import 'package:nonogram/models/custom_level_entry.dart';
 import 'package:provider/provider.dart';
 
+import 'editor_guide.dart';
 import 'level_editor_check.dart';
 import 'level_editor_controller.dart';
 import 'widgets/editor_bottom_bar_widget.dart';
@@ -44,6 +46,9 @@ class _LevelEditorScreenState extends State<LevelEditorScreen>
 
   bool _showHint = true;
 
+  /// Keys the guide points at, and the guide itself.
+  final _guide = EditorGuide();
+
   @override
   void initState() {
     super.initState();
@@ -66,6 +71,22 @@ class _LevelEditorScreenState extends State<LevelEditorScreen>
       ],
       pinned: level?.pinned ?? const {},
     )..addListener(_onDrawingChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeShowGuide());
+  }
+
+  /// Opens the guide by itself the first time the editor opens. Marked as
+  /// seen right away, so leaving halfway does not bring it back.
+  void _maybeShowGuide() {
+    if (!mounted) return;
+    final OnboardingPreferences prefs;
+    try {
+      prefs = context.read<OnboardingPreferences>();
+    } on ProviderNotFoundException {
+      return;
+    }
+    if (prefs.editorGuideSeen) return;
+    prefs.markEditorGuideSeen();
+    _guide.show(context);
   }
 
   bool _wasDirty = false;
@@ -105,6 +126,7 @@ class _LevelEditorScreenState extends State<LevelEditorScreen>
             EditorBottomBarWidget(
               controller: controller,
               checking: checking,
+              guide: _guide,
               onSaveDraft: saveDraft,
               onShare: share,
             ),
@@ -118,6 +140,7 @@ class _LevelEditorScreenState extends State<LevelEditorScreen>
     final l10n = context.l10n;
     return AppBar(
       title: InkWell(
+        key: _guide.name,
         onTap: checking ? null : rename,
         child: Text(
           title.isEmpty ? l10n.createEditorNewTitle : title,
@@ -126,13 +149,22 @@ class _LevelEditorScreenState extends State<LevelEditorScreen>
         ),
       ),
       actions: [
+        IconButton(
+          key: const ValueKey('editor-guide'),
+          tooltip: l10n.createGuideAction,
+          onPressed: checking ? null : () => _guide.show(context),
+          icon: const Icon(LucideIcons.helpCircle),
+        ),
         Padding(
           padding: const EdgeInsets.only(right: 8),
-          child: TextButton.icon(
-            key: const ValueKey('editor-check'),
-            onPressed: checking ? null : checkNow,
-            icon: const Icon(LucideIcons.checkCircle2, size: 18),
-            label: Text(l10n.createCheckAction),
+          child: KeyedSubtree(
+            key: _guide.check,
+            child: TextButton.icon(
+              key: const ValueKey('editor-check'),
+              onPressed: checking ? null : checkNow,
+              icon: const Icon(LucideIcons.checkCircle2, size: 18),
+              label: Text(l10n.createCheckAction),
+            ),
           ),
         ),
       ],

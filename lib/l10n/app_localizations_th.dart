@@ -1017,6 +1017,51 @@ class AppLocalizationsTh extends AppLocalizations {
   String get createCheckAction => 'ตรวจ';
 
   @override
+  String get createGuideAction => 'วิธีใช้';
+
+  @override
+  String get createGuidePenTitle => 'วาด';
+
+  @override
+  String get createGuidePenBody =>
+      'แตะหรือลากเพื่อระบายช่อง ถ้าเริ่มลากจากช่องที่ระบายแล้ว ช่องที่ลากผ่านจะถูกลบ';
+
+  @override
+  String get createGuideMoveTitle => 'เลื่อน';
+
+  @override
+  String get createGuideMoveBody =>
+      'เลือกรูปมือ แล้วลากด้วยนิ้วเดียวเพื่อเลื่อนพื้นที่วาด ใช้สองนิ้วเลื่อนได้เสมอ และถ่างหรือหุบนิ้วเพื่อซูม';
+
+  @override
+  String get createGuideEditTitle => 'ลบและเลิกทำ';
+
+  @override
+  String get createGuideEditBody =>
+      'ยางลบจะลบภาพทั้งหมดในครั้งเดียว เลิกทำจะเอาเส้นกลับมาทีละเส้น แม้หลังลบทั้งหมด ส่วนทำซ้ำจะไปข้างหน้าอีกครั้ง';
+
+  @override
+  String get createGuideNameTitle => 'ชื่อด่าน';
+
+  @override
+  String get createGuideNameBody =>
+      'แตะที่ชื่อเพื่อตั้งหรือเปลี่ยนชื่อด่านและชื่อของคุณ';
+
+  @override
+  String get createGuideCheckTitle => 'ตรวจ';
+
+  @override
+  String get createGuideCheckBody =>
+      'ลองแก้ด่านด้วยการคิดตามแถวและคอลัมน์ ช่องที่เพื่อนต้องเดาจะมีกรอบสีเหลือง ปักหมุดบางช่องหรือแก้ภาพ';
+
+  @override
+  String get createGuideSaveTitle => 'บันทึกและแชร์';
+
+  @override
+  String get createGuideSaveBody =>
+      'บันทึกฉบับร่างไว้วาดต่อภายหลัง แชร์จะตรวจ บันทึก และสร้างคิวอาร์โค้ดให้เพื่อนสแกน เมื่อบันทึก ด่านจะย่อให้พอดีกับภาพ';
+
+  @override
   String get createCheckPassed => 'ไขได้ด้วยตรรกะ พร้อมแชร์แล้ว!';
 
   @override
