@@ -1060,6 +1060,51 @@ class AppLocalizationsIt extends AppLocalizations {
   String get createCheckAction => 'Verifica';
 
   @override
+  String get createGuideAction => 'Guida';
+
+  @override
+  String get createGuidePenTitle => 'Disegna';
+
+  @override
+  String get createGuidePenBody =>
+      'Tocca o trascina per riempire le caselle. Se inizi a trascinare da una casella piena, cancelli quelle che attraversi.';
+
+  @override
+  String get createGuideMoveTitle => 'Sposta';
+
+  @override
+  String get createGuideMoveBody =>
+      'Scegli la mano e trascina con un dito per spostare la tela. Con due dita si sposta sempre; avvicinale per lo zoom.';
+
+  @override
+  String get createGuideEditTitle => 'Cancella e annulla';
+
+  @override
+  String get createGuideEditBody =>
+      'La gomma cancella tutto il disegno in un colpo. Annulla recupera i tratti uno alla volta, anche dopo aver cancellato tutto; Ripeti torna avanti.';
+
+  @override
+  String get createGuideNameTitle => 'Nome del livello';
+
+  @override
+  String get createGuideNameBody =>
+      'Tocca il nome per scegliere o cambiare il nome del livello e il tuo.';
+
+  @override
+  String get createGuideCheckTitle => 'Verifica';
+
+  @override
+  String get createGuideCheckBody =>
+      'Risolve il livello con la logica di righe e colonne. Le caselle che gli amici dovrebbero indovinare hanno un bordo giallo: fissane alcune o cambia il disegno.';
+
+  @override
+  String get createGuideSaveTitle => 'Salva e condividi';
+
+  @override
+  String get createGuideSaveBody =>
+      'Salva una bozza per continuare dopo. Condividi verifica il livello, lo salva e crea un codice QR per gli amici. Al salvataggio il livello si adatta al disegno.';
+
+  @override
   String get createCheckPassed =>
       'Risolvibile con la logica. Pronto da condividere!';
 

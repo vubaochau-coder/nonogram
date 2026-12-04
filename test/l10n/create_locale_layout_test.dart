@@ -110,6 +110,18 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
+      testWidgets('editor guide, every step', (tester) async {
+        await pump(tester, locale, LevelEditorScreen(entryId: ownId));
+        await tester.tap(find.byKey(const ValueKey('editor-guide')));
+        await tester.pumpAndSettle();
+        for (var step = 0; step < 6; step++) {
+          expect(tester.takeException(), isNull, reason: 'step ${step + 1}');
+          await tester.tap(find.byKey(const ValueKey('coach-next')));
+          await tester.pumpAndSettle();
+        }
+        expect(find.byKey(const ValueKey('coach-card')), findsNothing);
+      });
+
       testWidgets('delete and leave dialogs', (tester) async {
         await pump(tester, locale, const CreateHubScreen());
         final context = tester.element(find.byType(CreateHubScreen));

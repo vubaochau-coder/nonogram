@@ -969,6 +969,47 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createCheckAction => '检查';
 
   @override
+  String get createGuideAction => '指南';
+
+  @override
+  String get createGuidePenTitle => '画笔';
+
+  @override
+  String get createGuidePenBody => '点按或拖动来涂格子。从已涂的格子开始拖动，会擦掉经过的格子。';
+
+  @override
+  String get createGuideMoveTitle => '移动';
+
+  @override
+  String get createGuideMoveBody => '选择手形工具后，用一根手指拖动来移动画布。两根手指随时都能移动，双指捏合可缩放。';
+
+  @override
+  String get createGuideEditTitle => '清除与撤销';
+
+  @override
+  String get createGuideEditBody => '橡皮擦一次清除整幅图案。撤销会一笔一笔地恢复，全部清除后也可以；重做则继续前进。';
+
+  @override
+  String get createGuideNameTitle => '关卡名称';
+
+  @override
+  String get createGuideNameBody => '点按名称即可设置或更改关卡名称和你的名字。';
+
+  @override
+  String get createGuideCheckTitle => '检查';
+
+  @override
+  String get createGuideCheckBody =>
+      '用行列推理来解这个关卡。朋友需要猜的格子会显示黄色边框：可以固定几个格子，或修改图案。';
+
+  @override
+  String get createGuideSaveTitle => '保存与分享';
+
+  @override
+  String get createGuideSaveBody =>
+      '保存草稿，之后可以继续画。分享会检查并保存关卡，再生成二维码给朋友扫描。保存时，关卡会缩小到刚好容纳你的图案。';
+
+  @override
   String get createCheckPassed => '可以用推理解开，可以分享了！';
 
   @override
@@ -2122,6 +2163,47 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get createCheckAction => '檢查';
+
+  @override
+  String get createGuideAction => '指南';
+
+  @override
+  String get createGuidePenTitle => '畫筆';
+
+  @override
+  String get createGuidePenBody => '點按或拖曳來塗格子。從已塗的格子開始拖曳，會擦掉經過的格子。';
+
+  @override
+  String get createGuideMoveTitle => '移動';
+
+  @override
+  String get createGuideMoveBody => '選擇手形工具後，用一根手指拖曳來移動畫布。兩根手指隨時都能移動，雙指捏合可縮放。';
+
+  @override
+  String get createGuideEditTitle => '清除與復原';
+
+  @override
+  String get createGuideEditBody => '橡皮擦一次清除整幅圖案。復原會一筆一筆地恢復，全部清除後也可以；重做則繼續前進。';
+
+  @override
+  String get createGuideNameTitle => '關卡名稱';
+
+  @override
+  String get createGuideNameBody => '點按名稱即可設定或更改關卡名稱和你的名字。';
+
+  @override
+  String get createGuideCheckTitle => '檢查';
+
+  @override
+  String get createGuideCheckBody =>
+      '用行列推理來解這個關卡。朋友需要猜的格子會顯示黃色邊框：可以固定幾個格子，或修改圖案。';
+
+  @override
+  String get createGuideSaveTitle => '儲存與分享';
+
+  @override
+  String get createGuideSaveBody =>
+      '儲存草稿，之後可以繼續畫。分享會檢查並儲存關卡，再產生 QR 碼給朋友掃描。儲存時，關卡會縮小到剛好容納你的圖案。';
 
   @override
   String get createCheckPassed => '可以用推理解開，可以分享了！';

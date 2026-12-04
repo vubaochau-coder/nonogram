@@ -1821,6 +1821,84 @@ abstract class AppLocalizations {
   /// **'Check'**
   String get createCheckAction;
 
+  /// No description provided for @createGuideAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get createGuideAction;
+
+  /// No description provided for @createGuidePenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw'**
+  String get createGuidePenTitle;
+
+  /// No description provided for @createGuidePenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap or drag to fill cells. Start a drag on a filled cell to erase the cells you pass over.'**
+  String get createGuidePenBody;
+
+  /// No description provided for @createGuideMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get createGuideMoveTitle;
+
+  /// No description provided for @createGuideMoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the hand, then drag with one finger to move the canvas. Two fingers always move it; pinch to zoom.'**
+  String get createGuideMoveBody;
+
+  /// No description provided for @createGuideEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear, undo, redo'**
+  String get createGuideEditTitle;
+
+  /// No description provided for @createGuideEditBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The eraser clears the whole picture in one step. Undo brings strokes back one at a time, even after clearing; Redo goes forward again.'**
+  String get createGuideEditBody;
+
+  /// No description provided for @createGuideNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level name'**
+  String get createGuideNameTitle;
+
+  /// No description provided for @createGuideNameBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the name to set or change the level name and your name.'**
+  String get createGuideNameBody;
+
+  /// No description provided for @createGuideCheckTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get createGuideCheckTitle;
+
+  /// No description provided for @createGuideCheckBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Solves the level with row and column logic. Cells friends would have to guess get a yellow outline: pin a few of them or change the picture.'**
+  String get createGuideCheckBody;
+
+  /// No description provided for @createGuideSaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and share'**
+  String get createGuideSaveTitle;
+
+  /// No description provided for @createGuideSaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft to keep drawing later. Share checks the level, saves it and makes a QR code for friends to scan. The level shrinks to fit your picture when saved.'**
+  String get createGuideSaveBody;
+
   /// No description provided for @createCheckPassed.
   ///
   /// In en, this message translates to:

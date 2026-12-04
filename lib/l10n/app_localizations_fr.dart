@@ -1061,6 +1061,51 @@ class AppLocalizationsFr extends AppLocalizations {
   String get createCheckAction => 'Vérifier';
 
   @override
+  String get createGuideAction => 'Guide';
+
+  @override
+  String get createGuidePenTitle => 'Dessiner';
+
+  @override
+  String get createGuidePenBody =>
+      'Touche ou glisse pour remplir des cases. Si tu commences sur une case remplie, tu effaces les cases parcourues.';
+
+  @override
+  String get createGuideMoveTitle => 'Déplacer';
+
+  @override
+  String get createGuideMoveBody =>
+      'Choisis la main puis glisse avec un doigt pour déplacer la zone. Avec deux doigts, ça marche toujours ; pince pour zoomer.';
+
+  @override
+  String get createGuideEditTitle => 'Effacer et annuler';
+
+  @override
+  String get createGuideEditBody =>
+      'La gomme efface tout le dessin en une fois. Annuler rétablit les traits un par un, même après tout effacer ; Rétablir avance à nouveau.';
+
+  @override
+  String get createGuideNameTitle => 'Nom du niveau';
+
+  @override
+  String get createGuideNameBody =>
+      'Touche le nom pour choisir ou changer le nom du niveau et le tien.';
+
+  @override
+  String get createGuideCheckTitle => 'Vérifier';
+
+  @override
+  String get createGuideCheckBody =>
+      'Résout le niveau par la logique des lignes et colonnes. Les cases que tes amis devraient deviner sont entourées de jaune : fixes-en quelques-unes ou modifie le dessin.';
+
+  @override
+  String get createGuideSaveTitle => 'Enregistrer et partager';
+
+  @override
+  String get createGuideSaveBody =>
+      'Enregistre un brouillon pour continuer plus tard. Partager vérifie le niveau, l\'enregistre et crée un QR code pour tes amis. Le niveau se réduit à ton dessin à l\'enregistrement.';
+
+  @override
   String get createCheckPassed => 'Résoluble par logique. Prêt à partager !';
 
   @override

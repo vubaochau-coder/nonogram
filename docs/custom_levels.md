@@ -144,6 +144,14 @@ trên trang chủ và tab Tôi).
   Nút cục tẩy là **Xoá hết**: xoá cả hình trong một bước, Hoàn tác một lần
   là lấy lại (kể cả ô ghim). Hoàn tác theo từng nét (tối đa 200). Thanh công cụ ở trên, *Lưu nháp* /
   *Chia sẻ* ở dưới cùng.
+- **Hướng dẫn màn vẽ** (`editor/editor_guide.dart`): lần đầu mở màn vẽ thì
+  tự hiện một lượt hướng dẫn 6 bước, mỗi bước khoanh sáng một chỗ và có thẻ
+  giải thích: Bút, Di chuyển (kể cả kéo / phóng to bằng hai ngón), Xoá hết +
+  Hoàn tác / Làm lại, tên màn (chạm để đổi), Kiểm tra, Lưu nháp / Chia sẻ.
+  Có nút *Bỏ qua*. Đánh dấu đã xem ngay khi hiện (`OnboardingPreferences`,
+  key `editor_guide_seen` trong box `nonogram_preferences_v1`); nút **?**
+  trên thanh tiêu đề mở lại bất cứ lúc nào. Dùng chung khung hướng dẫn với
+  màn chơi (`lib/screens/coach/`).
 - **Kiểm tra khi Chia sẻ**: chạy `checkLevelForSharing` trong isolate
   (`compute`), hiện ít nhất 0,9 giây. Trong lúc đó: sóng nổi ô giống hiệu ứng
   giải xong (`SolveWavePainter.cellProgress`) nhưng chỉ nổi 7% thay vì 16% và
@@ -174,6 +182,7 @@ hai.
 | Màn Sáng tạo | Bố cục của Akari: thanh tiêu đề có nút chữ **Quét QR**, tab ngay dưới thanh tiêu đề, nút nổi **Tạo màn mới**. Tab có số: **Của tôi (n)** / **Nhận được (n)**. Danh sách không có dòng ghi chú; trạng thái trống là icon + một câu + câu "Màn tự tạo không nhận thưởng và không tính vào tiến độ màn chính". Có màn mới nhận thì mở sẵn tab Nhận được | Bỏ thẻ lớn Tạo màn mới, hàng Quét QR và các dòng ghi chú; dùng bố cục trên | Thêm số vào tab, câu "không nhận thưởng" ở trạng thái trống, mở sẵn tab Nhận được |
 | Ô màn trong danh sách | Kiểu Akari: hình thu nhỏ, tên, dòng "cỡ · độ khó · tên người tạo", chip trạng thái dòng dưới. Màn của tôi đã kiểm tra có **nút icon QR** ở cuối; màn nhận được không có nút, chạm cả ô để chơi. Giữ lâu để xoá | Đổi nút Chia sẻ tròn thành nút icon QR, bỏ nút Chơi / Chơi lại, thêm độ khó và tên người tạo. Màn nhận được chưa giải **vẫn giấu hình** (ô "?") vì hình là lời giải | Không |
 | Hàng công cụ màn vẽ | **Vẽ / Di chuyển / Xoá hết \| Hoàn tác / Làm lại** | Không | Gộp Ô đen và Đèn thành một nút **Vẽ**: chạm ô trống → ô đen → đèn → xoá; kéo một ngón vẽ liền ô đen, bắt đầu kéo trên ô đen thì xoá; đèn chỉ đặt bằng chạm. Lời nhắc trên lưới viết lại theo cách này |
+| Hướng dẫn màn vẽ | Lần đầu mở màn vẽ tự hiện lượt hướng dẫn **khoanh sáng từng nút** (thẻ có icon, tiêu đề, giải thích, "x/y", *Bỏ qua* / *Tiếp* / *Đã hiểu*), đi theo thứ tự: công cụ → tên màn → Kiểm tra → Lưu nháp / Chia sẻ; nút **?** trên thanh tiêu đề (cạnh Kiểm tra) mở lại. Khung hướng dẫn giống hướng dẫn màn chơi của Nonogram | Thêm (6 bước) | Thêm (chép khung `screens/coach/` của Nonogram; các bước theo công cụ của Akari) |
 | Đang kiểm tra | Khoá Kiểm tra, Lưu nháp, Chia sẻ; hàng công cụ đổi thành thanh tiến trình kèm một dòng mô tả; chạy **ít nhất 0,9 giây**. Chữ trên các nút **giữ nguyên** | Không đổi chữ nút Chia sẻ thành "Đang kiểm tra" (đang bị cắt chữ) | Khoá nút, thanh tiến trình, thời gian tối thiểu |
 | Hộp thoại (đặt tên, xoá, thoát khi chưa lưu) | Chuẩn Nonogram: tiêu đề lớn, câu mô tả, nhãn trên ô, dấu `*` bắt buộc, ô nhập có viền, báo lỗi khi trống, nút Lưu khoá khi chưa có tên, "Nhớ cho lần sau"; xoá có tên màn trong tiêu đề, nút đỏ | Không | Theo chuẩn |
 | Thông báo ngắn | Toast của Nonogram (`toastification`, `ToastUtils`: thẻ có icon và nút đóng), cả app | Không | Thay `SnackBar` bằng toast |
@@ -209,3 +218,4 @@ hai.
 | 6 | Thử trên máy thật (Android, iOS): quét QR có logo, lưu ảnh, quyền | ⬜ |
 | 7 | Sửa lỗi quét lặp (nhận được rồi vẫn đọc mã, màn xem trước báo "đã có" và mở lại nhiều lần); khi kiểm tra không đổi chữ nút Chia sẻ | ✅ |
 | 8 | Theo [chuẩn chung với Akari](#đồng-bộ-với-pixel-akari): mô tả thẻ trang chủ một dòng, màn Sáng tạo bố cục Akari (nút nổi, Quét QR trên thanh tiêu đề, bỏ ghi chú), ô màn có nút icon QR, độ khó và tên người tạo | ✅ |
+| 9 | Hướng dẫn màn vẽ: lần đầu tự hiện, nút **?** mở lại, khoanh sáng từng công cụ (dùng chung khung với hướng dẫn màn chơi) | ✅ |

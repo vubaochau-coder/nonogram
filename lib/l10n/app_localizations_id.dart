@@ -1025,6 +1025,51 @@ class AppLocalizationsId extends AppLocalizations {
   String get createCheckAction => 'Cek';
 
   @override
+  String get createGuideAction => 'Panduan';
+
+  @override
+  String get createGuidePenTitle => 'Gambar';
+
+  @override
+  String get createGuidePenBody =>
+      'Ketuk atau seret untuk mengisi kotak. Mulai seret dari kotak yang terisi untuk menghapus kotak yang dilewati.';
+
+  @override
+  String get createGuideMoveTitle => 'Geser';
+
+  @override
+  String get createGuideMoveBody =>
+      'Pilih ikon tangan, lalu seret dengan satu jari untuk menggeser kanvas. Dua jari selalu bisa menggeser; cubit untuk zoom.';
+
+  @override
+  String get createGuideEditTitle => 'Hapus dan urungkan';
+
+  @override
+  String get createGuideEditBody =>
+      'Penghapus menghapus seluruh gambar sekaligus. Urungkan mengembalikan goresan satu per satu, bahkan setelah hapus semua; Ulangi untuk maju lagi.';
+
+  @override
+  String get createGuideNameTitle => 'Nama level';
+
+  @override
+  String get createGuideNameBody =>
+      'Ketuk nama untuk mengisi atau mengganti nama level dan namamu.';
+
+  @override
+  String get createGuideCheckTitle => 'Cek';
+
+  @override
+  String get createGuideCheckBody =>
+      'Menyelesaikan level dengan logika baris dan kolom. Kotak yang harus ditebak temanmu diberi garis kuning: sematkan beberapa atau ubah gambarnya.';
+
+  @override
+  String get createGuideSaveTitle => 'Simpan dan bagikan';
+
+  @override
+  String get createGuideSaveBody =>
+      'Simpan draf untuk lanjut menggambar nanti. Bagikan akan mengecek, menyimpan, lalu membuat kode QR untuk dipindai teman. Level menyesuaikan gambarmu saat disimpan.';
+
+  @override
   String get createCheckPassed =>
       'Bisa diselesaikan dengan logika. Siap dibagikan!';
 
