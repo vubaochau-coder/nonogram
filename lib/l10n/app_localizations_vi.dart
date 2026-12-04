@@ -562,6 +562,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsLicenses => 'Giấy phép';
 
   @override
+  String get meMoreGames => 'Game khác của chauvb.dev';
+
+  @override
   String get licensesTitle => 'Giấy phép';
 
   @override

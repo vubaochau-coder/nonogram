@@ -560,6 +560,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsLicenses => 'สัญญาอนุญาต';
 
   @override
+  String get meMoreGames => 'เกมอื่นจาก chauvb.dev';
+
+  @override
   String get licensesTitle => 'สัญญาอนุญาต';
 
   @override

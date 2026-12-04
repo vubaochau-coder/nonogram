@@ -7,6 +7,7 @@ import 'package:nonogram/checkin/game_clock.dart';
 import 'package:nonogram/core/app_sounds.dart';
 import 'package:nonogram/core/app_theme.dart';
 import 'package:nonogram/core/app_theme_mode.dart';
+import 'package:nonogram/core/link_opener.dart';
 import 'package:nonogram/data/nonogram_repository.dart';
 import 'package:nonogram/l10n/app_localizations.dart';
 import 'package:nonogram/screens/dashboard/nonogram_dashboard_screen.dart';
@@ -23,6 +24,7 @@ void main() {
   late CheckInService checkIn;
   late AppThemeModeController themeMode;
   late AppSoundController sounds;
+  late List<Uri> opened;
 
   setUp(() {
     clock = GameClock.inMemory(
@@ -33,6 +35,7 @@ void main() {
     checkIn = CheckInService.inMemory(clock: clock)..attach(repository);
     themeMode = AppThemeModeController.inMemory();
     sounds = AppSoundController.inMemory();
+    opened = [];
   });
 
   tearDown(() => checkIn.dispose());
@@ -49,6 +52,12 @@ void main() {
           ChangeNotifierProvider.value(value: sounds),
           ChangeNotifierProvider.value(value: clock),
           if (withCheckIn) ChangeNotifierProvider.value(value: checkIn),
+          Provider<LinkOpener>.value(
+            value: (uri) async {
+              opened.add(uri);
+              return true;
+            },
+          ),
         ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
@@ -135,5 +144,26 @@ void main() {
       ),
     );
     expect(soundRow.height, themeRow.height);
+  });
+
+  testWidgets('me tab: more games opens the developer page on Google Play', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const ValueKey('home-tab-me')));
+    await tester.pump();
+    final row = find.byKey(const ValueKey('me-more-games'));
+    await tester.scrollUntilVisible(
+      row,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(MeScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(row);
+    expect(opened, [moreGamesUri]);
   });
 }

@@ -563,6 +563,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsLicenses => 'Лицензии';
 
   @override
+  String get meMoreGames => 'Другие игры от chauvb.dev';
+
+  @override
   String get licensesTitle => 'Лицензии';
 
   @override

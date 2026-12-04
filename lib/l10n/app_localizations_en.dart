@@ -563,6 +563,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLicenses => 'Licenses';
 
   @override
+  String get meMoreGames => 'More games by chauvb.dev';
+
+  @override
   String get licensesTitle => 'Licenses';
 
   @override

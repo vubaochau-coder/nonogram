@@ -562,6 +562,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsLicenses => 'Lisanslar';
 
   @override
+  String get meMoreGames => 'chauvb.dev\'in diğer oyunları';
+
+  @override
   String get licensesTitle => 'Lisanslar';
 
   @override

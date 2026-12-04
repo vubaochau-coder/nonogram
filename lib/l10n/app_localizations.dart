@@ -1047,6 +1047,12 @@ abstract class AppLocalizations {
   /// **'Licenses'**
   String get settingsLicenses;
 
+  /// No description provided for @meMoreGames.
+  ///
+  /// In en, this message translates to:
+  /// **'More games by chauvb.dev'**
+  String get meMoreGames;
+
   /// No description provided for @licensesTitle.
   ///
   /// In en, this message translates to:
