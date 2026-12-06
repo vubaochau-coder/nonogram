@@ -35,6 +35,12 @@
   - **major** (`x`, `y` và `z` về 0): chỉ khi chủ dự án yêu cầu (thiết kế
     lại lớn, mốc phát hành lớn). App `0.x` lên `1.0.0` cũng do chủ dự án
     quyết.
+- **Ghi chú phát hành**: PR có thay đổi người chơi thấy được cũng sửa
+  `release_notes/en-US.txt` và `release_notes/vi.txt` trong cùng PR (mỗi file
+  ≤ 500 ký tự, mỗi ý một dòng bắt đầu bằng `• `, viết cho người chơi). File
+  chưa đổi kể từ tag store mới nhất thì viết lại từ đầu; đã đổi thì thêm / gộp
+  ý. `Store build` đẩy hai file này lên Google Play và dừng nếu chúng chưa đổi
+  kể từ bản store trước.
 - **Không nâng** khi PR chỉ có `docs`, `test`, `ci`, `refactor` không đổi
   hành vi, hoặc `chore` cho công cụ / quy trình.
 - **So với bản store gần nhất**, không so với `main`: lấy phiên bản trong tag

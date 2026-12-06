@@ -43,6 +43,14 @@ mới, **major** chỉ khi chủ dự án yêu cầu. Tính so với tag store m
 (`v<x.y.z>+<n>`): đã nâng đủ bậc từ tag đó thì không nâng nữa. PR chỉ có
 docs / test / ci / refactor thì không nâng. Chi tiết: [`docs/conventions.md`](docs/conventions.md), mục "Số phiên bản".
 
+## Ghi chú phát hành
+
+PR có thay đổi người chơi thấy được cũng sửa `release_notes/en-US.txt` và
+`release_notes/vi.txt` (mỗi file ≤ 500 ký tự, mỗi ý một dòng bắt đầu bằng
+`• `, viết cho người chơi): file chưa đổi kể từ tag store mới nhất thì viết lại
+từ đầu, đã đổi thì thêm / gộp ý. `Store build` tự đẩy bản build cùng ghi chú
+này lên Google Play và gửi duyệt.
+
 ## Trước khi push
 
 ```bash

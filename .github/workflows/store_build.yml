@@ -2,9 +2,11 @@ name: Store build
 
 # Bản phát hành lên Google Play: flavor `store` (không có công cụ tester, ID
 # quảng cáo thật). Chỉ chạy tay từ tab Actions, trên nhánh `main`;
-# kết quả là file .aab đã ký ở mục Artifacts của lần chạy, tải về rồi tự đưa
-# lên Play Console. Workflow tự chạy lại format / analyze / test trước khi
-# build, để bản store luôn được kiểm tra trên đúng commit được build.
+# build xong tự đẩy lên Google Play (track chọn khi chạy) kèm ghi chú phát
+# hành trong `release_notes/` rồi gửi duyệt (`.github/scripts/play_upload.py`);
+# file .aab vẫn lưu ở mục Artifacts để dự phòng. Workflow tự chạy lại format /
+# analyze / test trước khi build, để bản store luôn được kiểm tra trên đúng
+# commit được build.
 #
 # Build xong (đã qua test, đã upload artifact) thì gắn tag
 # `v<versionName>+<buildNumber>` (ví dụ `v1.0.0+12`) vào đúng commit vừa build,
@@ -20,9 +22,16 @@ name: Store build
 #   ANDROID_KEY_PASSWORD
 # và secret FIREBASE_SERVICE_ACCOUNT_JSON (service account của Distribute, thêm
 # quyền "Firebase Crashlytics Admin"): đọc số build trên App Distribution và
-# upload symbols Dart lên Crashlytics.
+# upload symbols Dart lên Crashlytics; secret PLAY_SERVICE_ACCOUNT_JSON (service
+# account riêng, mời vào Play Console với quyền phát hành) để đẩy lên Play.
 on:
   workflow_dispatch:
+    inputs:
+      track:
+        description: "Track trên Google Play (gửi duyệt ngay): internal = kiểm thử nội bộ, alpha = kiểm thử kín, production = chính thức"
+        type: choice
+        options: [internal, alpha, production]
+        default: internal
 
 permissions:
   # Để đẩy tag phiên bản.
@@ -44,6 +53,18 @@ jobs:
           # Lấy cả tag để kiểm tra trùng.
           fetch-depth: 0
           fetch-tags: true
+
+      # Ghi chú phát hành phải được sửa kể từ bản store trước (mỗi PR có thay
+      # đổi người chơi thấy được tự cập nhật), và mỗi ngôn ngữ ≤ 500 ký tự.
+      - name: Check release notes
+        run: |
+          python3 .github/scripts/play_upload.py --check-notes release_notes
+          last=$(git tag -l 'v*+*' | sort -t+ -k2 -n | tail -1)
+          if [ -n "$last" ] && git cat-file -e "$last:release_notes" 2>/dev/null \
+            && git diff --quiet "$last" HEAD -- release_notes; then
+            echo "::error::release_notes/ chưa đổi kể từ $last: cập nhật ghi chú cho bản này"
+            exit 1
+          fi
 
       - name: Compute build number
         id: build
@@ -145,6 +166,19 @@ jobs:
           name: pixel-nonogram-store-symbols-${{ steps.build.outputs.number }}
           path: build/symbols
           if-no-files-found: error
+
+      - name: Upload to Google Play and send for review
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          TRACK: ${{ github.event.inputs.track }}
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::Thiếu secret PLAY_SERVICE_ACCOUNT_JSON"
+            exit 1
+          fi
+          python3 .github/scripts/play_upload.py com.chauvb.nonogram \
+            build/app/outputs/bundle/storeRelease/app-store-release.aab "$TRACK" release_notes
+          echo "### Đã đẩy lên Google Play, track \`$TRACK\`, đã gửi duyệt" >> "$GITHUB_STEP_SUMMARY"
 
       # Mốc phiên bản: chỉ gắn khi mọi bước trên đều thành công.
       - name: Tag the built commit
