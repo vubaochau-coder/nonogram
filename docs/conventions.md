@@ -20,6 +20,32 @@
 - Mỗi pull request làm một việc. Đổi tên / chuyển file tách riêng khỏi thay
   đổi logic để dễ review.
 
+## Số phiên bản
+
+- `version: x.y.z+n` trong `pubspec.yaml`. Phần `x.y.z` (tên phiên bản người
+  chơi thấy trên store) do **chính pull request tự nâng**; phần `+n` để
+  nguyên, vì số build nhập tay khi chạy `Store build`.
+- Pull request có thay đổi người chơi thấy được thì nâng phiên bản **trong
+  cùng PR** đó, theo bậc:
+  - **patch** (`z`): sửa lỗi, chỉnh nhỏ giao diện / chữ / âm thanh, tối ưu,
+    không thêm chức năng. Ví dụ: sửa chữ bị cắt, sửa lỗi lưu ván.
+  - **minor** (`y`, `z` về 0): thêm tính năng hoặc đổi đáng kể cách chơi /
+    cách dùng. Ví dụ: hướng dẫn màn vẽ, nút Lấp đầy đèn, mục "Game khác".
+  - **major** (`x`, `y` và `z` về 0): chỉ khi chủ dự án yêu cầu (thiết kế
+    lại lớn, mốc phát hành lớn). App `0.x` lên `1.0.0` cũng do chủ dự án
+    quyết.
+- **Không nâng** khi PR chỉ có `docs`, `test`, `ci`, `refactor` không đổi
+  hành vi, hoặc `chore` cho công cụ / quy trình.
+- **So với bản store gần nhất**, không so với `main`: lấy phiên bản trong tag
+  `v<x.y.z>+<n>` mới nhất, nâng theo bậc lớn nhất trong các thay đổi từ tag
+  đó tới nay (tính cả PR này). `pubspec.yaml` đã bằng hoặc cao hơn kết quả
+  thì giữ nguyên. Nhờ vậy nhiều PR giữa hai lần build store chỉ nâng một lần.
+  Ví dụ: tag `1.0.0`, PR tính năng → `1.1.0`; PR tính năng tiếp theo → vẫn
+  `1.1.0`; PR sửa lỗi → vẫn `1.1.0`. Sau khi build store `1.1.0`, PR sửa lỗi
+  → `1.1.1`.
+- Mô tả PR ghi một dòng: phiên bản mới, bậc đã chọn và lý do.
+- Repo mới của họ Pixel chép nguyên mục này.
+
 ## Ngôn ngữ
 
 - Tên biến, hàm, class: tiếng Anh.
