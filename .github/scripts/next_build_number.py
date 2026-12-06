@@ -6,20 +6,18 @@ Distribute: the largest number used on either side, plus one.
 - Firebase side: `buildVersion` of the releases on Firebase App Distribution.
 
 Env: SERVICE_ACCOUNT_JSON (service account allowed to read App Distribution),
-     FIREBASE_APP_ID. Standard library only (signs the OAuth token with
-     openssl), so the runner needs no pip install.
+     FIREBASE_APP_ID.
 """
 
-import base64
 import json
 import os
 import re
 import subprocess
 import sys
-import tempfile
-import time
 import urllib.parse
 import urllib.request
+
+from google_token import access_token
 
 API = "https://firebaseappdistribution.googleapis.com/v1"
 SCOPE = "https://www.googleapis.com/auth/cloud-platform"
@@ -32,33 +30,6 @@ def store_max() -> int:
     ).stdout
     numbers = [int(m) for m in re.findall(r"refs/tags/v[^+\s]*\+(\d+)$", out, re.M)]
     return max(numbers, default=0)
-
-
-def b64url(data: bytes) -> str:
-    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-
-def access_token(account: dict) -> str:
-    now = int(time.time())
-    header = b64url(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
-    claims = b64url(json.dumps({
-        "iss": account["client_email"], "scope": SCOPE,
-        "aud": account["token_uri"], "iat": now, "exp": now + 600,
-    }).encode())
-    unsigned = f"{header}.{claims}"
-    with tempfile.NamedTemporaryFile("w", suffix=".pem") as key:
-        key.write(account["private_key"])
-        key.flush()
-        signature = subprocess.run(
-            ["openssl", "dgst", "-sha256", "-sign", key.name],
-            input=unsigned.encode(), check=True, capture_output=True,
-        ).stdout
-    body = urllib.parse.urlencode({
-        "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
-        "assertion": f"{unsigned}.{b64url(signature)}",
-    }).encode()
-    with urllib.request.urlopen(account["token_uri"], body) as response:
-        return json.load(response)["access_token"]
 
 
 def firebase_max(app_id: str, token: str) -> int:
@@ -84,7 +55,7 @@ def main() -> None:
     account = json.loads(os.environ["SERVICE_ACCOUNT_JSON"])
     app_id = re.sub(r"\s", "", os.environ["FIREBASE_APP_ID"])
     store = store_max()
-    firebase = firebase_max(app_id, access_token(account))
+    firebase = firebase_max(app_id, access_token(account, SCOPE))
     number = max(store, firebase) + 1
     print(f"Largest build number: store {store}, Firebase {firebase}", file=sys.stderr)
     print(number)

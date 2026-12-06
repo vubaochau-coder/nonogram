@@ -1,0 +1,3 @@
+• Hướng dẫn màn vẽ trong Sáng tạo: lần đầu mở sẽ giới thiệu từng công cụ, bấm nút ? để xem lại.
+• Thêm "Game khác của chauvb.dev" trong tab Tôi.
+• App nhẹ hơn, ổn định hơn và sửa lỗi nhỏ.
