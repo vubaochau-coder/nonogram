@@ -370,10 +370,12 @@ App Android `com.chauvb.nonogram` (**Pixel Nonogram**) nằm chung project Fireb
 với app chess (`chess-app-chauvb`).
 
 - `Distribute` build APK release flavor `dev` từ nhánh `main`; chạy tay từ
-  tab Actions cũng được (có ô nhập ghi chú phát hành). Số build = số thứ tự
-  lần chạy của workflow, tự tăng mỗi lần phát hành.
-- `Store build` chạy format / analyze / test rồi build `.aab` đã ký; số build
-  nhập tay khi chạy.
+  tab Actions cũng được (có ô nhập ghi chú phát hành).
+- `Store build` chạy format / analyze / test rồi build `.aab` đã ký.
+- Số build (versionCode) hai workflow tự tính, chung một dãy: số lớn nhất
+  trong tag store `v…+n` và trên Firebase App Distribution, cộng 1
+  (`.github/scripts/next_build_number.py`). Hai workflow chạy lần lượt nên
+  không bao giờ trùng số; số nào có tag `v…+n` là bản store.
 - GitHub đọc trigger của `Distribute` từ nhánh mặc định (`main`): sửa
   workflow này thì chỉ có hiệu lực sau khi đã merge.
 

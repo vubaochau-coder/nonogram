@@ -8,20 +8,21 @@ name: Store build
 #
 # Build xong (đã qua test, đã upload artifact) thì gắn tag
 # `v<versionName>+<buildNumber>` (ví dụ `v1.0.0+12`) vào đúng commit vừa build,
-# làm mốc để so sánh các phiên bản: `git diff v1.0.0+11 v1.0.0+12`. Số build đã
-# có tag thì dừng ngay từ đầu.
+# làm mốc để so sánh các phiên bản: `git diff v1.0.0+11 v1.0.0+12`.
+#
+# Số build (versionCode) tự tính, chung một dãy với Distribute: số lớn nhất
+# trong tag store `v…+n` và trên Firebase App Distribution, cộng 1
+# (`.github/scripts/next_build_number.py`): không nhập tay, không trùng với bản
+# thử; số nào có tag `v…+n` là bản store.
 #
 # Dùng chung các secret ký app với workflow Distribute:
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
 #   ANDROID_KEY_PASSWORD
-# và secret FIREBASE_SERVICE_ACCOUNT_JSON (quyền "Firebase Crashlytics Admin")
-# để upload symbols Dart lên Crashlytics.
+# và secret FIREBASE_SERVICE_ACCOUNT_JSON (service account của Distribute, thêm
+# quyền "Firebase Crashlytics Admin"): đọc số build trên App Distribution và
+# upload symbols Dart lên Crashlytics.
 on:
   workflow_dispatch:
-    inputs:
-      build_number:
-        description: Số build (versionCode), phải lớn hơn bản đã có trên Play
-        required: true
 
 permissions:
   # Để đẩy tag phiên bản.
@@ -32,6 +33,11 @@ jobs:
     name: Build store app bundle
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Store build và Distribute dùng chung dãy số build: chạy lần lượt để hai
+    # lần chạy cùng lúc không lấy trùng số.
+    concurrency:
+      group: build-number
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,10 +45,20 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      - name: Compute build number
+        id: build
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID || '1:540704428434:android:75de43a09f2af3c731b14b' }}
+        run: |
+          number=$(python3 .github/scripts/next_build_number.py)
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          echo "Build number: $number"
+
       - name: Work out the release tag
         id: tag
         env:
-          BUILD_NUMBER: ${{ github.event.inputs.build_number }}
+          BUILD_NUMBER: ${{ steps.build.outputs.number }}
         run: |
           case "$BUILD_NUMBER" in
             ''|*[!0-9]*) echo "::error::Số build phải là số nguyên dương"; exit 1 ;;
@@ -103,13 +119,13 @@ jobs:
 
       - name: Check build number
         env:
-          BUILD_NUMBER: ${{ github.event.inputs.build_number }}
+          BUILD_NUMBER: ${{ steps.build.outputs.number }}
         run: |
           case "$BUILD_NUMBER" in
             ''|*[!0-9]*) echo "::error::Số build phải là số nguyên dương"; exit 1 ;;
           esac
 
-      - run: flutter build appbundle --release --flavor store --dart-define=FLAVOR=store --build-number=${{ github.event.inputs.build_number }} --obfuscate --split-debug-info=build/symbols
+      - run: flutter build appbundle --release --flavor store --dart-define=FLAVOR=store --build-number=${{ steps.build.outputs.number }} --obfuscate --split-debug-info=build/symbols
 
       - name: Check levels are bundled
         run: |
@@ -118,7 +134,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: pixel-nonogram-store-${{ github.event.inputs.build_number }}
+          name: pixel-nonogram-store-${{ steps.build.outputs.number }}
           path: build/app/outputs/bundle/storeRelease/app-store-release.aab
           if-no-files-found: error
 
@@ -126,7 +142,7 @@ jobs:
       # Giữ lại theo từng build number; không bao giờ đưa vào app.
       - uses: actions/upload-artifact@v4
         with:
-          name: pixel-nonogram-store-symbols-${{ github.event.inputs.build_number }}
+          name: pixel-nonogram-store-symbols-${{ steps.build.outputs.number }}
           path: build/symbols
           if-no-files-found: error
 
@@ -134,7 +150,7 @@ jobs:
       - name: Tag the built commit
         env:
           TAG: ${{ steps.tag.outputs.name }}
-          BUILD_NUMBER: ${{ github.event.inputs.build_number }}
+          BUILD_NUMBER: ${{ steps.build.outputs.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           git config user.name "github-actions[bot]"

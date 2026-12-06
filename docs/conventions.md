@@ -24,7 +24,8 @@
 
 - `version: x.y.z+n` trong `pubspec.yaml`. Phần `x.y.z` (tên phiên bản người
   chơi thấy trên store) do **chính pull request tự nâng**; phần `+n` để
-  nguyên, vì số build nhập tay khi chạy `Store build`.
+  nguyên: số build do `Store build` / `Distribute` tự tính (số lớn nhất trong
+  tag store `v…+n` và trên Firebase App Distribution, cộng 1).
 - Pull request có thay đổi người chơi thấy được thì nâng phiên bản **trong
   cùng PR** đó, theo bậc:
   - **patch** (`z`): sửa lỗi, chỉnh nhỏ giao diện / chữ / âm thanh, tối ưu,

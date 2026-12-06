@@ -9,6 +9,7 @@ name: Distribute
 #     FIREBASE_SERVICE_ACCOUNT_JSON  nội dung file JSON của service account có
 #                                    quyền "Firebase App Distribution Admin"
 #                                    và "Firebase Crashlytics Admin"
+#                                    (cũng dùng để đọc số build đã có)
 #     ANDROID_KEYSTORE_BASE64        file .jks mã hóa base64 (base64 -i upload-keystore.jks)
 #     ANDROID_KEYSTORE_PASSWORD      mật khẩu keystore
 #     ANDROID_KEY_ALIAS              alias của key
@@ -51,6 +52,11 @@ jobs:
        github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Store build và Distribute dùng chung dãy số build: chạy lần lượt để hai
+    # lần chạy cùng lúc không lấy trùng số.
+    concurrency:
+      group: build-number
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,13 +103,16 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
-      # Số build = số thứ tự lần chạy của workflow này (run number): mỗi lần
-      # phát hành tăng 1; chạy lại (re-run) một lần chạy cũ giữ nguyên số.
+      # Số build chung một dãy với Store build: số lớn nhất trong tag store
+      # `v…+n` và trên App Distribution, cộng 1. Chạy lại (re-run) cũng lấy số
+      # mới, nên không có hai bản cùng số.
       - name: Compute build number
         id: build
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
           name=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
-          number=${{ github.run_number }}
+          number=$(python3 .github/scripts/next_build_number.py)
           echo "number=$number" >> "$GITHUB_OUTPUT"
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "Version: $name ($number)"
