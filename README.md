@@ -281,6 +281,16 @@ Game ──AdPlacement──▶ AdService (ad_service.dart)
 - **app-ads.txt:** cũng ở repo `vubaochau-coder.github.io`, tại
   https://vubaochau-coder.github.io/app-ads.txt.
 
+## Báo cáo sự cố (Firebase Crashlytics)
+
+Chỉ **Android**, chỉ **bản release** (cả `store` và `dev`), bật trong
+`lib/core/crash_reporting.dart`: ghi lỗi native và lỗi Dart mà Flutter bắt
+được mà không đóng app (Play Console không thấy những lỗi này). Bản debug
+vẫn in lỗi ra console như cũ. Dùng project Firebase `chess-app-chauvb`;
+`android/app/google-services.json` chỉ chứa app này. Plugin Gradle
+`firebase-crashlytics` tự tải file mapping R8 khi build release để stack
+trace đọc được. Không dùng Firebase Analytics.
+
 ## Điểm danh hằng ngày
 
 `lib/checkin/`. Điểm danh là tab thứ 2 của app (không tự mở); icon tab có

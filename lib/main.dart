@@ -16,6 +16,7 @@ import 'core/app_navigator.dart';
 import 'core/app_theme.dart';
 import 'core/app_theme_mode.dart';
 import 'core/app_sounds.dart';
+import 'core/crash_reporting.dart';
 import 'core/onboarding_preferences.dart';
 import 'data/hive_nonogram_local_service.dart';
 import 'data/nonogram_puzzle_source.dart';
@@ -35,6 +36,7 @@ import 'screens/home/app_home_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await CrashReporting.start();
   await Hive.initFlutter();
   registerAppLicenses();
 

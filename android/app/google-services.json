@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "540704428434",
+    "project_id": "chess-app-chauvb",
+    "storage_bucket": "chess-app-chauvb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:540704428434:android:75de43a09f2af3c731b14b",
+        "android_client_info": {
+          "package_name": "com.chauvb.nonogram"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB39l0xjEzGm0RfjTH5ENGnaSt4g7Vpr8Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
