@@ -289,7 +289,11 @@ Chỉ **Android**, chỉ **bản release** (cả `store` và `dev`), bật trong
 vẫn in lỗi ra console như cũ. Dùng project Firebase `chess-app-chauvb`;
 `android/app/google-services.json` chỉ chứa app này. Plugin Gradle
 `firebase-crashlytics` tự tải file mapping R8 khi build release để stack
-trace đọc được. Không dùng Firebase Analytics.
+trace đọc được. Bản build bằng `--obfuscate`, nên `Store build` / `Distribute`
+upload thêm symbols Dart lên Crashlytics (`.github/scripts/upload_crashlytics_symbols.sh`,
+service account cần quyền "Firebase Crashlytics Admin"); bản cũ upload bằng
+workflow chạy tay `Crashlytics symbols` (nhập ID lần chạy có artifact symbols).
+Không dùng Firebase Analytics.
 
 ## Điểm danh hằng ngày
 
