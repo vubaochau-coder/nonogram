@@ -34,6 +34,15 @@ trên repo này.
 - Dùng đúng từ vựng game trong `docs/conventions.md` (`clue`, `filled`,
   `marked`, `snapshot`, `hint`, `wand`…).
 
+## Số phiên bản
+
+Mỗi pull request có thay đổi người chơi thấy được tự nâng `x.y.z` trong
+`version:` của `pubspec.yaml` (không đụng `+n`, số build nhập khi chạy
+`Store build`): **patch** cho sửa lỗi / chỉnh nhỏ, **minor** cho tính năng
+mới, **major** chỉ khi chủ dự án yêu cầu. Tính so với tag store mới nhất
+(`v<x.y.z>+<n>`): đã nâng đủ bậc từ tag đó thì không nâng nữa. PR chỉ có
+docs / test / ci / refactor thì không nâng. Chi tiết: [`docs/conventions.md`](docs/conventions.md), mục "Số phiên bản".
+
 ## Trước khi push
 
 ```bash
