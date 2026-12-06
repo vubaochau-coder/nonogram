@@ -1,0 +1,49 @@
+name: Crashlytics symbols
+
+# Chạy tay: upload lên Firebase Crashlytics file symbols Dart của một lần build
+# trước đó (Store build hoặc Distribute), để stack trace Dart trong Crashlytics
+# hiện đúng tên hàm. Dùng cho bản đã build trước khi workflow tự upload, hoặc
+# khi bước upload trong lần build đó lỗi.
+#
+# Nhập ID lần chạy: số sau /actions/runs/ trong URL của lần chạy đó. Artifact
+# symbols phải còn (GitHub giữ 90 ngày).
+#
+# Cần secret FIREBASE_SERVICE_ACCOUNT_JSON có quyền "Firebase Crashlytics Admin".
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: ID lần chạy Store build / Distribute có artifact symbols
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID || '1:540704428434:android:75de43a09f2af3c731b14b' }}
+
+jobs:
+  upload:
+    name: Upload Dart symbols to Crashlytics
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-symbols-*'
+          merge-multiple: true
+          path: build/symbols
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Upload to Crashlytics
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: .github/scripts/upload_crashlytics_symbols.sh build/symbols

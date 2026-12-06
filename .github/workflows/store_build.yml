@@ -14,6 +14,8 @@ name: Store build
 # Dùng chung các secret ký app với workflow Distribute:
 #   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
 #   ANDROID_KEY_PASSWORD
+# và secret FIREBASE_SERVICE_ACCOUNT_JSON (quyền "Firebase Crashlytics Admin")
+# để upload symbols Dart lên Crashlytics.
 on:
   workflow_dispatch:
     inputs:
@@ -141,6 +143,16 @@ jobs:
             -m "Store build $BUILD_NUMBER" -m "$RUN_URL"
           git push origin "refs/tags/$TAG"
           echo "### Đã gắn tag \`$TAG\` vào \`${GITHUB_SHA:0:7}\`" >> "$GITHUB_STEP_SUMMARY"
+
+      # Symbols Dart lên Crashlytics để stack trace Dart đọc được. Lỗi ở bước
+      # này không làm hỏng bản build (đã có artifact và tag): chạy lại bằng
+      # workflow "Crashlytics symbols" với ID lần chạy này.
+      - name: Upload Dart symbols to Crashlytics
+        continue-on-error: true
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID || '1:540704428434:android:75de43a09f2af3c731b14b' }}
+        run: .github/scripts/upload_crashlytics_symbols.sh build/symbols
 
       - name: Remove credentials
         if: always()

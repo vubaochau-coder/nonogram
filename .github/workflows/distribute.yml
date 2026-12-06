@@ -8,6 +8,7 @@ name: Distribute
 #   Secrets:
 #     FIREBASE_SERVICE_ACCOUNT_JSON  nội dung file JSON của service account có
 #                                    quyền "Firebase App Distribution Admin"
+#                                    và "Firebase Crashlytics Admin"
 #     ANDROID_KEYSTORE_BASE64        file .jks mã hóa base64 (base64 -i upload-keystore.jks)
 #     ANDROID_KEYSTORE_PASSWORD      mật khẩu keystore
 #     ANDROID_KEY_ALIAS              alias của key
@@ -173,6 +174,14 @@ jobs:
             --project "$FIREBASE_PROJECT_ID" \
             --release-notes-file release-notes.txt \
             "${args[@]}"
+
+      # Symbols Dart lên Crashlytics để stack trace Dart của bản thử đọc được.
+      # Lỗi ở bước này không chặn bản thử (đã lên App Distribution).
+      - name: Upload Dart symbols to Crashlytics
+        continue-on-error: true
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: .github/scripts/upload_crashlytics_symbols.sh build/symbols
 
       - name: Remove credentials
         if: always()
