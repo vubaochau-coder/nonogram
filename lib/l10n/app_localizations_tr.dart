@@ -565,6 +565,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get meMoreGames => 'chauvb.dev\'in diğer oyunları';
 
   @override
+  String get meRateGame => 'Oyunu değerlendir';
+
+  @override
   String get licensesTitle => 'Lisanslar';
 
   @override
@@ -596,27 +599,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAdPrivacy => 'Reklam gizliliği';
-
-  @override
-  String get ratingTitle => 'Pixel Nonogram\'ı beğendin mi?';
-
-  @override
-  String get ratingMessage => 'Oyunu puanlamak için bir yıldıza dokun.';
-
-  @override
-  String get ratingLater => 'Sonra';
-
-  @override
-  String get ratingSubmit => 'Gönder';
-
-  @override
-  String get ratingThanks =>
-      'Geri bildirimin için teşekkürler! Oyunu geliştirmeye devam edeceğiz.';
-
-  @override
-  String ratingStarLabel(int count) {
-    return '$count yıldız';
-  }
 
   @override
   String get settingsLanguage => 'Dil';

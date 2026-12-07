@@ -12,7 +12,7 @@ void main() {
     expect(ask(5), isTrue);
   });
 
-  test('"later" asks again 15 levels later, at most 3 times', () {
+  test('asks again 15 levels later, at most 3 times', () {
     const once = RatingState(prompts: 1, lastPromptSolved: 5);
     expect(ask(19, once), isFalse);
     expect(ask(20, once), isTrue);
@@ -22,7 +22,7 @@ void main() {
     );
   });
 
-  test('never asks again once a rating was given', () {
+  test('never asks again once the old star dialog was answered', () {
     expect(ask(100, const RatingState(answered: true, prompts: 1)), isFalse);
   });
 }

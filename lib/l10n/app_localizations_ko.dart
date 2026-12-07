@@ -552,6 +552,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get meMoreGames => 'chauvb.dev의 다른 게임';
 
   @override
+  String get meRateGame => '게임 평가하기';
+
+  @override
   String get licensesTitle => '라이선스';
 
   @override
@@ -582,26 +585,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAdPrivacy => '광고 개인정보 보호';
-
-  @override
-  String get ratingTitle => 'Pixel Nonogram이 마음에 드시나요?';
-
-  @override
-  String get ratingMessage => '별을 탭해 게임을 평가해 주세요.';
-
-  @override
-  String get ratingLater => '나중에';
-
-  @override
-  String get ratingSubmit => '보내기';
-
-  @override
-  String get ratingThanks => '의견을 주셔서 감사합니다! 계속해서 게임을 개선하겠습니다.';
-
-  @override
-  String ratingStarLabel(int count) {
-    return '별 $count개';
-  }
 
   @override
   String get settingsLanguage => '언어';
