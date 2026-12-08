@@ -1,4 +1,5 @@
 name: Store build
+run-name: Store build · ${{ inputs.track || 'internal' }}
 
 # Bản phát hành lên Google Play: flavor `store` (không có công cụ tester, ID
 # quảng cáo thật). Chỉ chạy tay từ tab Actions, trên nhánh `main`;
