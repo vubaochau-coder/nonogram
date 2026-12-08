@@ -1,2 +1,3 @@
 • Đánh giá game ngay trong app bằng thẻ đánh giá của Google Play, không phải thoát game.
 • Thêm "Đánh giá game" trong tab Tôi.
+• Ít quảng cáo xen kẽ hơn.

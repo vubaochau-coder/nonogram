@@ -38,7 +38,7 @@ class InterstitialPolicy {
 /// Thông số của [InterstitialPolicy] (đọc được từ Remote Config).
 class InterstitialPolicyConfig {
   const InterstitialPolicyConfig({
-    this.minInterval = const Duration(minutes: 5),
+    this.minInterval = const Duration(minutes: 10),
   });
 
   final Duration minInterval;
