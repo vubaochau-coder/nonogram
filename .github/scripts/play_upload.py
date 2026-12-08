@@ -6,7 +6,10 @@ like fastlane supply: new edit → upload bundle → set the track's release
 Usage: play_upload.py <package> <aab> <track> <release-notes-dir>
        play_upload.py --check-notes <release-notes-dir>
   track: internal | alpha (closed testing) | production
-  release-notes-dir: one <language>.txt per language (en-US.txt, vi.txt...)
+  release-notes-dir: one <language>.txt per Play language in LANGUAGES
+  (en-US.txt, vi.txt...). Notes go only to the languages the store listing
+  has (others are skipped with a warning), so a file can be added before its
+  language is added in Play Console.
 Env:   PLAY_SERVICE_ACCOUNT_JSON (service account invited in Play Console)
 """
 
@@ -24,6 +27,15 @@ UPLOAD = "https://androidpublisher.googleapis.com/upload/androidpublisher/v3/app
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 NOTES_LIMIT = 500
 
+# The app's 15 languages as Play language codes; each needs a notes file.
+LANGUAGES = [
+    "en-US", "vi", "es-ES", "pt-BR", "fr-FR", "de-DE", "it-IT", "ru-RU",
+    "tr-TR", "id", "th", "ja-JP", "ko-KR", "zh-CN", "zh-TW",
+]
+
+# Listing languages with no file of their own use another language's notes.
+FALLBACK = {"es-419": "es-ES", "es-US": "es-ES", "pt-PT": "pt-BR", "zh-HK": "zh-TW"}
+
 
 def release_notes(directory: Path) -> list:
     notes = []
@@ -34,9 +46,27 @@ def release_notes(directory: Path) -> list:
         if len(text) > NOTES_LIMIT:
             sys.exit(f"::error::{path} has {len(text)} characters (Play allows {NOTES_LIMIT})")
         notes.append({"language": path.stem, "text": text})
-    if not notes:
-        sys.exit(f"::error::No release notes in {directory}")
+    missing = sorted(set(LANGUAGES) - {note["language"] for note in notes})
+    if missing:
+        sys.exit(f"::error::No release notes for {', '.join(missing)} in {directory}")
     return notes
+
+
+def notes_for_listing(notes: list, listed: list) -> list:
+    """[notes] for the languages in [listed] (the store listing), with
+    FALLBACK for listed languages that have no file; warns about the rest."""
+    by_language = {note["language"]: note["text"] for note in notes}
+    result = []
+    for language in listed:
+        text = by_language.get(language) or by_language.get(FALLBACK.get(language, ""))
+        if text:
+            result.append({"language": language, "text": text})
+    for language in sorted(set(by_language) - set(listed)):
+        print(f"::warning::Release notes for {language} skipped: "
+              "the store listing has no such language yet (add it in Play Console)")
+    if not result:
+        sys.exit("::error::No release notes match a store listing language")
+    return result
 
 
 class Play:
@@ -60,6 +90,8 @@ class Play:
     def publish(self, aab: Path, track: str, notes: list) -> None:
         base = f"{API}/{self.package}/edits"
         edit = self.call("POST", base, {})["id"]
+        listings = self.call("GET", f"{base}/{edit}/listings").get("listings", [])
+        notes = notes_for_listing(notes, [listing["language"] for listing in listings])
         bundle = self.call(
             "POST", f"{UPLOAD}/{self.package}/edits/{edit}/bundles?uploadType=media",
             aab.read_bytes(), "application/octet-stream")
@@ -71,7 +103,8 @@ class Play:
                           "releaseNotes": notes}],
         })
         self.call("POST", f"{base}/{edit}:commit")
-        print(f"Committed: {version_code} on track {track}, sent for review")
+        print(f"Committed: {version_code} on track {track}, sent for review "
+              f"(notes in {', '.join(note['language'] for note in notes)})")
 
 
 def main() -> None:

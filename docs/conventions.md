@@ -35,12 +35,17 @@
   - **major** (`x`, `y` và `z` về 0): chỉ khi chủ dự án yêu cầu (thiết kế
     lại lớn, mốc phát hành lớn). App `0.x` lên `1.0.0` cũng do chủ dự án
     quyết.
-- **Ghi chú phát hành**: PR có thay đổi người chơi thấy được cũng sửa
-  `release_notes/en-US.txt` và `release_notes/vi.txt` trong cùng PR (mỗi file
-  ≤ 500 ký tự, mỗi ý một dòng bắt đầu bằng `• `, viết cho người chơi). File
+- **Ghi chú phát hành**: PR có thay đổi người chơi thấy được cũng sửa cả 15
+  file `release_notes/<mã ngôn ngữ Play>.txt` trong cùng PR (`en-US`, `vi`,
+  `es-ES`, `pt-BR`, `fr-FR`, `de-DE`, `it-IT`, `ru-RU`, `tr-TR`, `id`, `th`,
+  `ja-JP`, `ko-KR`, `zh-CN`, `zh-TW`; danh sách ở `LANGUAGES` trong
+  `.github/scripts/play_upload.py`; mỗi file ≤ 500 ký tự, mỗi ý một dòng bắt
+  đầu bằng `• `, viết cho người chơi, thuật ngữ khớp bản dịch giao diện). File
   chưa đổi kể từ tag store mới nhất thì viết lại từ đầu; đã đổi thì thêm / gộp
-  ý. `Store build` đẩy hai file này lên Google Play và dừng nếu chúng chưa đổi
-  kể từ bản store trước.
+  ý. CI dừng nếu thiếu file hoặc quá dài. `Store build` dừng nếu ghi chú chưa
+  đổi kể từ bản store trước, rồi chỉ gửi ghi chú cho ngôn ngữ trang store trên
+  Play đã có (ngôn ngữ chưa thêm thì bỏ qua, có cảnh báo; `es-419` dùng ghi chú
+  `es-ES`).
 - **Không nâng** khi PR chỉ có `docs`, `test`, `ci`, `refactor` không đổi
   hành vi, hoặc `chore` cho công cụ / quy trình.
 - **So với bản store gần nhất**, không so với `main`: lấy phiên bản trong tag

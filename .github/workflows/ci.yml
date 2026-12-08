@@ -26,6 +26,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Release notes: one file per app language, each ≤ 500 characters.
+      - name: Check release notes
+        run: |
+          python3 -m unittest discover -s .github/scripts
+          python3 .github/scripts/play_upload.py --check-notes release_notes
+
       # .fvmrc is the single source of truth for the Flutter version.
       - name: Read Flutter version from .fvmrc
         id: fvm

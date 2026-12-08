@@ -46,3 +46,6 @@ app.*.map.json
 
 # FVM
 .fvm/
+
+# Python scripts in .github/scripts
+__pycache__/
