@@ -14,3 +14,8 @@ Future<bool> openExternalLink(Uri uri) =>
 final moreGamesUri = Uri.parse(
   'https://play.google.com/store/apps/dev?id=5625120189505211330',
 );
+
+/// This game's page on Google Play, where the player can rate it.
+final storeListingUri = Uri.parse(
+  'https://play.google.com/store/apps/details?id=com.chauvb.nonogram',
+);

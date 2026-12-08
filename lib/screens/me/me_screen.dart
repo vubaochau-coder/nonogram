@@ -20,8 +20,8 @@ import 'package:provider/provider.dart';
 
 /// Tab "Tôi": gói không quảng cáo, cài đặt (giao diện, ngôn ngữ, âm thanh),
 /// trợ giúp (cách chơi, kỹ thuật giải) và các mục khác (quyền riêng tư quảng
-/// cáo, game khác của chauvb.dev trên Google Play, giấy phép; công cụ tester
-/// ở bản dev).
+/// cáo, đánh giá game và game khác của chauvb.dev trên Google Play, giấy
+/// phép; công cụ tester ở bản dev).
 class MeScreen extends StatelessWidget {
   const MeScreen({super.key});
 
@@ -32,6 +32,9 @@ class MeScreen extends StatelessWidget {
       return null;
     }
   }
+
+  static Future<bool> _open(BuildContext context, Uri uri) =>
+      (_maybe<LinkOpener>(context) ?? openExternalLink)(uri);
 
   Future<void> _openTutorial(BuildContext context) async {
     final showTechniques = await context.navigate(
@@ -171,15 +174,20 @@ class MeScreen extends StatelessWidget {
                         onTap: () => context.ads.showPrivacyOptions(),
                       ),
                     _Tile(
+                      key: const ValueKey('me-rate-game'),
+                      icon: LucideIcons.star,
+                      color: const Color(0xFFF5A524),
+                      label: l10n.meRateGame,
+                      trailing: const Icon(LucideIcons.externalLink, size: 18),
+                      onTap: () => _open(context, storeListingUri),
+                    ),
+                    _Tile(
                       key: const ValueKey('me-more-games'),
                       icon: LucideIcons.gamepad2,
                       color: const Color(0xFF5B5BD6),
                       label: l10n.meMoreGames,
                       trailing: const Icon(LucideIcons.externalLink, size: 18),
-                      onTap: () =>
-                          (_maybe<LinkOpener>(context) ?? openExternalLink)(
-                            moreGamesUri,
-                          ),
+                      onTap: () => _open(context, moreGamesUri),
                     ),
                     _Tile(
                       key: const ValueKey('me-licenses'),

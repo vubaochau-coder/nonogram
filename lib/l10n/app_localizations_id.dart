@@ -564,6 +564,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get meMoreGames => 'Game lain dari chauvb.dev';
 
   @override
+  String get meRateGame => 'Beri nilai game';
+
+  @override
   String get licensesTitle => 'Lisensi';
 
   @override
@@ -595,27 +598,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAdPrivacy => 'Privasi iklan';
-
-  @override
-  String get ratingTitle => 'Suka Pixel Nonogram?';
-
-  @override
-  String get ratingMessage => 'Ketuk bintang untuk menilai game ini.';
-
-  @override
-  String get ratingLater => 'Nanti';
-
-  @override
-  String get ratingSubmit => 'Kirim';
-
-  @override
-  String get ratingThanks =>
-      'Terima kasih atas masukanmu! Kami akan terus membuat game ini lebih baik.';
-
-  @override
-  String ratingStarLabel(int count) {
-    return '$count bintang';
-  }
 
   @override
   String get settingsLanguage => 'Bahasa';

@@ -166,4 +166,25 @@ void main() {
     await tester.tap(row);
     expect(opened, [moreGamesUri]);
   });
+
+  testWidgets('me tab: rate the game opens its page on Google Play', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const ValueKey('home-tab-me')));
+    await tester.pump();
+    final row = find.byKey(const ValueKey('me-rate-game'));
+    await tester.scrollUntilVisible(
+      row,
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(MeScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(row);
+    expect(opened, [storeListingUri]);
+  });
 }

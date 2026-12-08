@@ -77,7 +77,7 @@ Future<void> main() async {
     tester: tester,
     clock: clock,
     checkIn: checkIn,
-    // Lời mời đánh giá mở CH Play: chỉ có trên Android.
+    // Thẻ đánh giá trong app của Google Play: chỉ có trên Android.
     rating: android ? await AppRatingController.load() : null,
     themeMode: await AppThemeModeController.load(),
     sounds: await AppSoundController.load(),

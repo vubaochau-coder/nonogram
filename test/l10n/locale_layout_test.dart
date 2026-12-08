@@ -17,7 +17,6 @@ import 'package:nonogram/data/nonogram_repository.dart';
 import 'package:nonogram/l10n/app_localizations.dart';
 import 'package:nonogram/models/nonogram_completed_progress.dart';
 import 'package:nonogram/engine/model/nonogram_puzzle.dart';
-import 'package:nonogram/rating/app_rating_dialog.dart';
 import 'package:nonogram/screens/dashboard/nonogram_dashboard_screen.dart';
 import 'package:nonogram/screens/finale/nonogram_finale_screen.dart';
 import 'package:nonogram/screens/guide/nonogram_guide_screen.dart';
@@ -183,7 +182,7 @@ void main() {
         expect(tester.takeException(), isNull);
       });
 
-      testWidgets('completion screen and rating dialog', (tester) async {
+      testWidgets('completion screen', (tester) async {
         final puzzle = NonogramPuzzle(
           id: 'p-1',
           title: 'Crafting Graphic Design Measurement Ruler',
@@ -214,12 +213,6 @@ void main() {
           );
           expect(tester.takeException(), isNull, reason: '$size');
         }
-        await pump(
-          tester,
-          locale,
-          const Scaffold(body: Center(child: AppRatingDialog())),
-        );
-        expect(tester.takeException(), isNull);
       });
 
       testWidgets('all levels solved: dashboard and finale', (tester) async {

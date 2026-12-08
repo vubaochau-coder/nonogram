@@ -566,6 +566,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meMoreGames => 'Weitere Spiele von chauvb.dev';
 
   @override
+  String get meRateGame => 'Spiel bewerten';
+
+  @override
   String get licensesTitle => 'Lizenzen';
 
   @override
@@ -597,28 +600,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAdPrivacy => 'Datenschutz bei Werbung';
-
-  @override
-  String get ratingTitle => 'Gefällt dir Pixel Nonogram?';
-
-  @override
-  String get ratingMessage =>
-      'Tippe auf einen Stern, um das Spiel zu bewerten.';
-
-  @override
-  String get ratingLater => 'Später';
-
-  @override
-  String get ratingSubmit => 'Senden';
-
-  @override
-  String get ratingThanks =>
-      'Danke für dein Feedback! Wir arbeiten weiter daran, das Spiel zu verbessern.';
-
-  @override
-  String ratingStarLabel(int count) {
-    return '$count Sterne';
-  }
 
   @override
   String get settingsLanguage => 'Sprache';
