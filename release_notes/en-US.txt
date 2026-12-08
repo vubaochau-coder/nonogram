@@ -1,3 +1,3 @@
 • Rate the game right inside the app with Google Play's rating card, no need to leave.
 • New "Rate the game" in the Me tab.
-• Fewer interstitial ads: at most one every 10 minutes.
+• Fewer interstitial ads.
