@@ -1,0 +1,3 @@
+• Valora el juego sin salir de la app con la tarjeta de valoración de Google Play.
+• Nuevo "Valora el juego" en la pestaña Yo.
+• Menos anuncios intersticiales.

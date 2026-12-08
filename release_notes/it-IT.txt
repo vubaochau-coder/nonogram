@@ -1,0 +1,3 @@
+• Valuta il gioco senza uscire dall'app con la scheda di valutazione di Google Play.
+• Nuova voce "Valuta il gioco" nella scheda Io.
+• Meno annunci interstitial.

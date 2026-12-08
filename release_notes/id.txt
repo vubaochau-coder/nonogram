@@ -1,0 +1,3 @@
+• Beri nilai game langsung di aplikasi dengan kartu penilaian Google Play.
+• Baru: "Beri nilai game" di tab Saya.
+• Lebih sedikit iklan interstisial.

@@ -45,11 +45,16 @@ docs / test / ci / refactor thì không nâng. Chi tiết: [`docs/conventions.md
 
 ## Ghi chú phát hành
 
-PR có thay đổi người chơi thấy được cũng sửa `release_notes/en-US.txt` và
-`release_notes/vi.txt` (mỗi file ≤ 500 ký tự, mỗi ý một dòng bắt đầu bằng
-`• `, viết cho người chơi): file chưa đổi kể từ tag store mới nhất thì viết lại
-từ đầu, đã đổi thì thêm / gộp ý. `Store build` tự đẩy bản build cùng ghi chú
-này lên Google Play và gửi duyệt.
+PR có thay đổi người chơi thấy được cũng sửa **cả 15 file** trong
+`release_notes/` (mỗi ngôn ngữ của app một file, tên theo mã ngôn ngữ của
+Google Play: `en-US`, `vi`, `es-ES`, `pt-BR`, `fr-FR`, `de-DE`, `it-IT`,
+`ru-RU`, `tr-TR`, `id`, `th`, `ja-JP`, `ko-KR`, `zh-CN`, `zh-TW`; mỗi file ≤ 500
+ký tự, mỗi ý một dòng bắt đầu bằng `• `, viết cho người chơi, dùng đúng thuật
+ngữ trong bản dịch giao diện): file chưa đổi kể từ tag store mới nhất thì viết
+lại từ đầu, đã đổi thì thêm / gộp ý. CI báo lỗi nếu thiếu file hoặc quá dài.
+`Store build` tự đẩy bản build cùng ghi chú lên Google Play và gửi duyệt; chỉ
+gửi ghi chú cho ngôn ngữ trang store đã có (ngôn ngữ chưa thêm trên Play Console
+bị bỏ qua, có cảnh báo).
 
 ## Trước khi push
 
@@ -58,6 +63,7 @@ dart format --output=none --set-exit-if-changed lib test tools
 flutter analyze
 dart run tools/check_conventions.dart
 flutter test
+python3 .github/scripts/play_upload.py --check-notes release_notes
 ```
 
 Tất cả phải sạch / pass.
