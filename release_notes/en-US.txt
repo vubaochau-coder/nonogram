@@ -1,3 +1,1 @@
-• Level editor guide in Create: a short tour of each tool on first open, tap ? to replay it.
-• New "More games by chauvb.dev" in the Me tab.
-• Smaller app, better stability and minor fixes.
+• Fewer interstitial ads: at most one every 10 minutes.

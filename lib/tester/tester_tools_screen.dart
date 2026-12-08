@@ -455,7 +455,7 @@ class _AdsRatingSection extends StatelessWidget {
           contentPadding: EdgeInsets.zero,
           title: const Text('Bỏ giãn cách quảng cáo xen kẽ'),
           subtitle: const Text(
-            'Rời màn hoàn thành nào cũng hiện quảng cáo xen kẽ (thay vì 5 '
+            'Rời màn hoàn thành nào cũng hiện quảng cáo xen kẽ (thay vì 10 '
             'phút một lần). Đã mua gói thì vẫn không hiện.',
           ),
           value: tester.adsNoInterval,

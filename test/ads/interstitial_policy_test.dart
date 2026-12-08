@@ -12,28 +12,28 @@ void main() {
 
   void wait(int minutes) => now = now.add(Duration(minutes: minutes));
 
-  test('no interstitial in the first 5 minutes after opening the app', () {
-    wait(4);
+  test('no interstitial in the first 10 minutes after opening the app', () {
+    wait(9);
     expect(policy.shouldShowOnLevelExit(), isFalse);
     wait(1);
     expect(policy.shouldShowOnLevelExit(), isTrue);
   });
 
-  test('then one every 5 minutes, however many levels are solved', () {
-    wait(5);
+  test('then one every 10 minutes, however many levels are solved', () {
+    wait(10);
     expect(policy.shouldShowOnLevelExit(), isTrue);
     policy.recordInterstitialShown();
 
-    // Giải nhiều màn nhanh: không có quảng cáo cho tới khi đủ 5 phút.
+    // Giải nhiều màn nhanh: không có quảng cáo cho tới khi đủ 10 phút.
     for (var i = 0; i < 10; i++) {
       expect(policy.shouldShowOnLevelExit(), isFalse);
     }
-    wait(5);
+    wait(10);
     expect(policy.shouldShowOnLevelExit(), isTrue);
   });
 
   test('an ad that was not ready is offered on the next level exit', () {
-    wait(5);
+    wait(10);
     expect(policy.shouldShowOnLevelExit(), isTrue);
     expect(policy.shouldShowOnLevelExit(), isTrue);
   });
