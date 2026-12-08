@@ -1,9 +1,10 @@
 /// Khi nào hỏi người chơi đánh giá app:
 ///
 /// - lần đầu sau khi đã giải [firstAfter] màn;
-/// - bấm "Để sau" thì hỏi lại sau [repeatEvery] màn nữa, tối đa [maxPrompts]
-///   lần;
-/// - đã chọn số sao (bao nhiêu cũng vậy) thì không hỏi nữa.
+/// - hỏi lại sau mỗi [repeatEvery] màn nữa, tối đa [maxPrompts] lần (app
+///   không biết người chơi có đánh giá không: Google Play không báo, và tự
+///   giới hạn số lần hiện thẻ đánh giá);
+/// - đã trả lời hộp thoại chọn sao của bản cũ thì không hỏi nữa.
 class RatingPolicy {
   const RatingPolicy({
     this.firstAfter = 5,
@@ -31,7 +32,7 @@ class RatingState {
     this.lastPromptSolved,
   });
 
-  /// Người chơi đã chọn số sao.
+  /// Người chơi đã chọn số sao ở hộp thoại của bản cũ (trước 1.2.0).
   final bool answered;
 
   /// Số lần đã hiện lời mời.

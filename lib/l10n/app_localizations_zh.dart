@@ -534,6 +534,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get meMoreGames => 'chauvb.dev 的更多游戏';
 
   @override
+  String get meRateGame => '给游戏评分';
+
+  @override
   String get licensesTitle => '许可';
 
   @override
@@ -564,26 +567,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsAdPrivacy => '广告隐私';
-
-  @override
-  String get ratingTitle => '喜欢 Pixel Nonogram 吗？';
-
-  @override
-  String get ratingMessage => '点按星星为游戏评分。';
-
-  @override
-  String get ratingLater => '以后再说';
-
-  @override
-  String get ratingSubmit => '提交';
-
-  @override
-  String get ratingThanks => '感谢你的反馈！我们会继续改进游戏。';
-
-  @override
-  String ratingStarLabel(int count) {
-    return '$count 星';
-  }
 
   @override
   String get settingsLanguage => '语言';
@@ -1729,6 +1712,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get meMoreGames => 'chauvb.dev 的更多遊戲';
 
   @override
+  String get meRateGame => '為遊戲評分';
+
+  @override
   String get licensesTitle => '授權';
 
   @override
@@ -1759,26 +1745,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsAdPrivacy => '廣告隱私';
-
-  @override
-  String get ratingTitle => '喜歡 Pixel Nonogram 嗎？';
-
-  @override
-  String get ratingMessage => '點按星星為遊戲評分。';
-
-  @override
-  String get ratingLater => '以後再說';
-
-  @override
-  String get ratingSubmit => '送出';
-
-  @override
-  String get ratingThanks => '感謝你的回饋！我們會繼續改進遊戲。';
-
-  @override
-  String ratingStarLabel(int count) {
-    return '$count 星';
-  }
 
   @override
   String get settingsLanguage => '語言';

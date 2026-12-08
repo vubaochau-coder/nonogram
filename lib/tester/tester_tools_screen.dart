@@ -13,6 +13,7 @@ import 'package:nonogram/premium/purchase_gateway.dart';
 import 'package:nonogram/rating/app_rating.dart';
 import 'package:provider/provider.dart';
 
+import 'sections/tester_ads_rating_section.dart';
 import 'sections/tester_consent_section.dart';
 import 'sections/tester_play_section.dart';
 import 'tester_purchase_gateway.dart';
@@ -54,7 +55,7 @@ class TesterToolsScreen extends StatelessWidget {
           if (premium != null) _PremiumSection(premium: premium),
           TesterPlaySection(repository: repository),
           if (repository != null) _PowerUpSection(repository: repository),
-          _AdsRatingSection(rating: rating),
+          TesterAdsRatingSection(rating: rating),
           if (ads != null && ads.isEnabled) TesterConsentSection(ads: ads),
         ],
       ),
@@ -432,62 +433,6 @@ class _PowerUpSectionState extends State<_PowerUpSection> {
             danger: true,
           ),
         ]),
-      ],
-    );
-  }
-}
-
-// --- Quảng cáo & đánh giá ---
-
-class _AdsRatingSection extends StatelessWidget {
-  const _AdsRatingSection({required this.rating});
-
-  final AppRatingController? rating;
-
-  @override
-  Widget build(BuildContext context) {
-    final tester = context.watch<TesterSettings>();
-    final rating = this.rating;
-    return TesterSection(
-      title: 'Quảng cáo & đánh giá',
-      children: [
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Bỏ giãn cách quảng cáo xen kẽ'),
-          subtitle: const Text(
-            'Rời màn hoàn thành nào cũng hiện quảng cáo xen kẽ (thay vì 10 '
-            'phút một lần). Đã mua gói thì vẫn không hiện.',
-          ),
-          value: tester.adsNoInterval,
-          onChanged: tester.setAdsNoInterval,
-        ),
-        if (rating != null)
-          StatefulBuilder(
-            builder: (context, setState) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TesterInfo(
-                  'Lời mời đánh giá',
-                  rating.state.answered
-                      ? 'đã trả lời'
-                      : 'đã hỏi ${rating.state.prompts} lần',
-                ),
-                TesterButtons([
-                  TesterBtn('Đặt lại lời mời đánh giá', () async {
-                    await rating.debugReset();
-                    setState(() {});
-                    if (context.mounted) {
-                      testerToast(
-                        context,
-                        'Đã đặt lại: hỏi khi rời màn hoàn thành, từ màn đã giải '
-                        'thứ ${rating.policy.firstAfter}',
-                      );
-                    }
-                  }),
-                ]),
-              ],
-            ),
-          ),
       ],
     );
   }

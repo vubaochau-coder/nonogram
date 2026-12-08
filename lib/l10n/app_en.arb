@@ -261,6 +261,7 @@
   "settingsSound": "Sound",
   "settingsLicenses": "Licenses",
   "meMoreGames": "More games by chauvb.dev",
+  "meRateGame": "Rate the game",
   "licensesTitle": "Licenses",
   "licensesLevelArtHeading": "Puzzles",
   "licensesLevelArtIntro": "The puzzles come from these sources. Icon sets were scaled down, converted to black and white and edited so every puzzle can be solved; the nonogram collections are used as they are.",
@@ -284,19 +285,6 @@
   },
   "adRewardNotReady": "The ad isn't ready yet. Please try again in a few minutes.",
   "settingsAdPrivacy": "Ad privacy",
-  "ratingTitle": "Enjoying Pixel Nonogram?",
-  "ratingMessage": "Tap a star to rate the game.",
-  "ratingLater": "Later",
-  "ratingSubmit": "Submit",
-  "ratingThanks": "Thanks for your feedback! We'll keep making the game better.",
-  "ratingStarLabel": "{count} stars",
-  "@ratingStarLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsLanguage": "Language",
   "settingsLanguageSystem": "Device language",
   "premiumTitle": "Play without ads",

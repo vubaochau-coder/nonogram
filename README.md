@@ -345,14 +345,21 @@ hàng không dùng được hoặc chưa có sản phẩm thì ẩn.
 
 ## Đánh giá app
 
-Chỉ trên Android (`lib/rating/`). Khi bấm "Màn tiếp" / "Trang chính" ở màn
-hoàn thành, nếu đến lúc thì hiện hộp thoại chọn 1–5 sao, và lần đó không hiện
-quảng cáo xen kẽ.
+Chỉ trên Android (`lib/rating/`), dùng API đánh giá trong app của Google Play
+(package `in_app_review`). Khi bấm "Màn tiếp" / "Trang chính" ở màn hoàn
+thành, nếu đến lúc thì nhờ Play hiện thẻ đánh giá ngay trong game, và lần đó
+không hiện quảng cáo xen kẽ.
 
-- Lần đầu sau 5 màn đã giải. "Để sau" thì hỏi lại sau 15 màn nữa, tối đa 3
-  lần (`RatingPolicy`).
-- 5 sao: mở trang app trên CH Play (`market://`, không có thì mở trang web).
-  Ít hơn: cảm ơn và ở lại trong game. Đã chọn sao thì không hỏi nữa.
+- Lần đầu sau 5 màn đã giải, hỏi lại sau mỗi 15 màn nữa, tối đa 3 lần
+  (`RatingPolicy`). Play tự giới hạn số lần hiện thẻ và không báo người chơi
+  có đánh giá hay không, nên gọi API không chắc thẻ hiện.
+- Không hỏi ý kiến trước (kiểu "Bạn thích game không?" rồi chỉ đưa người cho
+  5 sao lên store): chính sách của Google Play cấm lọc đánh giá. Hộp thoại
+  chọn sao của bản trước 1.2.0 đã bỏ; ai đã trả lời nó thì không hỏi nữa.
+- Thẻ chỉ hiện ở bản cài từ Google Play (kênh thử nghiệm cũng được), không
+  hiện ở bản Firebase App Distribution.
+- Tab Tôi có mục "Đánh giá game" mở trang app trên CH Play, người chơi tự bấm
+  lúc nào cũng được.
 
 ## Nhánh và phát hành
 

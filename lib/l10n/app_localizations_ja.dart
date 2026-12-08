@@ -551,6 +551,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get meMoreGames => 'chauvb.dev のほかのゲーム';
 
   @override
+  String get meRateGame => 'ゲームを評価する';
+
+  @override
   String get licensesTitle => 'ライセンス';
 
   @override
@@ -581,26 +584,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAdPrivacy => '広告のプライバシー';
-
-  @override
-  String get ratingTitle => 'Pixel Nonogramを楽しんでいますか？';
-
-  @override
-  String get ratingMessage => '星をタップしてゲームを評価してください。';
-
-  @override
-  String get ratingLater => 'あとで';
-
-  @override
-  String get ratingSubmit => '送信';
-
-  @override
-  String get ratingThanks => 'ご意見ありがとうございます！これからもゲームを改善していきます。';
-
-  @override
-  String ratingStarLabel(int count) {
-    return '星$countつ';
-  }
 
   @override
   String get settingsLanguage => '言語';

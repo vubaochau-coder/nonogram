@@ -1053,6 +1053,12 @@ abstract class AppLocalizations {
   /// **'More games by chauvb.dev'**
   String get meMoreGames;
 
+  /// No description provided for @meRateGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the game'**
+  String get meRateGame;
+
   /// No description provided for @licensesTitle.
   ///
   /// In en, this message translates to:
@@ -1106,42 +1112,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ad privacy'**
   String get settingsAdPrivacy;
-
-  /// No description provided for @ratingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enjoying Pixel Nonogram?'**
-  String get ratingTitle;
-
-  /// No description provided for @ratingMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap a star to rate the game.'**
-  String get ratingMessage;
-
-  /// No description provided for @ratingLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Later'**
-  String get ratingLater;
-
-  /// No description provided for @ratingSubmit.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit'**
-  String get ratingSubmit;
-
-  /// No description provided for @ratingThanks.
-  ///
-  /// In en, this message translates to:
-  /// **'Thanks for your feedback! We\'ll keep making the game better.'**
-  String get ratingThanks;
-
-  /// No description provided for @ratingStarLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} stars'**
-  String ratingStarLabel(int count);
 
   /// No description provided for @settingsLanguage.
   ///

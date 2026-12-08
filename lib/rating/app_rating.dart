@@ -1,58 +1,51 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:in_app_review/in_app_review.dart';
 
 import 'rating_policy.dart';
 
-/// Mở trang của app trên cửa hàng.
-abstract class StoreLauncher {
-  Future<void> openStoreListing();
+/// Asks the store to show its own rating card.
+abstract class ReviewRequester {
+  Future<void> requestReview();
 }
 
-/// Mở CH Play: ưu tiên app Play Store (`market://`), không có thì mở trang
-/// web.
-class PlayStoreLauncher implements StoreLauncher {
-  const PlayStoreLauncher({this.packageName = 'com.chauvb.nonogram'});
-
-  final String packageName;
+/// Google Play In-App Review: Play decides whether the card shows (it has a
+/// quota) and never tells the app whether the player rated.
+class PlayReviewRequester implements ReviewRequester {
+  const PlayReviewRequester();
 
   @override
-  Future<void> openStoreListing() async {
+  Future<void> requestReview() async {
     try {
-      final opened = await launchUrl(
-        Uri.parse('market://details?id=$packageName'),
-        mode: LaunchMode.externalApplication,
-      );
-      if (opened) return;
-    } catch (_) {}
-    try {
-      await launchUrl(
-        Uri.parse('https://play.google.com/store/apps/details?id=$packageName'),
-        mode: LaunchMode.externalApplication,
-      );
+      final review = InAppReview.instance;
+      if (await review.isAvailable()) await review.requestReview();
     } catch (e) {
-      debugPrint('Open store listing: $e');
+      debugPrint('Request review: $e');
     }
   }
 }
 
 /// Lời mời đánh giá app: nhớ đã hỏi bao nhiêu lần, quyết định có hỏi không
-/// (theo [RatingPolicy]) và mở cửa hàng khi người chơi cho 5 sao.
+/// (theo [RatingPolicy]) rồi nhờ Google Play hiện thẻ đánh giá trong app.
+/// Không hỏi ý kiến người chơi trước (chính sách của Play cấm lọc đánh giá).
 class AppRatingController {
   AppRatingController._(this._box, {required RatingState state})
     : _state = state,
       policy = const RatingPolicy(),
-      store = const PlayStoreLauncher();
+      reviewer = const PlayReviewRequester();
 
   /// Dùng chung box tuỳ chọn với `OnboardingPreferences`.
   static const _boxName = 'nonogram_preferences_v1';
+
+  /// Đặt bởi hộp thoại chọn sao cũ (trước 1.2.0): đã trả lời thì không hỏi
+  /// nữa.
   static const _answeredKey = 'rating_answered';
   static const _promptsKey = 'rating_prompts';
   static const _lastSolvedKey = 'rating_last_prompt_solved';
 
   final Box<dynamic>? _box;
   final RatingPolicy policy;
-  final StoreLauncher store;
+  final ReviewRequester reviewer;
   RatingState _state;
 
   RatingState get state => _state;
@@ -78,18 +71,17 @@ class AppRatingController {
   AppRatingController.inMemory({
     RatingState state = const RatingState(),
     this.policy = const RatingPolicy(),
-    required this.store,
+    required this.reviewer,
   }) : _box = null,
        _state = state;
-
-  /// Số sao để mở cửa hàng.
-  static const storeStars = 5;
 
   bool shouldPrompt(int solvedLevels) =>
       policy.shouldPrompt(solvedLevels: solvedLevels, state: _state);
 
-  /// Ghi nhận đã hiện lời mời (trước khi người chơi trả lời).
-  Future<void> recordPrompt(int solvedLevels) async {
+  /// Hỏi đánh giá nếu đến lúc. Trả về true nếu đã nhờ Play hiện thẻ (Play
+  /// có thể không hiện), để lần này không hiện thêm quảng cáo xen kẽ.
+  Future<bool> maybeRequest(int solvedLevels) async {
+    if (!shouldPrompt(solvedLevels)) return false;
     _state = RatingState(
       answered: _state.answered,
       prompts: _state.prompts + 1,
@@ -97,6 +89,8 @@ class AppRatingController {
     );
     await _box?.put(_promptsKey, _state.prompts);
     await _box?.put(_lastSolvedKey, solvedLevels);
+    await reviewer.requestReview();
+    return true;
   }
 
   /// Công cụ tester: quên mọi lần đã hỏi, như người chơi mới.
@@ -107,14 +101,6 @@ class AppRatingController {
     await _box?.delete(_lastSolvedKey);
   }
 
-  /// Người chơi chọn [stars] sao: không hỏi nữa; 5 sao thì mở cửa hàng.
-  Future<void> submit(int stars) async {
-    _state = RatingState(
-      answered: true,
-      prompts: _state.prompts,
-      lastPromptSolved: _state.lastPromptSolved,
-    );
-    await _box?.put(_answeredKey, true);
-    if (stars >= storeStars) await store.openStoreListing();
-  }
+  /// Công cụ tester: nhờ Play hiện thẻ ngay, không theo [policy].
+  Future<void> debugRequest() => reviewer.requestReview();
 }
