@@ -1,3 +1,1 @@
-• Bewerte das Spiel direkt in der App mit der Bewertungskarte von Google Play.
-• Neu: "Spiel bewerten" im Tab Ich.
-• Weniger Werbeeinblendungen.
+• Neue Versionen direkt im Spiel: Wenn ein Update bereitsteht, tippe auf Aktualisieren und spiel weiter, während es lädt. Es wird installiert, sobald du die App das nächste Mal verlässt.

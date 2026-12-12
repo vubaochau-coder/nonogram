@@ -1,3 +1,1 @@
-• Valuta il gioco senza uscire dall'app con la scheda di valutazione di Google Play.
-• Nuova voce "Valuta il gioco" nella scheda Io.
-• Meno annunci interstitial.
+• Le nuove versioni arrivano direttamente nel gioco: quando c'è un aggiornamento, tocca Aggiorna e continua a giocare mentre si scarica. Si installa la prossima volta che esci dall'app.
