@@ -1,3 +1,1 @@
-• Đánh giá game ngay trong app bằng thẻ đánh giá của Google Play, không phải thoát game.
-• Thêm "Đánh giá game" trong tab Tôi.
-• Ít quảng cáo xen kẽ hơn.
+• Cập nhật ngay trong game: khi có bản mới, chạm Cập nhật và cứ chơi tiếp trong lúc tải. Bản mới được cài khi bạn rời app.

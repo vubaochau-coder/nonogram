@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -33,6 +35,8 @@ import 'data/custom_levels/custom_level_repository.dart';
 import 'data/custom_levels/custom_level_store.dart';
 import 'rating/app_rating.dart';
 import 'screens/home/app_home_screen.dart';
+import 'update/app_updater.dart';
+import 'update/play_update_gateway.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -85,6 +89,7 @@ Future<void> main() async {
     onboarding: await OnboardingPreferences.load(),
   );
   await launcher.launch();
+  if (android) unawaited(AppUpdater(const PlayUpdateGateway()).start());
 }
 
 /// Khởi động app: dựng các dịch vụ chạy nền rồi mở màn chính.
