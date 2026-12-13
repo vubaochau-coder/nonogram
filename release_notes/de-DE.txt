@@ -1,1 +1,2 @@
+• Neue Versionen direkt im Spiel: Wenn ein Update bereitsteht, tippe auf Aktualisieren und spiel weiter, während es lädt. Es wird installiert, sobald du die App das nächste Mal verlässt.
 • Spielsounds folgen jetzt der Medienlautstärke wie bei anderen Spielen: Stelle sie mit den Lautstärketasten ein. Der Lautlosmodus schaltet sie nicht mehr stumm; zum Stummschalten im Spiel Ton ausschalten.

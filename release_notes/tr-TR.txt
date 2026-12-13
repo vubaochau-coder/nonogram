@@ -1,1 +1,2 @@
+• Yeni sürümler doğrudan oyunda: Güncelleme çıktığında Güncelle'ye dokunun ve indirilirken oynamaya devam edin. Uygulamadan bir sonraki çıkışınızda yüklenir.
 • Oyun sesleri artık diğer oyunlardaki gibi medya sesini izliyor: ses tuşlarıyla ayarlayın. Sessiz mod artık onları kapatmıyor; kapatmak için oyundaki Ses'i kapatın.
