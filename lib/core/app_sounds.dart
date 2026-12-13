@@ -6,6 +6,20 @@ import 'package:flutter/widgets.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 
+/// Where game sounds play. Android: the media stream (`USAGE_GAME`), like
+/// most games, so the volume keys and media volume control them and silent
+/// mode (which only mutes calls and notifications) does not; no audio focus,
+/// so the player's music keeps playing. iOS: the ambient category, which
+/// mixes with other audio and follows the silent switch, as Apple advises.
+final gameAudioContext = AudioContext(
+  android: const AudioContextAndroid(
+    contentType: AndroidContentType.sonification,
+    usageType: AndroidUsageType.game,
+    audioFocus: AndroidAudioFocus.none,
+  ),
+  iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
+);
+
 /// Các tiếng trong game (file trong `assets/sounds/`, tạo bằng
 /// `tools/generate_sounds.py`).
 enum GameSound {
@@ -132,12 +146,7 @@ class AudioPlayersSoundEngine implements GameSoundEngine {
 
   Future<void> _prepare() async {
     try {
-      await AudioPlayer.global.setAudioContext(
-        AudioContextConfig(
-          focus: AudioContextConfigFocus.mixWithOthers,
-          respectSilence: true,
-        ).build(),
-      );
+      await AudioPlayer.global.setAudioContext(gameAudioContext);
     } catch (_) {}
     for (final sound in GameSound.values) {
       final list = <AudioPlayer>[];

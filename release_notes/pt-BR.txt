@@ -1,3 +1,1 @@
-• Avalie o jogo sem sair do app com o cartão de avaliação do Google Play.
-• Novo "Avalie o jogo" na aba Eu.
-• Menos anúncios intersticiais.
+• Os sons do jogo agora seguem o volume de mídia, como em outros jogos: ajuste com os botões de volume. O modo silencioso não os desliga mais; para silenciar, desative Som no jogo.

@@ -1,3 +1,1 @@
-• Bewerte das Spiel direkt in der App mit der Bewertungskarte von Google Play.
-• Neu: "Spiel bewerten" im Tab Ich.
-• Weniger Werbeeinblendungen.
+• Spielsounds folgen jetzt der Medienlautstärke wie bei anderen Spielen: Stelle sie mit den Lautstärketasten ein. Der Lautlosmodus schaltet sie nicht mehr stumm; zum Stummschalten im Spiel Ton ausschalten.

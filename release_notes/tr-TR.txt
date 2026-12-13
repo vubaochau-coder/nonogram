@@ -1,3 +1,1 @@
-• Oyunu uygulamadan çıkmadan Google Play değerlendirme kartıyla puanla.
-• Ben sekmesinde yeni "Oyunu değerlendir".
-• Daha az geçiş reklamı.
+• Oyun sesleri artık diğer oyunlardaki gibi medya sesini izliyor: ses tuşlarıyla ayarlayın. Sessiz mod artık onları kapatmıyor; kapatmak için oyundaki Ses'i kapatın.

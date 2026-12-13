@@ -1,3 +1,1 @@
-• Notez le jeu sans quitter l'appli grâce à la carte d'évaluation de Google Play.
-• Nouveau : "Noter le jeu" dans l'onglet Moi.
-• Moins de publicités interstitielles.
+• Les sons du jeu suivent désormais le volume multimédia, comme dans les autres jeux : réglez-les avec les boutons de volume. Le mode silencieux ne les coupe plus ; pour les couper, désactivez Son dans le jeu.

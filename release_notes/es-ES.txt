@@ -1,3 +1,1 @@
-• Valora el juego sin salir de la app con la tarjeta de valoración de Google Play.
-• Nuevo "Valora el juego" en la pestaña Yo.
-• Menos anuncios intersticiales.
+• Los sonidos del juego siguen ahora el volumen multimedia, como en otros juegos: ajústalos con los botones de volumen. El modo silencio ya no los apaga; para silenciarlos, desactiva Sonido en el juego.

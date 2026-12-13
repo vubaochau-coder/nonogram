@@ -1,3 +1,1 @@
-• Valuta il gioco senza uscire dall'app con la scheda di valutazione di Google Play.
-• Nuova voce "Valuta il gioco" nella scheda Io.
-• Meno annunci interstitial.
+• I suoni del gioco ora seguono il volume multimediale, come negli altri giochi: regolali con i tasti del volume. La modalità silenziosa non li disattiva più; per silenziarli, disattiva Suoni nel gioco.

@@ -1,3 +1,1 @@
-• Rate the game right inside the app with Google Play's rating card, no need to leave.
-• New "Rate the game" in the Me tab.
-• Fewer interstitial ads.
+• Game sounds now follow your media volume, like other games: adjust them with the volume buttons. Silent mode no longer mutes them; to mute them, turn off Sound in the game.

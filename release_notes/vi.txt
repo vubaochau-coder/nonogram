@@ -1,3 +1,1 @@
-• Đánh giá game ngay trong app bằng thẻ đánh giá của Google Play, không phải thoát game.
-• Thêm "Đánh giá game" trong tab Tôi.
-• Ít quảng cáo xen kẽ hơn.
+• Âm thanh trong game giờ theo âm lượng đa phương tiện như các game khác: chỉnh bằng nút âm lượng. Chế độ im lặng không còn tắt tiếng game; muốn tắt, hãy tắt Âm thanh trong game.
