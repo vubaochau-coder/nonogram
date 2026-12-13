@@ -1,1 +1,2 @@
 • New versions arrive right in the game: when an update is out, tap Update and keep playing while it downloads. It installs the next time you leave the app.
+• Game sounds now follow your media volume, like other games: adjust them with the volume buttons. Silent mode no longer mutes them; to mute them, turn off Sound in the game.

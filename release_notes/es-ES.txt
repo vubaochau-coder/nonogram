@@ -1,1 +1,2 @@
 • Las nuevas versiones llegan dentro del juego: cuando haya una actualización, toca Actualizar y sigue jugando mientras se descarga. Se instala la próxima vez que salgas de la app.
+• Los sonidos del juego siguen ahora el volumen multimedia, como en otros juegos: ajústalos con los botones de volumen. El modo silencio ya no los apaga; para silenciarlos, desactiva Sonido en el juego.

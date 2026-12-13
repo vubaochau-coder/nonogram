@@ -1,1 +1,2 @@
 • Les nouvelles versions arrivent dans le jeu : quand une mise à jour est prête, touchez Mettre à jour et continuez à jouer pendant le téléchargement. Elle s'installe la prochaine fois que vous quittez l'appli.
+• Les sons du jeu suivent désormais le volume multimédia, comme dans les autres jeux : réglez-les avec les boutons de volume. Le mode silencieux ne les coupe plus ; pour les couper, désactivez Son dans le jeu.
