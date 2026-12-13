@@ -1,3 +1,1 @@
-• Valora el juego sin salir de la app con la tarjeta de valoración de Google Play.
-• Nuevo "Valora el juego" en la pestaña Yo.
-• Menos anuncios intersticiales.
+• Las nuevas versiones llegan dentro del juego: cuando haya una actualización, toca Actualizar y sigue jugando mientras se descarga. Se instala la próxima vez que salgas de la app.

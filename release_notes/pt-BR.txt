@@ -1,3 +1,1 @@
-• Avalie o jogo sem sair do app com o cartão de avaliação do Google Play.
-• Novo "Avalie o jogo" na aba Eu.
-• Menos anúncios intersticiais.
+• Novas versões chegam dentro do jogo: quando houver uma atualização, toque em Atualizar e continue jogando enquanto ela baixa. Ela é instalada na próxima vez que você sair do app.

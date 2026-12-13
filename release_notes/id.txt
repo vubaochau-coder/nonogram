@@ -1,3 +1,1 @@
-• Beri nilai game langsung di aplikasi dengan kartu penilaian Google Play.
-• Baru: "Beri nilai game" di tab Saya.
-• Lebih sedikit iklan interstisial.
+• Versi baru langsung di dalam game: saat ada pembaruan, ketuk Update dan terus bermain selagi diunduh. Pembaruan dipasang saat kamu keluar dari aplikasi berikutnya.

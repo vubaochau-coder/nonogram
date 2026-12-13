@@ -1,3 +1,1 @@
-• Oyunu uygulamadan çıkmadan Google Play değerlendirme kartıyla puanla.
-• Ben sekmesinde yeni "Oyunu değerlendir".
-• Daha az geçiş reklamı.
+• Yeni sürümler doğrudan oyunda: Güncelleme çıktığında Güncelle'ye dokunun ve indirilirken oynamaya devam edin. Uygulamadan bir sonraki çıkışınızda yüklenir.
