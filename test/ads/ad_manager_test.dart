@@ -157,16 +157,16 @@ void main() {
     await ads.initialize();
     final interstitial = network.slots[AdFormat.interstitial]!;
 
-    now = now.add(const Duration(minutes: 9));
+    now = now.add(const Duration(minutes: 4));
     await ads.showRewarded(AdPlacement.hintRefill);
     now = now.add(const Duration(minutes: 1));
     await ads.onLevelCompleteExit();
     expect(interstitial.shown, [AdPlacement.levelComplete]);
 
-    // Lần sau phải đợi thêm 10 phút kể từ quảng cáo xen kẽ vừa rồi.
+    // Lần sau phải đợi thêm 5 phút kể từ quảng cáo xen kẽ vừa rồi.
     await ads.onLevelCompleteExit();
     expect(interstitial.shown, hasLength(1));
-    now = now.add(const Duration(minutes: 10));
+    now = now.add(const Duration(minutes: 5));
     await ads.onLevelCompleteExit();
     expect(interstitial.shown, hasLength(2));
   });
@@ -184,7 +184,7 @@ void main() {
     entitlements.adsRemoved = true;
     final ads = manager();
     await ads.initialize();
-    now = now.add(const Duration(minutes: 10));
+    now = now.add(const Duration(minutes: 5));
     await ads.onLevelCompleteExit();
     expect(network.slots[AdFormat.interstitial]!.shown, isEmpty);
     expect(await ads.showRewarded(AdPlacement.hintRefill), isTrue);
