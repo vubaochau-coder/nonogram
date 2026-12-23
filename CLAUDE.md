@@ -11,8 +11,8 @@ trên repo này.
   dụ `feat/check-in-streak`, `fix/ad-not-ready-message`, `ci/store-build-tag`.
   Workflow `Branch name` chặn pull request từ nhánh vi phạm.
 - Chỉ có một nhánh lâu dài là `main`. Nhánh phụ tạo từ `main` và mở pull
-  request vào `main`. Merge xong thì bản thử (flavor `dev`) tự lên Firebase
-  App Distribution; bản store (flavor `store`) build bằng `Store build` chạy
+  request vào `main`. Bản thử (flavor `dev`) lên Firebase App Distribution
+  bằng `Distribute` chạy tay; bản store (flavor `store`) build bằng `Store build` chạy
   tay.
 - Nhánh phụ được xoá tự động sau khi pull request được merge (cài đặt
   "Automatically delete head branches" của repo). Không giữ lại nhánh đã

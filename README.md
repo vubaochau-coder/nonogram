@@ -19,7 +19,7 @@ flutter run --flavor dev      # Android: luôn phải chọn flavor
 
 | Flavor | Dùng cho | Công cụ tester | ID quảng cáo |
 |---|---|---|---|
-| `dev` | Bản thử nội bộ, tự build từ `main` sau mỗi lần merge (workflow Distribute) | Có ([docs/tester_tools.md](docs/tester_tools.md)) | Thử nghiệm của Google |
+| `dev` | Bản thử nội bộ, build từ `main` khi chạy tay workflow Distribute | Có ([docs/tester_tools.md](docs/tester_tools.md)) | Thử nghiệm của Google |
 | `store` | Bản phát hành lên store (workflow "Store build", chạy tay trên `main`) | Không | Thật |
 
 - Hai flavor dùng chung code và bộ màn `assets/levels/`; khác nhau ở công cụ
@@ -369,8 +369,8 @@ flavor:
 
 | Việc | Workflow | Khi nào |
 |---|---|---|
-| Kiểm tra | `CI` | Mỗi pull request và push vào `main` |
-| Bản thử nội bộ (flavor `dev`) | `Distribute` | Tự chạy khi CI trên `main` xanh; chạy tay cũng được |
+| Kiểm tra | `CI` | Mỗi pull request; push vào `main` chỉ kiểm lại khi cây file khác bản PR đã kiểm |
+| Bản thử nội bộ (flavor `dev`) | `Distribute` | Chạy tay (Actions → Distribute → Run workflow) |
 | Bản store (flavor `store`) | `Store build` | Chạy tay trên `main` khi muốn phát hành; gắn tag `v<version>+<build>` |
 
 App Android `com.chauvb.nonogram` (**Pixel Nonogram**) nằm chung project Firebase
