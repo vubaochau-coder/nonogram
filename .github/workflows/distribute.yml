@@ -1,8 +1,9 @@
 name: Distribute
 
-# Bản thử nội bộ (flavor `dev`), build từ nhánh `main`: chạy sau khi CI trên
-# main xanh (không đẩy bản build chưa qua test), hoặc chạy tay từ tab Actions
-# (luôn build đầu nhánh main).
+# Bản thử nội bộ (flavor `dev`), build từ nhánh `main`: chỉ chạy tay từ tab Actions
+# (Actions → Distribute → Run workflow, luôn build đầu nhánh main). Không tự
+# chạy sau mỗi lần merge để tiết kiệm phút GitHub Actions (mỗi lần build mất
+# 9–16 phút).
 #
 # Cần cấu hình trong Settings → Secrets and variables → Actions:
 #   Secrets:
@@ -21,10 +22,6 @@ name: Distribute
 #     FIREBASE_TESTER_GROUPS         alias nhóm tester trong Firebase
 #     (cần FIREBASE_APP_ID và ít nhất một trong hai biến tester)
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       release_notes:
@@ -46,10 +43,6 @@ env:
 jobs:
   distribute:
     name: Build dev APK and upload to Firebase App Distribution
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # Store build và Distribute dùng chung dãy số build: chạy lần lượt để hai
@@ -61,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           # Chạy tay: lấy đầu nhánh main.
-          ref: ${{ github.event.workflow_run.head_sha || 'main' }}
+          ref: main
 
       - name: Read Flutter version from .fvmrc
         id: fvm
@@ -124,15 +117,12 @@ jobs:
       - name: Write release notes
         env:
           INPUT_NOTES: ${{ github.event.inputs.release_notes }}
-          COMMIT_MESSAGE: ${{ github.event.workflow_run.head_commit.message }}
           VERSION: ${{ steps.build.outputs.name }} (${{ steps.build.outputs.number }})
         run: |
           SHA=$(git rev-parse HEAD)
           {
             if [ -n "$INPUT_NOTES" ]; then
               echo "$INPUT_NOTES"
-            elif [ -n "$COMMIT_MESSAGE" ]; then
-              echo "$COMMIT_MESSAGE"
             else
               git log -1 --format=%B
             fi
