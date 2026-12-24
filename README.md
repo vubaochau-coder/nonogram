@@ -369,8 +369,8 @@ flavor:
 
 | Việc | Workflow | Khi nào |
 |---|---|---|
-| Kiểm tra | `CI` | Mỗi pull request; push vào `main` chỉ kiểm lại khi cây file khác bản PR đã kiểm |
-| Bản thử nội bộ (flavor `dev`) | `Distribute` | Chạy tay (Actions → Distribute → Run workflow) |
+| Kiểm tra | `CI` | Pull request có đổi code (danh sách `paths` trong `ci.yml`); push vào `main` chỉ kiểm lại khi cây file khác bản PR đã kiểm |
+| Bản thử nội bộ (flavor `dev`) | `Distribute` | Chạy tay (Actions → Distribute → Run workflow); APK chỉ có arm64 |
 | Bản store (flavor `store`) | `Store build` | Chạy tay trên `main` khi muốn phát hành; gắn tag `v<version>+<build>` |
 
 App Android `com.chauvb.nonogram` (**Pixel Nonogram**) nằm chung project Firebase
