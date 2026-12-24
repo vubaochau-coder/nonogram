@@ -11,14 +11,42 @@ name: CI
 # khi `pubspec.lock` / `.fvmrc` đổi (để cache Flutter / pub của `main` được làm
 # mới, các PR sau dùng lại).
 #
-# Bỏ qua các thay đổi chỉ ở tài liệu để tiết kiệm phút GitHub Actions.
+# Chỉ chạy khi thay đổi có thể ảnh hưởng tới format / analyze / test (danh sách
+# `paths` bên dưới, như Akari). Thay đổi chỉ ở tài liệu, icon, cấu hình nền
+# tảng (android/, ios/, web/)... không chạy CI để tiết kiệm phút GitHub
+# Actions. Thêm thư mục code mới hoặc file mà test đọc tới thì nhớ thêm vào cả
+# hai danh sách.
 on:
   push:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'tools/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - 'l10n.yaml'
+      - '.fvmrc'
+      - 'release_notes/**'
+      - '.github/scripts/**'
+      - '.github/workflows/ci.yml'
   pull_request:
     branches: [main]
-    paths-ignore: ['**.md', 'docs/**', 'LICENSE']
+    paths:
+      - 'lib/**'
+      - 'test/**'
+      - 'tools/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - 'analysis_options.yaml'
+      - 'l10n.yaml'
+      - '.fvmrc'
+      - 'release_notes/**'
+      - '.github/scripts/**'
+      - '.github/workflows/ci.yml'
 
 concurrency:
   group: ci-${{ github.ref }}
