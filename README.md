@@ -401,9 +401,9 @@ phát hành cho từng game, cấp cho doanh nghiệp thành lập tại Việt 
 khoản Google Play cá nhân không xin được. Phạt khi cung cấp G2–G4 chưa có
 giấy xác nhận: khoảng 50–70 triệu đồng.
 
-- App đã phát hành công khai có Việt Nam, nên bỏ **Việt Nam** khỏi quốc gia /
-  khu vực của kênh chính thức trên Play Console (người đã cài vẫn chơi được,
-  người mới không tải được). Vẫn giữ tiếng Việt trong app.
+- App đã phát hành công khai có Việt Nam, nên đã bỏ **Việt Nam** khỏi quốc
+  gia / khu vực của kênh chính thức trên Play Console (người đã cài vẫn chơi
+  được, người mới không tải được). Vẫn giữ tiếng Việt trong app.
 - Mở lại khi có pháp nhân xin giấy hoặc phát hành qua nhà phát hành có giấy
   phép.
 
