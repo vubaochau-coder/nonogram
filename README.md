@@ -391,6 +391,22 @@ với app chess (`chess-app-chauvb`).
 Secrets/variables cần cấu hình được mô tả ở đầu
 `.github/workflows/distribute.yml`.
 
+### Quốc gia phân phối
+
+**Không phân phối tại Việt Nam** (chủ dự án quyết định 2027-01-01, giống
+Pixel Akari và Pixel Tents): theo Nghị định 147/2024/NĐ-CP, game tải về chơi
+offline là loại **G4**; cung cấp cho người chơi ở Việt Nam phải có Giấy chứng
+nhận cung cấp dịch vụ trò chơi điện tử G2, G3, G4 và Giấy xác nhận thông báo
+phát hành cho từng game, cấp cho doanh nghiệp thành lập tại Việt Nam; tài
+khoản Google Play cá nhân không xin được. Phạt khi cung cấp G2–G4 chưa có
+giấy xác nhận: khoảng 50–70 triệu đồng.
+
+- App đã phát hành công khai có Việt Nam, nên bỏ **Việt Nam** khỏi quốc gia /
+  khu vực của kênh chính thức trên Play Console (người đã cài vẫn chơi được,
+  người mới không tải được). Vẫn giữ tiếng Việt trong app.
+- Mở lại khi có pháp nhân xin giấy hoặc phát hành qua nhà phát hành có giấy
+  phép.
+
 ### Logo
 
 `tools/generate_icons.py` vẽ lại toàn bộ launcher icon, splash, icon web và
